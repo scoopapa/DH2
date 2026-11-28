@@ -59,6 +59,7 @@ import { Formats as Deltamon					} from '../data/mods/deltamon/formats';
 import { Formats as DenseAF                     } from '../data/mods/denseaf/formats';
 import { Formats as DLCmons                     } from '../data/mods/dlcmons/formats';
 import { Formats as Dollhouse                   } from '../data/mods/dollhouse/formats';
+import { Formats as DontGambleWithGiratina      } from '../data/mods/dontgamblewithgiratina/formats';
 import { Formats as FusionEvolutionDondozo      } from '../data/mods/dondozo/formats';
 import { Formats as Geekssandbox      } from '../data/mods/geekssandbox/formats';
 import { Formats as DoNotUse                    } from '../data/mods/donotuse/formats';
@@ -400,6 +401,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
   ...DeadCells,
 	...Deltamon,
 	...DenseAF,
+	...DontGambleWithGiratina,
 	//...DexReversal,
 	...DoNotUse,
 	...DoubleTrouble,
