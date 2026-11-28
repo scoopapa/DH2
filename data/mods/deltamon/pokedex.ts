@@ -432,6 +432,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		baseStats: {hp: 90, atk: 85, def: 50, spa: 140, spd: 130, spe: 85},
 		abilities: {0: "Snow Warning", 1: "Refrigerate", H: "Rattled"},
 		weightkg: 50,
+		//Egg group listed here so the Snowgrave easter egg won't break.
+		eggGroups: ["Undiscovered"],
 	},
 	queendelta: {
 		num: -44,
