@@ -1924,7 +1924,6 @@ sal: {
 	},
 	bonbon: {
 		learnset: {
-			uturn: ["9L1"],
 			spiritbreak: ["9L1"],
 			dazzlinggleam: ["9L1"],
 			magicaltorque: ["9L1"],
@@ -1982,7 +1981,6 @@ sal: {
 	},
 	bonbonmega: {
 		learnset: {
-			uturn: ["9L1"],
 			spiritbreak: ["9L1"],
 			dazzlinggleam: ["9L1"],
 			magicaltorque: ["9L1"],
