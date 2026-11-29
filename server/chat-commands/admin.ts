@@ -130,7 +130,6 @@ export const commands: Chat.ChatCommands = {
 		if (!setting || !value) return this.errorReply('Missing setting or value.');
 		Config[setting] = value;
 		this.sendReply(`The config value '${setting}' was successfully updated to '${value}'.`);
-		this.parse('/reloadconfig');
 	},
 	readconfig(target, room, user) {
 		if (!user.can('rangeban')) this.commandDoesNotExist();
