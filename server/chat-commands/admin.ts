@@ -12,6 +12,7 @@
 
 import * as path from 'path';
 import * as child_process from 'child_process';
+import * as ConfigLoader from '../config-loader';
 import {FS, Utils, ProcessManager, SQL} from '../../lib';
 
 interface ProcessData {
@@ -123,26 +124,45 @@ async function updateserver(context: Chat.CommandContext, codePath: string) {
 
 export const commands: Chat.ChatCommands = {
 	setconfig(target, room, user) {
-		if (!hasDevAuth(user)) this.commandDoesNotExist();
+		if (!user.can('rangeban')) this.commandDoesNotExist();
+
 		const [setting, value] = Utils.splitFirst(target, ',').map(t => t.trim());
 		if (!setting || !value) return this.errorReply('Missing setting or value.');
 		Config[setting] = value;
 		this.sendReply(`The config value '${setting}' was successfully updated to '${value}'.`);
-		this.stafflog(`${user} updated the config value for '${setting}'.`);
+		this.parse('/reloadconfig');
 	},
 	readconfig(target, room, user) {
-		if (!hasDevAuth(user)) this.commandDoesNotExist();
-		let value = Config[target];
-		if (!value) return this.errorReply(`Config.${target} has no value.`);
-		if (!(Array.isArray(value) || typeof value === 'string' ||
-				typeof value === 'number' || typeof value === 'boolean')) {
-			return this.errorReply(`Config.${target} cannot be read, it is of type ${typeof value}.`);
+		if (!user.can('rangeban')) this.commandDoesNotExist();
+
+		const value = (Config as any)[target];
+		if (value === undefined) return this.errorReply(`Config.${target} is not set.`);
+
+		let output: string;
+		if (typeof value === 'function') {
+			output = '[function]';
+		} else if (typeof value === 'object' && value !== null) {
+			try {
+				output = JSON.stringify(value, null, 2);
+			} catch {
+				output = Utils.visualize(value);
+			}
+		} else {
+			output = String(value);
 		}
-		if (Array.isArray(value)) {
-			value = value.join(',');
+
+		this.sendReplyBox(`<pre>${Utils.escapeHTML(output)}</pre>`);
+	},
+	async reloadconfig(target, room, user) {
+		if (!user.can('rangeban')) this.commandDoesNotExist();
+
+		try {
+			const fresh = ConfigLoader.load(true);
+			Object.assign(Config, fresh);
+			this.sendReply(`Config reloaded successfully.`);
+		} catch (err: any) {
+			return this.errorReply(`Config reload failed: ${err.message}`);
 		}
-		
-		return this.sendReply(`Value for ${target}: ${value}`);
 	},
 	potd(target, room, user) {
 		this.canUseConsole();
