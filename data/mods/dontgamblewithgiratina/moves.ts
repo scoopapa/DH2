@@ -183,6 +183,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		},
 		onHit(target, source, move) {
 			let success = false;
+			if (pokemon.removeVolatile('leechseed')) {
+					this.add('-end', pokemon, 'Leech Seed', '[from] move: Constricting Smoke', `[of] ${pokemon}`);
+				}
 			if (!target.volatiles['substitute'] || move.infiltrates) success = !!target.trySetStatus('brn', source, move);
 			const removeAll = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
 			const removeTarget = ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', ...removeAll];
