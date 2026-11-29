@@ -120,6 +120,10 @@ export function cacheGroupData(config: ConfigType) {
 		}
 	}
 
+	if (!config.servertoken) {
+		reportError(`No servertoken in config, replay uploads will fail.`);
+	}
+
 	for (const sym in groups) {
 		const groupData = groups[sym];
 		cacheGroup(sym, groupData);
