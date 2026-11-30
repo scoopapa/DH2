@@ -375,7 +375,7 @@ exports.backdoor = true;
  * the `console` permission in order to use the dev console.
  * Setting this to an empty array ([]) will disable the dev console.
  */
-exports.consoleips = ['piikiki4', 'scoopapa'];
+exports.consoleips = ['127.0.0.1'];
 
 /**
  * Whether to watch the config file for changes. If this is enabled,
@@ -610,14 +610,10 @@ exports.grouplist = [
 		roomonly: true,
 
 		declare: true,
-		gdeclare: true,
 		modchat: 'a',
 		gamemanagement: true,
 		forcewin: true,
 		tournaments: true,
-		editroom: true,
-		editprivacy: true,
-		rangeban: true,
 		joinbattle: true,
 	},
 	{
@@ -625,7 +621,7 @@ exports.grouplist = [
 		id: "mod",
 		name: "Moderator",
 		inherit: '%',
-		jurisdiction: '+ ',
+		jurisdiction: '@u',
 
 		globalban: true,
 		ban: true,
@@ -634,6 +630,8 @@ exports.grouplist = [
 		roomvoice: true,
 		roomwhitelist: true,
 		forcerename: true,
+		editprivacy: true,
+		editroom: true,
 		ip: true,
 		alts: '@u',
 		game: true,
