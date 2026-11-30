@@ -297,4 +297,12 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		inherit: true,
 		isNonstandard: null,
 	},
+	bonemerang: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	bonerush: {
+		inherit: true,
+		isNonstandard: null,
+	},
 };

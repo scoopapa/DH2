@@ -155,4 +155,58 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	sneaselhisui: {
 		tier: "santa",
 	},
+	psyfi: {
+		tier: "santa",
+	},
+	fartymcstinker: {
+		tier: "santa",
+	},
+	spelupus: {
+		tier: "santa",
+	},
+	seersquall: {
+		tier: "santa",
+	},
+	fiskurrant: {
+		tier: "santa",
+	},
+	lammerglut: {
+		tier: "santa",
+	},
+	ironbeak: {
+		tier: "santa",
+	},
+	flaradise: {
+		tier: "santa",
+	},
+	antflaere: {
+		tier: "santa",
+	},
+	magmirvana: {
+		tier: "santa",
+	},
+	powerplant: {
+		tier: "santa",
+	},
+	kickroxer: {
+		tier: "santa",
+	},
+	smogator: {
+		tier: "santa",
+	},
+	caramancer: {
+		tier: "santa",
+	},
+	thunderclasp: {
+		tier: "santa",
+	},
+	altostrode: {
+		tier: "santa",
+	},
+	wrathwishia: {
+		tier: "santa",
+	},
+	envueria: {
+		tier: "santa",
+	},
 };
