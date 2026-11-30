@@ -868,7 +868,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		secondary: null,
 		target: "normal",
 	},
-	
+
 	taintedvines: {
 		name: "Tainted Vines",
 		type: "Grass",
