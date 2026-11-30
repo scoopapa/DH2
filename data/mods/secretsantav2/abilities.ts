@@ -63,4 +63,15 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		num: -4,
 		shortDesc: "Combination of Multiscale and Rough Skin",
 	},
+	auraguard: {
+		onSourceModifyDamage(damage, source, target, move) {
+			if (move.flags['contact']) return this.chainModify(0.5);
+		},
+		flags: {breakable: 1},
+		name: "Aura Guard",
+		rating: 3.5,
+		num: 319,
+		shortDesc: "This Pokemon receives 1/2 damage from contact moves.",
+		isNonstandard: null,
+	},
 };
