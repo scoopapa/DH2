@@ -262,9 +262,9 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 	bonbonite: {
 		name: "Bonbonite",
 		megaStone: "Bonbon-Mega",
-		megaEvolves: "Bonbon",
-		shortDesc: "If Held By Bonbon This Item Allows Her To Mega Evolve In Battle.",
-		itemUser: ["Bonbon"],
+		megaEvolves: "Bon Bon",
+		shortDesc: "If Held By Bon Bon This Item Allows Her To Mega Evolve In Battle.",
+		itemUser: ["Bon Bon"],
 		fling: {
 			basePower: 80,
 		},
@@ -276,10 +276,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 
 	honeynite: {
 		name: "Honeynite",
-		megaStone: "Rumor-Mega",
-		megaEvolves: "Rumor",
-		shortDesc: "If Held By Rumor This Item Allows Her To Mega Evolve In Battle.",
-		itemUser: ["Rumor"],
+		megaStone: "Honeybottoms-Mega",
+		megaEvolves: "Honeybottoms",
+		shortDesc: "If Held By Honeybottoms This Item Allows Her To Mega Evolve In Battle.",
+		itemUser: ["Honeybottoms"],
 		fling: {
 			basePower: 80,
 		},
@@ -399,6 +399,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Mega Blast",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Mega Blast.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -408,6 +409,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Kablooey",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Kablooey.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -417,6 +419,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Radial Barrage",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Radial Barrage.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -426,6 +429,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Eight Way",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Eight Way.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -435,6 +439,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Jumbo Rebound",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Jumbo Rebound.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -444,6 +449,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Orbital Chaos",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Orbital Chaos.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -453,6 +459,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "P-Turret",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use P-Turret.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -462,6 +469,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Electro Bolt",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Electro Bolt.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -471,11 +479,12 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Cyclone Spiral",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Cyclone Spiral.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
 
-	flipcard: {
+	/*flipcard: {
 		name: "Flip Card",
 		fling: {
 			basePower: 10,
@@ -486,6 +495,23 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 			this.field.addPseudoWeather('gravity');
 			}
 		},
+		shortDesc: "Sets Gravity on entry. One time use.",
+		gen: 7,
+	}, */
+
+	flipcard: {
+		name: "Flip Card",
+		fling: {
+			basePower: 10,
+		},
+		onSwitchInPriority: -1,
+		onStart(pokemon) {
+			if (!pokemon.ignoringItem()) {
+				pokemon.useItem();
+				this.field.addPseudoWeather('gravity');
+			}
+		},
+		shortDesc: "Sets Gravity on entry. One time use.",
 		gen: 7,
 	},
 
@@ -509,6 +535,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		pokemon.addVolatile('ownedsoul');
 		},
 		gen: 7,
+		shortDesc: "The users offenses are multiplied by 1.5 but they lose 1/6th of their max HP each turn.",
 	},
 	
 	boosterenergy: {

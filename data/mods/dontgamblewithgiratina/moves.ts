@@ -997,7 +997,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		accuracy: 100,
 		pp: 10,
 		desc: "THE FUTURE IS NOW. I CAN SEE IT. IT WILL HURT.",
-		shortDesc: "+20 power for each time an ally used Future Sight or Doom Desire",
+		shortDesc: "+40 power for each time an ally used Future Sight or Doom Desire",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, pokemon, move) {

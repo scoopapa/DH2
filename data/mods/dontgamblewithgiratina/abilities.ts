@@ -114,7 +114,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilitiesData
 		onResidualOrder: 29,
 		onResidual(pokemon) {
 			if (
-				pokemon.baseSpecies.baseSpecies !== 'Wishiwashi' || pokemon.level < 20 ||
+				pokemon.baseSpecies.baseSpecies !== 'Gathering Ghost' || pokemon.level < 20 ||
 				pokemon.transformed || !pokemon.hp
 			) return;
 			if (pokemon.hp > pokemon.maxhp / 4) {
