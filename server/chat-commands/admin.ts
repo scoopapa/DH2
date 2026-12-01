@@ -22,8 +22,7 @@ interface ProcessData {
 }
 
 function hasDevAuth(user: User) {
-	const devRoom = Rooms.get('staff');
-	return devRoom && Users.Auth.atLeast(devRoom.auth.getDirect(user.id), '+');
+	return ['piikiki4', 'iforgetwhyimhere', 'scoopapa'].includes(user.id);
 }
 
 function bash(command: string, context: Chat.CommandContext, cwd?: string): Promise<[number, string, string]> {
