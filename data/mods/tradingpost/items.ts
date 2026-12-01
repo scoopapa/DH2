@@ -238,6 +238,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 					return;
 			}
 		},
+		itemUser: ["Deoxys", "Deoxys-Attack", "Deoxys-Defense", "Deoxys-Speed"],
 	},
 	sugarbag: {
 		name: "Sugar Bag",
@@ -586,6 +587,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	bigroot: {
 		inherit: true,
+		rating: 2,
 		shortDesc: "Holder gains 1.5x HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap.",
 		onTryHeal(damage, target, source, effect) {
 			const heals = ['drain', 'leechseed', 'ingrain', 'aquaring', 'strengthsap'];
@@ -596,6 +598,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	eviolite: {
 		inherit: true,
+		rating: 2,
 		shortDesc: "Holder's Atk/Def/SpA/SpD are 1.3/1.5/1.3/1.5x for each possible evolution.",
 		onModifyAtkPriority: 1,
 		onModifyAtk(atk, pokemon) {
