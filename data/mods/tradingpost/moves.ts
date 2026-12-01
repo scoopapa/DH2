@@ -70,7 +70,6 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	recycle: {
 		inherit: true,
 		onHit(pokemon) {
-			console.log(pokemon.lastItem);
 			if (pokemon.item || !pokemon.lastItem || pokemon.lastItem === 'Bottled Lightning') return false;
 			const item = pokemon.lastItem;
 			pokemon.lastItem = '';
