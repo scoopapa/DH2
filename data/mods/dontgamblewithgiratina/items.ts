@@ -511,6 +511,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 				this.field.addPseudoWeather('gravity');
 			}
 		},
+		rating: 3,
 		shortDesc: "Sets Gravity on entry. One time use.",
 		gen: 7,
 	},
@@ -535,9 +536,74 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		pokemon.addVolatile('ownedsoul');
 		},
 		gen: 7,
+		rating: 3,
 		shortDesc: "The users offenses are multiplied by 1.5 but they lose 1/6th of their max HP each turn.",
 	},
 	
+	whetstone: {
+		name: "Whetstone",
+		fling: {
+			basePower: 30,
+			volatileStatus: 'flinch',
+		},
+		onFractionalPriorityPriority: -2,
+		onFractionalPriority(priority, pokemon, target, move) {
+			if (priority <= 0 &&
+				(move.flags['slicing'])
+			) {
+				if (!pokemon.ignoringItem()) {
+				pokemon.useItem();
+				return 0.1;
+				}
+			}
+		},
+		gen: 4,
+		rating: 3,
+		shortDesc: "Your Slicing moves move first in their priority bracket. Single Use.",
+	},
+
+	psugar: {
+		name: "P-Sugar",
+		fling: {
+			basePower: 20,
+		},
+		onModifyMovePriority: -5,
+		onModifyMove(move) {
+			if (!move.ignoreImmunity) move.ignoreImmunity = {};
+			if (move.ignoreImmunity !== true) {
+				move.ignoreImmunity['Normal'] = true;
+			}
+		},
+		rating: 3,
+		shortDesc: "Your normal type moves can hit ghost types for neutral damage.",
+		gen: 2,
+	},
+
+/*	twinheart: {
+		name: "Twin Heart",
+		fling: {
+			basePower: 10,
+		},
+		onModifyAtkPriority: 1,
+		onModifyAtk(atk, pokemon) {
+			if (pokemon.volatiles['dynamax']) return;
+			return this.chainModify(0.8);
+		},
+		onModifySpAPriority: 1,
+		onModifySpA(spa, pokemon) {
+			if (pokemon.volatiles['dynamax']) return;
+			return this.chainModify(0.8);
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			this.heal(ally.baseMaxhp / 8);
+		},
+		gen: 7,
+		rating: 3,
+		shortDesc: "Your ally heals 1/8th HP at the end of every turn but you deal 0.8x damage",
+	}, */
+
 	boosterenergy: {
 		inherit: true,
 		name: "Booster Energy",
