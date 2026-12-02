@@ -121,27 +121,13 @@ async function updateserver(context: Chat.CommandContext, codePath: string) {
 }
 
 export const commands: Chat.ChatCommands = {
+	writeconfig: 'setconfig',
 	setconfig(target, room, user) {
 		if (!hasDevAuth(user)) this.commandDoesNotExist();
 		const [setting, value] = Utils.splitFirst(target, ',').map(t => t.trim());
 		if (!setting || !value) return this.errorReply('Missing setting or value.');
 		Config[setting] = value;
 		this.sendReply(`The config value '${setting}' was successfully updated to '${value}'.`);
-		this.stafflog(`${user} updated the config value for '${setting}'.`);
-	},
-	readconfig(target, room, user) {
-		if (!hasDevAuth(user)) this.commandDoesNotExist();
-		let value = Config[target];
-		if (!value) return this.errorReply(`Config.${target} has no value.`);
-		if (!(Array.isArray(value) || typeof value === 'string' ||
-				typeof value === 'number' || typeof value === 'boolean')) {
-			return this.errorReply(`Config.${target} cannot be read, it is of type ${typeof value}.`);
-		}
-		if (Array.isArray(value)) {
-			value = value.join(',');
-		}
-		
-		return this.sendReply(`Value for ${target}: ${value}`);
 	},
 	potd(target, room, user) {
 		this.canUseConsole();
@@ -1466,8 +1452,15 @@ export const commands: Chat.ChatCommands = {
 	},
 	bashhelp: [`/bash [command] - Executes a bash command on the server. Requires: & console access`],
 
-	async eval(target, room, user, connection) {
-		this.canUseConsole();
+	readconfig: 'eval',
+	async eval(target, room, user, connection, cmd) {
+		// hack to enable eval only when reading config vals
+		if (cmd === 'readconfig') {
+			if (!hasDevAuth(user)) this.commandDoesNotExist();
+			target = `Config.${target}`;
+		} else {
+			this.canUseConsole();
+		}
 		if (!this.runBroadcast(true)) return;
 		const logRoom = Rooms.get('upperstaff') || Rooms.get('staff');
 
