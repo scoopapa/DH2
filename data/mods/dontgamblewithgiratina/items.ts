@@ -262,9 +262,9 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 	bonbonite: {
 		name: "Bonbonite",
 		megaStone: "Bonbon-Mega",
-		megaEvolves: "Bonbon",
-		shortDesc: "If Held By Bonbon This Item Allows Her To Mega Evolve In Battle.",
-		itemUser: ["Bonbon"],
+		megaEvolves: "Bon Bon",
+		shortDesc: "If Held By Bon Bon This Item Allows Her To Mega Evolve In Battle.",
+		itemUser: ["Bon Bon"],
 		fling: {
 			basePower: 80,
 		},
@@ -276,10 +276,10 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 
 	honeynite: {
 		name: "Honeynite",
-		megaStone: "Rumor-Mega",
-		megaEvolves: "Rumor",
-		shortDesc: "If Held By Rumor This Item Allows Her To Mega Evolve In Battle.",
-		itemUser: ["Rumor"],
+		megaStone: "Honeybottoms-Mega",
+		megaEvolves: "Honeybottoms",
+		shortDesc: "If Held By Honeybottoms This Item Allows Her To Mega Evolve In Battle.",
+		itemUser: ["Honeybottoms"],
 		fling: {
 			basePower: 80,
 		},
@@ -399,6 +399,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Mega Blast",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Mega Blast.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -408,6 +409,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Kablooey",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Kablooey.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -417,6 +419,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Radial Barrage",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Radial Barrage.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -426,6 +429,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Eight Way",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Eight Way.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -435,6 +439,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Jumbo Rebound",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Jumbo Rebound.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -444,6 +449,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Orbital Chaos",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Orbital Chaos.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -453,6 +459,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "P-Turret",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use P-Turret.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -462,6 +469,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Electro Bolt",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Electro Bolt.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
@@ -471,11 +479,12 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		onTakeItem: false,
 		zMove: "Cyclone Spiral",
 		zMoveFrom: "Peashooter",
+		shortDesc: "If held by a Cup with Peashooter, it can use Cyclone Spiral.",
 		itemUser: ["Cuphead", "Chalice", "Mugman"],
 		gen: 7,
 	},
 
-	flipcard: {
+	/*flipcard: {
 		name: "Flip Card",
 		fling: {
 			basePower: 10,
@@ -486,6 +495,24 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 			this.field.addPseudoWeather('gravity');
 			}
 		},
+		shortDesc: "Sets Gravity on entry. One time use.",
+		gen: 7,
+	}, */
+
+	flipcard: {
+		name: "Flip Card",
+		fling: {
+			basePower: 10,
+		},
+		onSwitchInPriority: -1,
+		onStart(pokemon) {
+			if (!pokemon.ignoringItem()) {
+				pokemon.useItem();
+				this.field.addPseudoWeather('gravity');
+			}
+		},
+		rating: 3,
+		shortDesc: "Sets Gravity on entry. One time use.",
 		gen: 7,
 	},
 
@@ -509,8 +536,74 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		pokemon.addVolatile('ownedsoul');
 		},
 		gen: 7,
+		rating: 3,
+		shortDesc: "The users offenses are multiplied by 1.5 but they lose 1/6th of their max HP each turn.",
 	},
 	
+	whetstone: {
+		name: "Whetstone",
+		fling: {
+			basePower: 30,
+			volatileStatus: 'flinch',
+		},
+		onFractionalPriorityPriority: -2,
+		onFractionalPriority(priority, pokemon, target, move) {
+			if (priority <= 0 &&
+				(move.flags['slicing'])
+			) {
+				if (!pokemon.ignoringItem()) {
+				pokemon.useItem();
+				return 0.1;
+				}
+			}
+		},
+		gen: 4,
+		rating: 3,
+		shortDesc: "Your Slicing moves move first in their priority bracket. Single Use.",
+	},
+
+	psugar: {
+		name: "P-Sugar",
+		fling: {
+			basePower: 20,
+		},
+		onModifyMovePriority: -5,
+		onModifyMove(move) {
+			if (!move.ignoreImmunity) move.ignoreImmunity = {};
+			if (move.ignoreImmunity !== true) {
+				move.ignoreImmunity['Normal'] = true;
+			}
+		},
+		rating: 3,
+		shortDesc: "Your normal type moves can hit ghost types for neutral damage.",
+		gen: 2,
+	},
+
+/*	twinheart: {
+		name: "Twin Heart",
+		fling: {
+			basePower: 10,
+		},
+		onModifyAtkPriority: 1,
+		onModifyAtk(atk, pokemon) {
+			if (pokemon.volatiles['dynamax']) return;
+			return this.chainModify(0.8);
+		},
+		onModifySpAPriority: 1,
+		onModifySpA(spa, pokemon) {
+			if (pokemon.volatiles['dynamax']) return;
+			return this.chainModify(0.8);
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			this.heal(ally.baseMaxhp / 8);
+		},
+		gen: 7,
+		rating: 3,
+		shortDesc: "Your ally heals 1/8th HP at the end of every turn but you deal 0.8x damage",
+	}, */
+
 	boosterenergy: {
 		inherit: true,
 		name: "Booster Energy",
