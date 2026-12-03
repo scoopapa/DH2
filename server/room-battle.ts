@@ -15,7 +15,6 @@ import {execSync} from "child_process";
 import {Repl, ProcessManager, type Streams} from '../lib';
 import {BattleStream} from "../sim/battle-stream";
 import {RoomGamePlayer, RoomGame} from "./room-game";
-import {RoomGamePlayer, RoomGame} from "./room-game";
 import type {Tournament} from './tournaments/index';
 import type {RoomSettings} from './rooms';
 import type {BestOfGame} from './room-battle-bestof';
