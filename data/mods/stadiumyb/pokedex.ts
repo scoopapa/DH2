@@ -695,7 +695,7 @@ export const Pokedex: {[speciesid: string]: ModdedSpeciesData} = {
 	},
 	hydrapple: {
 		inherit: true,
-		abilities: {0: "Supersweet Syrup"},
+		abilities: {0: "Regenerator"},
 	},
 	bombirdier: {
 		inherit: true,

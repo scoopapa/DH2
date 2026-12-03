@@ -1630,21 +1630,15 @@ export class GlobalRoomState {
 				player.setStatusType('online');
 			}
 		}
-		if (Config.reportbattles) {
-			if (typeof Config.reportbattles === 'string') {
-				Config.reportbattles = [Config.reportbattles];
-			} else if (Config.reportbattles === true) {
-				Config.reportbattles = ['lobby'];
-			}
-			for (const roomid of Config.reportbattles) {
-				const reportRoom = Rooms.get(roomid);
-				if (reportRoom) {
-					const reportPlayers = players.map(p => p.getIdentity()).join('|');
-					reportRoom
-						.add(`|b|${room.roomid}|${reportPlayers}`)
-						.update();
-				}
-			}
+		
+		const reportRoom = Rooms.get(
+			room.roomid.includes('-') && room.roomid.endsWith('pw') ?
+			'staff' : 'lobby');
+		if (reportRoom) {
+			const reportPlayers = players.map(p => p.getIdentity()).join('|');
+			reportRoom
+				.add(`|b|${room.roomid}|${reportPlayers}`)
+				.update();
 		}
 		if (Config.logladderip && options.rated) {
 			const ladderIpLogString = players.map(p => `${p.id}: ${p.latestIp}\n`).join('');
@@ -2101,7 +2095,10 @@ export class GameRoom extends BasicRoom {
 			password,
 		});
 		if (result?.errorip) {
-			connection?.popup(`This server's request IP ${result.errorip} is not a registered server.`);
+			const popupMsg = user?.can('globalban') ? `Err details: IP: ${result.errorip}; ID: ${Config.serverid}; token: ${Config.servertoken}` :
+				!Config.servertoken ? `Err: missing servertoken.` :
+				!Config.serverid ? `Err: missing serverid` : 'Unknown err.'
+			connection?.popup(popupMsg);
 			return;
 		}
 

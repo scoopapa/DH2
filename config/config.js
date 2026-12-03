@@ -498,6 +498,7 @@ exports.lastfmkey = '';
  * @type {'ripgrep' | 'fs'}
  */
 exports.chatlogreader = 'fs';
+
 /**
  * permissions and groups:
  *   Each entry in `grouplist` is a seperate group. Some of the members are "special"
@@ -554,9 +555,6 @@ exports.chatlogreader = 'fs';
  *     - game: make games.
  */
  
-exports.serverid = 'dragonheaven';
-exports.servertoken = 'qVkzIUlwEU2K';
- 
 exports.grouplist = [
 	{
 		symbol: '~',
@@ -566,27 +564,7 @@ exports.grouplist = [
 		jurisdiction: 'u',
 		globalonly: true,
 
-		console: true,
-		bypassall: true,
-		lockdown: true,
-		promote: '~u',
-		roomowner: true,
-		roombot: true,
-		roommod: true,
-		roomdriver: true,
-		forcewin: true,
-		declare: true,
-		addhtml: true,
-		rangeban: true,
-		makeroom: true,
-		editroom: true,
-		editprivacy: true,
-		potd: true,
-		disableladder: true,
-		gdeclare: true,
-		gamemanagement: true,
-		exportinputlog: true,
-		tournaments: true,
+		root: true,
 	},
 	{
 		symbol: '#',
@@ -626,15 +604,17 @@ exports.grouplist = [
 		id: "mod",
 		name: "Moderator",
 		inherit: '%',
-		jurisdiction: 'u',
+		jurisdiction: '@u',
 
 		globalban: true,
 		ban: true,
 		modchat: 'a',
-		promote: "+u",
+		promote: "@u",
 		roomvoice: true,
 		roomwhitelist: true,
 		forcerename: true,
+		editprivacy: true,
+		editroom: true,
 		ip: true,
 		alts: '@u',
 		game: true,
