@@ -1,14 +1,23 @@
 export const Moves: {[moveid: string]: ModdedMoveData} = {
-	/*
-	It takes but a moment for the dark fantasy to become reality.
+	// Evil has been unleashed
 	grasspledge: {
 		inherit: true,
 		onModifyMove(move, pokemon) {
 			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)){
 				move.category = 'Physical';
 			}
+			if (move.sourceEffect === 'waterpledge') {
+				move.type = 'Grass';
+				move.forceSTAB = true;
+				move.sideCondition = 'grasspledge';
+			}
+			if (move.sourceEffect === 'firepledge') {
+				move.type = 'Fire';
+				move.forceSTAB = true;
+				move.sideCondition = 'firepledge';
+			}
 		},
-		shortDesc: "Combine with Fire/Water pledge for added effect. Physical if the users Attack > Special Attack.",
+		shortDesc: "Physical if ATK > SPA. Combine with Fire or Water Pledge!",
 	},
 	firepledge: {
 		inherit: true,
@@ -16,8 +25,18 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)){
 				move.category = 'Physical';
 			}
+			if (move.sourceEffect === 'waterpledge') {
+				move.type = 'Water';
+				move.forceSTAB = true;
+				move.self = {sideCondition: 'waterpledge'};
+			}
+			if (move.sourceEffect === 'grasspledge') {
+				move.type = 'Fire';
+				move.forceSTAB = true;
+				move.sideCondition = 'firepledge';
+			}
 		},
-		shortDesc: "Combine with Grass/Water pledge for added effect. Physical if the users Attack > Special Attack.",
+		shortDesc: "Physical if ATK > SPA. Combine with Grass or Water Pledge!",
 	},
 	waterpledge: {
 		inherit: true,
@@ -25,8 +44,17 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)){
 				move.category = 'Physical';
 			}
+			if (move.sourceEffect === 'grasspledge') {
+				move.type = 'Grass';
+				move.forceSTAB = true;
+				move.sideCondition = 'grasspledge';
+			}
+			if (move.sourceEffect === 'firepledge') {
+				move.type = 'Water';
+				move.forceSTAB = true;
+				move.self = {sideCondition: 'waterpledge'};
+			}
 		},
-		shortDesc: "Combine with Fire/Grass pledge for added effect. Physical if the users Attack > Special Attack.",
+		shortDesc: "Physical if ATK > SPA. Combine with Grass or Fire Pledge!",
 	},
-	*/
 };
