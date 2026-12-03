@@ -5,8 +5,9 @@ export const Formats: FormatData[] = [
 		name: "[Gen 9] Better Hackmons",
 		desc: `Anything directly hackable onto a set (EVs, IVs, forme, ability, item, and move) and is usable in local battles is allowed.`,
 		mod: 'betterhackmons',
+		teambuilderFormat: 'National Dex',
 		ruleset: [
-			'Standard Natdex', 
+			'Standard', 
 			'!Obtainable', 'OHKO Clause', 'Evasion Clause', 'Species Clause', 'Sleep Moves Clause', 'Terastal Clause',
 			'Hackmons Forme Legality', 'Species Reveal Clause', 'Data Mod', 'Mega Data Mod'
 		],
