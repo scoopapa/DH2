@@ -442,7 +442,9 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 					}
 					else {
 						if (secondary.volatileStatus === 'flinch') {
-							target.flinchChance += (1 - target.flinchChance / 100) * secondary.chance;
+							if (!target.volatiles['dynamax']) {
+								target.flinchChance += (1 - target.flinchChance / 100) * secondary.chance;
+							}
 						}
 						else {
 							source.side.addEffect(secondary.chance);
