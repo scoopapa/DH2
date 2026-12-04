@@ -8,7 +8,7 @@ export const Formats: FormatData[] = [
 		gameType: 'doubles',
 		ruleset: ['Standard NatDex', 'Data Mod', 'Pledge Moves', 'Terastal Clause', 'OHKO Clause', 'Evasion Moves Clause', 'Sleep Clause Mod'],
 		banlist: ['AG', 'Arceus-Water', 'Kyogre', 'Kyogre-Primal', 'Palkia', 'Palkia-Origin', 'Ho-Oh', 'Arceus-Fire', 'Groudon-Primal', 'Reshiram', 'Arceus-Grass'],
-		unbanlist: ['Chandelure-Mega', 'Chesnaught-Mega', 'Delphox-Mega', 'Emboar-Mega', 'Feraligatr-Mega', 'Greninja-Mega', 'Meganium-Mega', 'Pyroar-Mega', 'Starmie-Mega', 'Victreebel-Mega', 'Scovillain-Mega'],
+		unbanlist: ['Chandelure-Mega', 'Chesnaught-Mega', 'Delphox-Mega', 'Emboar-Mega', 'Feraligatr-Mega', 'Greninja-Mega', 'Meganium-Mega', 'Pyroar-Mega', 'Starmie-Mega', 'Victreebel-Mega', 'Scovillain-Mega', 'Heatran-Mega', 'Tatsugiri-Mega'],
 		teambuilderFormat: 'National Dex', 
 		onValidateTeam(team, format) {
             for (const set of team) {
