@@ -1,8 +1,4 @@
 export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDataTable = {
-	dustcrusherboost: {
-		name: 'Dust Crusher boost',
-		noCopy: true,
-	},
 	blackholebombtrap: {
 		name: 'Black Hole Bomb trap',
 		noCopy: true,

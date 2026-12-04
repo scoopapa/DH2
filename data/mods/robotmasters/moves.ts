@@ -458,7 +458,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		num: -1022, accuracy: 90, basePower: 85, category: "Special", name: "Dust Crusher", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onBasePower(basePower, source) {
-			if (source.volatiles['dustcrusherboost']) return this.chainModify(1.5);
+			if (source.ateBerry) return this.chainModify(1.5);
 		},
 		target: "normal", type: "Steel",
 	},
