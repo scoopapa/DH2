@@ -5,7 +5,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Ignores the target's Ability.",
 		desc: "Ignores the target's Ability.",
 		num: -1034,
-		accuracy: 90, basePower: 100, category: "Special", name: "Fire Storm", pp: 10, priority: 0,
+		accuracy: 100, basePower: 100, category: "Special", name: "Fire Storm", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
@@ -19,7 +19,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	hyperbomb: {
 		shortDesc: "Deals 0, 90, 120, or 150 power at random. Super effective against Rock types. Bomb/Ball move.",
 		num: -1035,
-		accuracy: 85, basePower: 0, category: "Special", name: "Hyper Bomb", pp: 10, priority: 0,
+		accuracy: 90, basePower: 0, category: "Special", name: "Hyper Bomb", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
@@ -91,7 +91,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Normal",
 	},
 	rollingcutter: {
-		shortDesc: "Has no type resistances, though Ghost types remain immune. Increased critical-hit chance. Slicing move.",
+		shortDesc: "Has no type resistances, though Ghost types remain immune. Slicing move.",
 		num: -1038,
 		accuracy: 100, basePower: 70, category: "Physical", name: "Rolling Cutter", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
@@ -100,7 +100,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-anim', pokemon, "Razor Leaf", target);
 			this.add('-anim', pokemon, "X-Scissor", target);
 		},
-		critRatio: 2,
 		onEffectiveness(typeMod, target, type) {
 			if (type !== "Ghost" && typeMod < 0) return 0;
 		},
@@ -142,22 +141,21 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	metalblade: {
 		shortDesc: "Super effective against Steel types. Slicing move.",
-		num: -1001, accuracy: 100, basePower: 80, category: "Physical", name: "Metal Blade", pp: 10, priority: 0,
+		num: -1001, accuracy: 100, basePower: 70, category: "Physical", name: "Metal Blade", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		onEffectiveness(typeMod, target, type) {
-			if (type === "Steel") return 1;
+			if (target.hasType("Steel") && type === "Steel") return 1;
 		},
 		target: "normal", type: "Steel",
 	},
 	airshooter: {
-		shortDesc: "Sets Tailwind on the user's side and raises the user's Special Attack by 1 stage. Wind move.",
+		shortDesc: "Sets Tailwind on the user's side and raises the user's Special Attack by 1 stage if Tailwind is successfully set. Wind move.",
 		num: -1002, accuracy: true, basePower: 0, category: "Status", name: "Air Shooter", pp: 10, priority: 0,
 		flags: {metronome: 1, wind: 1},
 		onHit(pokemon) {
-			pokemon.side.addSideCondition("tailwind");
-			this.boost({spa: 1}, pokemon, pokemon);
+			if (pokemon.side.addSideCondition("tailwind")) this.boost({spa: 1}, pokemon, pokemon);
 		},
-		target: "self", type: "Flying",
+		target: "self", type: "Normal",
 	},
 	bubblelead: {
 		shortDesc: "Deals more damage the slower the user is than the target.",
@@ -179,7 +177,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	quickboomerang: {
 		shortDesc: "Hits twice. Can hit a target attempting to switch out.",
 		num: -1004,
-		accuracy: 100, basePower: 35, category: "Physical", name: "Quick Boomerang", pp: 10, priority: 0,
+		accuracy: 100, basePower: 25, category: "Physical", name: "Quick Boomerang", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		multihit: 2,
 		beforeTurnCallback(pokemon, target) {
@@ -236,13 +234,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Steel",
 	},
 	flashstopper: {
-		shortDesc: "Lowers every other active PokÃ©mon's Speed and Evasion by 3 stages.",
+		shortDesc: "Sets opposing active Pokemon's Speed and Evasion to -3, then restores 1 stage each turn for 3 turns.",
 		num: -1006, accuracy: true, basePower: 0, category: "Status", name: "Flash Stopper", pp: 10, priority: 0,
 		flags: {metronome: 1},
 		onHitField(target, source) {
 			for (const pokemon of this.getAllActive()) {
-				if (pokemon === source) continue;
-				this.boost({spe: -3, evasion: -3}, pokemon, source);
+				if (pokemon.side === source.side) continue;
+				pokemon.addVolatile("flashstopper", source, this.dex.getActiveMove("flashstopper"));
 			}
 		},
 		target: "all", type: "Normal",
@@ -275,10 +273,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "self", type: "Grass",
 	},
 	needlecannon: {
-		shortDesc: "Hits 2â€“5 times, then sets Sharp Steel on the target's side. Bomb/Ball move.",
-		num: -1009, accuracy: 100, basePower: 15, category: "Physical", name: "Needle Cannon", pp: 10, priority: 0,
+		shortDesc: "Sets Sharp Steel on the target's side after a successful hit. Bomb/Ball move.",
+		num: -1009, accuracy: 90, basePower: 65, category: "Physical", name: "Needle Cannon", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		multihit: [2, 5],
 		// Damage resolves first; then Sharp Steel is set on the target's side.
 		onHit(target, source) {
 			target.side.addSideCondition("sharpsteel", source, this.dex.getActiveMove("needlecannon"));
@@ -286,17 +283,16 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Normal",
 	},
 	magnetmissile: {
-		shortDesc: "Deals neutral damage and bypasses accuracy checks against Electric- and Steel-type targets. Gains 20% power if the user holds a Magnet.",
-		num: -1010, accuracy: 80, basePower: 110, category: "Special", name: "Magnet Missile", pp: 10, priority: 0,
+		shortDesc: "Never misses. After a hit, the user's next move against that target cannot miss. Gains 20% power if the user holds a Magnet.",
+		num: -1010, accuracy: true, basePower: 90, category: "Special", name: "Magnet Missile", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		onEffectiveness(typeMod, target, type) {
-			if (type === "Electric" || type === "Steel") return 0;
-		},
-		onModifyMove(move, pokemon, target) {
-			if (target && (target.hasType("Electric") || target.hasType("Steel"))) move.accuracy = true;
-		},
 		onBasePower(basePower, pokemon) {
 			if (pokemon.hasItem("magnet")) return this.chainModify(1.2);
+		},
+		onHit(target, source) {
+			if (source.addVolatile("lockon", target)) {
+				this.add("-activate", source, "move: Lock-On", "[of] " + target);
+			}
 		},
 		target: "normal", type: "Steel",
 	},
@@ -327,6 +323,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		overrideOffensiveStat: "spe",
 		onAfterHit(target, source) {
+			if (!source.hp) return;
 			// Match Rapid Spin's removal effects, including Leech Seed and partial trapping.
 			if (source.removeVolatile('leechseed')) {
 				this.add('-end', source, 'Leech Seed', '[from] move: Top Spin', `[of] ${source}`);
@@ -376,18 +373,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Dragon",
 	},
 	sparkshock: {
-		shortDesc: "Hits 2â€“5 times.",
-		num: -1015, accuracy: 100, basePower: 25, category: "Physical", name: "Spark Shock", pp: 10, priority: 0,
+		shortDesc: "A reliable physical Electric-type attack with a 10% chance to paralyze the target.",
+		num: -1015, accuracy: 100, basePower: 90, category: "Physical", name: "Spark Shock", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		multihit: [2, 5],
+		secondary: {chance: 10, status: "par"},
 		target: "normal", type: "Electric",
 	},
 	shadowblade: {
-		shortDesc: "Hits twice. Each hit has a 50% chance to poison the target. Slicing move.",
+		shortDesc: "Hits twice. Each hit has a 33% chance to poison the target. Slicing move.",
 		num: -1016, accuracy: 100, basePower: 40, category: "Physical", name: "Shadow Blade", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		multihit: 2,
-		secondary: {chance: 50, status: "psn"},
+		secondary: {chance: 33, status: "psn"},
 		target: "normal", type: "Dark",
 	},
 	brightburst: {
@@ -399,12 +396,26 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Normal",
 	},
 	rainflush: {
-		shortDesc: "Deals damage, then starts Rain. Has a 20% chance to badly poison the target.",
-		num: -1018, accuracy: 100, basePower: 65, category: "Special", name: "Rain Flush", pp: 10, priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
+		shortDesc: "Starts Rain and badly poisons all active Pokemon. Fails if Rain is active or cannot be set.",
+		num: -1018, accuracy: true, basePower: 0, category: "Status", name: "Rain Flush", pp: 10, priority: 0,
+		flags: {metronome: 1},
+		onTryMove(pokemon) {
+			if (['raindance', 'primordialsea', 'desolateland'].includes(this.field.weather)) {
+				this.add('-fail', pokemon, 'move: Rain Flush');
+				this.attrLastMove('[still]');
+				return null;
+			}
+		},
 		weather: "raindance",
-		secondary: {chance: 20, status: "tox"},
-		target: "normal", type: "Water",
+		onHitField(target, source, move) {
+			let success = false;
+			for (const pokemon of this.getAllActive()) {
+				if (pokemon.trySetStatus('tox', source, move)) success = true;
+			}
+			return success;
+		},
+		secondary: null,
+		target: "all", type: "Water",
 	},
 	drillbomb: {
 		shortDesc: "Calculates damage using the target's Special Defense instead of its Defense. Bomb move.",
@@ -441,22 +452,22 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Normal",
 	},
 	dustcrusher: {
-		shortDesc: "Can only be used after the user has consumed a Berry.",
-		num: -1022, accuracy: 85, basePower: 130, category: "Special", name: "Dust Crusher", pp: 10, priority: 0,
+		shortDesc: "Power is multiplied by 1.5x after the user consumes a Berry, until it switches out.",
+		num: -1022, accuracy: 90, basePower: 85, category: "Special", name: "Dust Crusher", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		onTry(source) {
-			return source.ateBerry;
+		onBasePower(basePower, source) {
+			if (source.volatiles['dustcrusherboost']) return this.chainModify(1.5);
 		},
 		target: "normal", type: "Steel",
 	},
 	divemissile: {
-		shortDesc: "Lowers the target's Defense by 1 stage. Bypasses accuracy checks in Rain.",
+		shortDesc: "30% chance to lower the target's Defense by 1 stage. Bypasses accuracy checks in Rain.",
 		num: -1023, accuracy: 80, basePower: 110, category: "Physical", name: "Dive Missile", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
 		onModifyMove(move) {
 			if (this.field.isWeather("raindance")) move.accuracy = true;
 		},
-		secondary: {chance: 100, boosts: {def: -1}},
+		secondary: {chance: 30, boosts: {def: -1}},
 		target: "normal", type: "Normal",
 	},
 	skullbarrier: {
@@ -482,9 +493,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 
 	dynamobolt: {
-		shortDesc: "-4 priority. Doubles in power if the user has taken damage during the turn.",
+		shortDesc: "Hits all adjacent foes. -4 priority. Doubles in power if the user has taken damage during the turn.",
 		num: -1041, accuracy: 100, basePower: 70, category: "Special", name: "Dynamo Bolt", pp: 10, priority: -4,
-		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Electric",
+		flags: {protect: 1, mirror: 1, metronome: 1}, target: "allAdjacentFoes", type: "Electric",
 		onBasePower(basePower, pokemon) {
 			// lastDamage is reset when the user starts its move; hurtThisTurn
 			// correctly preserves damage taken earlier in the same turn.
@@ -502,10 +513,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 	},
 	spreaddrill: {
-		shortDesc: "Deals damage, then starts a Sandstorm. Has a 20% chance to flinch the target.",
+		shortDesc: "Deals damage, then starts a Sandstorm.",
 		num: -1043, accuracy: 100, basePower: 85, category: "Physical", name: "Spread Drill", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Steel",
-		secondary: {chance: 20, volatileStatus: "flinch"},
 		onHit() { this.field.setWeather("sandstorm"); },
 	},
 	remotemine: {
@@ -529,7 +539,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	waveburner: {
 		shortDesc: "Doubles in power against grounded targets during Grassy Terrain. Removes Grassy Terrain if the move succeeds.",
-		num: -1045, accuracy: 100, basePower: 80, category: "Special", name: "Wave Burner", pp: 10, priority: 0,
+		num: -1045, accuracy: 100, basePower: 75, category: "Special", name: "Wave Burner", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Fire",
 		onBasePower(basePower, source, target) {
 			if (this.field.isTerrain("grassyterrain") && target.isGrounded()) return this.chainModify(2);
@@ -544,12 +554,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {protect: 1, mirror: 1, metronome: 1}, drain: [1, 2], target: "normal", type: "Psychic",
 	},
 	concreteshot: {
-		shortDesc: "Changes the target to pure Rock type and lowers its Speed by 2 stages.",
+		shortDesc: "Changes the target to pure Rock type and lowers its Speed by 1 stage.",
 		num: -1047, accuracy: true, basePower: 0, category: "Status", name: "Concrete Shot", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Rock",
 		onHit(target) {
 			if (target.setType("Rock")) this.add("-start", target, "typechange", "Rock", "[from] move: Concrete Shot");
-			this.boost({spe: -2}, target);
+			this.boost({spe: -1}, target);
 		},
 	},
 	tornadoblow: {
@@ -560,10 +570,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onHit(target, source) { source.side.removeSideCondition("tailwind"); },
 	},
 	lasertrident: {
-		shortDesc: "Has a 20% chance to flinch the target.",
+		shortDesc: "Calculates damage using the target's Defense instead of Special Defense.",
 		num: -1049, accuracy: 100, basePower: 90, category: "Special", name: "Laser Trident", pp: 10, priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Fairy",
-		secondary: {chance: 20, volatileStatus: "flinch"},
+		flags: {protect: 1, mirror: 1, metronome: 1}, overrideDefensiveStat: "def", target: "normal", type: "Fairy",
 	},
 	jewelsatellite: {
 		shortDesc: "Starts Rainbow on the user's side. If successful, raises the user's Special Attack by 1 stage.",
@@ -596,32 +605,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 	},
 	blackholebomb: {
-		shortDesc: "Traps the target and lowers its Speed and Evasion by 1 stage at the end of each turn. Ends if the user switches out. Bomb/Ball move.",
+		shortDesc: "Traps the target for 3 turns and lowers its Evasion by 1 stage at the end of each turn. Bomb/Ball move.",
 		num: -1053, accuracy: true, basePower: 0, category: "Status", name: "Black Hole Bomb", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1}, target: "normal", type: "Psychic",
 		onTryImmunity(target) {
 			return this.dex.getImmunity("trapped", target);
 		},
-		volatileStatus: "blackholebomb",
-		condition: {
-			noCopy: true,
-			onStart(pokemon, source) {
-				this.add("-start", pokemon, "move: Black Hole Bomb", `[of] ${source}`);
-			},
-			onResidualOrder: 14,
-			onResidual(pokemon) {
-				const source = this.effectState.source;
-				if (source && (!source.isActive || source.hp <= 0 || !source.activeTurns)) {
-					pokemon.removeVolatile("blackholebomb");
-					this.add("-end", pokemon, "Black Hole Bomb", "[partiallytrapped]", "[silent]");
-					return;
-				}
-				this.boost({spe: -1, evasion: -1}, pokemon, source, this.dex.getActiveMove("blackholebomb"));
-			},
-			onTrapPokemon(pokemon) {
-				if (this.effectState.source?.isActive) pokemon.tryTrap();
-			},
-		},
+		volatileStatus: "partiallytrapped",
 	},
 
 	plugball: {
@@ -671,7 +661,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 
 	// Mega Man 5 Stardroid signature moves.
 	sparkchaser: {
-		shortDesc: "Hits 2â€“5 times. Calculates damage using the target's Defense instead of its Special Defense.",
+		shortDesc: "Hits 2Ã¢â‚¬â€œ5 times. Calculates damage using the target's Defense instead of its Special Defense.",
 		num: -1055, accuracy: 90, basePower: 25, category: "Special", name: "Spark Chaser", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1}, multihit: [2, 5], overrideDefensiveStat: "def",
 		target: "normal", type: "Normal",
@@ -699,7 +689,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		secondary: {chance: 30, volatileStatus: "electrify"},
 	},
 	blackhole: {
-		shortDesc: "+4 priority. Protects the user from damaging attacks for the turn and lowers all opponents' Speed by 1 stage. Blocking a non-contact damaging move adds a Stockpile counter. Consecutive uses become less reliable.",
+		shortDesc: "+4 priority. Protects the user from damaging attacks for the turn and lowers all opponents' Speed by 1 stage. Consecutive uses become less reliable.",
 		num: -1060, accuracy: true, basePower: 0, category: "Status", name: "Black Hole", pp: 5, priority: 4,
 		flags: {noassist: 1, failcopycat: 1}, stallingMove: true, volatileStatus: "blackhole", target: "self", type: "Psychic",
 		onPrepareHit(pokemon) {
@@ -725,9 +715,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				const lockedmove = source.getVolatile("lockedmove");
 				if (lockedmove && source.volatiles["lockedmove"].duration === 2) {
 					delete source.volatiles["lockedmove"];
-				}
-				if (move.category !== "Status" && !move.flags.contact) {
-					target.addVolatile("blackholestockpile", target, this.dex.getActiveMove("blackhole"));
 				}
 				return this.NOT_FAIL;
 			},
@@ -771,5 +758,292 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 	},
 
-};
+	// Dive can be intercepted by Dive Missile while the target is underwater.
+	dive: {
+		inherit: true,
+		condition: {
+			duration: 2,
+			onImmunity(type, pokemon) {
+				if (type === 'sandstorm' || type === 'hail') return false;
+			},
+			onInvulnerability(target, source, move) {
+				if (['surf', 'whirlpool', 'divemissile'].includes(move.id)) return;
+				return false;
+			},
+			onSourceModifyDamage(damage, source, target, move) {
+				if (move.id === 'surf' || move.id === 'whirlpool') return this.chainModify(2);
+			},
+		},
+	},
 
+	// Overrides for Robot Masters delayed-attack interactions.
+	rapidspin: {
+		inherit: true,
+		onAfterHit(target, pokemon, move) {
+			if (!move.hasSheerForce) {
+				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
+					this.add('-end', pokemon, 'Leech Seed', '[from] move: Rapid Spin', '[of] ' + pokemon);
+				}
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+				for (const condition of sideConditions) {
+					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Rapid Spin', '[of] ' + pokemon);
+					}
+				}
+				for (let position = 0; position < pokemon.side.slotConditions.length; position++) {
+					const delayedMove = pokemon.side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete pokemon.side.slotConditions[position]['futuremove'];
+					this.add('-end', pokemon.side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Rapid Spin', '[of] ' + pokemon);
+				}
+				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
+					pokemon.removeVolatile('partiallytrapped');
+				}
+			}
+		},
+		onAfterSubDamage(damage, target, pokemon, move) {
+			if (!move.hasSheerForce) {
+				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
+					this.add('-end', pokemon, 'Leech Seed', '[from] move: Rapid Spin', '[of] ' + pokemon);
+				}
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+				for (const condition of sideConditions) {
+					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Rapid Spin', '[of] ' + pokemon);
+					}
+				}
+				for (let position = 0; position < pokemon.side.slotConditions.length; position++) {
+					const delayedMove = pokemon.side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete pokemon.side.slotConditions[position]['futuremove'];
+					this.add('-end', pokemon.side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Rapid Spin', '[of] ' + pokemon);
+				}
+				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
+					pokemon.removeVolatile('partiallytrapped');
+				}
+			}
+		},
+	},
+
+	mortalspin: {
+		inherit: true,
+		onAfterHit(target, pokemon, move) {
+			if (!move.hasSheerForce) {
+				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
+					this.add('-end', pokemon, 'Leech Seed', '[from] move: Mortal Spin', '[of] ' + pokemon);
+				}
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+				for (const condition of sideConditions) {
+					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Mortal Spin', '[of] ' + pokemon);
+					}
+				}
+				for (let position = 0; position < pokemon.side.slotConditions.length; position++) {
+					const delayedMove = pokemon.side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete pokemon.side.slotConditions[position]['futuremove'];
+					this.add('-end', pokemon.side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Mortal Spin', '[of] ' + pokemon);
+				}
+				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
+					pokemon.removeVolatile('partiallytrapped');
+				}
+			}
+		},
+		onAfterSubDamage(damage, target, pokemon, move) {
+			if (!move.hasSheerForce) {
+				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
+					this.add('-end', pokemon, 'Leech Seed', '[from] move: Mortal Spin', '[of] ' + pokemon);
+				}
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+				for (const condition of sideConditions) {
+					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Mortal Spin', '[of] ' + pokemon);
+					}
+				}
+				for (let position = 0; position < pokemon.side.slotConditions.length; position++) {
+					const delayedMove = pokemon.side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete pokemon.side.slotConditions[position]['futuremove'];
+					this.add('-end', pokemon.side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Mortal Spin', '[of] ' + pokemon);
+				}
+				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
+					pokemon.removeVolatile('partiallytrapped');
+				}
+			}
+		},
+	},
+
+	defog: {
+		inherit: true,
+		onHit(target, source, move) {
+			let success = false;
+			if (!target.volatiles['substitute'] || move.infiltrates) success = !!this.boost({evasion: -1});
+			const removeTarget = [
+				'reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', 'spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge',
+			];
+			const removeAll = [
+				'spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge',
+			];
+			for (const targetCondition of removeTarget) {
+				if (target.side.removeSideCondition(targetCondition)) {
+					if (!removeAll.includes(targetCondition)) continue;
+					this.add('-sideend', target.side, this.dex.conditions.get(targetCondition).name, '[from] move: Defog', '[of] ' + source);
+					success = true;
+				}
+			}
+			for (const sideCondition of removeAll) {
+				if (source.side.removeSideCondition(sideCondition)) {
+					this.add('-sideend', source.side, this.dex.conditions.get(sideCondition).name, '[from] move: Defog', '[of] ' + source);
+					success = true;
+				}
+			}
+			for (const side of this.sides) {
+				for (let position = 0; position < side.slotConditions.length; position++) {
+					const delayedMove = side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete side.slotConditions[position]['futuremove'];
+					this.add('-end', side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Defog', '[of] ' + source);
+					success = true;
+				}
+			}
+			this.field.clearTerrain();
+			return success;
+		},
+	},
+
+	tidyup: {
+		inherit: true,
+		onHit(pokemon) {
+			let success = false;
+			for (const active of this.getAllActive()) {
+				if (active.removeVolatile('substitute')) success = true;
+			}
+			const removeAll = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+			const sides = [pokemon.side, ...pokemon.side.foeSidesWithConditions()];
+			for (const side of sides) {
+				for (const sideCondition of removeAll) {
+					if (side.removeSideCondition(sideCondition)) {
+						this.add('-sideend', side, this.dex.conditions.get(sideCondition).name);
+						success = true;
+					}
+				}
+			}
+			for (const side of sides) {
+				for (let position = 0; position < side.slotConditions.length; position++) {
+					const delayedMove = side.slotConditions[position]['futuremove'];
+					if (!delayedMove || !['crashbomber', 'remotemine'].includes(delayedMove.move)) continue;
+					delete side.slotConditions[position]['futuremove'];
+					this.add('-end', side.active[position], 'move: ' + this.dex.moves.get(delayedMove.move).name, '[from] move: Tidy Up', '[of] ' + pokemon);
+					success = true;
+				}
+			}
+			if (success) this.add('-activate', pokemon, 'move: Tidy Up');
+			return !!this.boost({atk: 1, spe: 1}, pokemon, pokemon, null, false, true) || success;
+		},
+	},
+
+	courtchange: {
+		inherit: true,
+		onHitField(target, source) {
+			const sideConditions = [
+				'mist', 'lightscreen', 'reflect', 'spikes', 'safeguard', 'tailwind', 'toxicspikes', 'stealthrock', 'waterpledge', 'firepledge', 'grasspledge', 'stickyweb', 'auroraveil', 'gmaxsteelsurge', 'gmaxcannonade', 'gmaxvinelash', 'gmaxwildfire',
+			];
+			let success = false;
+			let offset = 0;
+			// The list of all sides in counterclockwise order (used for FFA rotation).
+			const sides = [this.sides[0], this.sides[2]!, this.sides[1], this.sides[3]!];
+			if (this.gameType === "freeforall") {
+				// random integer from 1-3 inclusive
+				offset = this.random(3) + 1;
+				const temp: {[k: number]: typeof source.side.sideConditions} = {0: {}, 1: {}, 2: {}, 3: {}};
+				for (const side of sides) {
+					for (const id in side.sideConditions) {
+						if (!sideConditions.includes(id)) continue;
+						temp[side.n][id] = side.sideConditions[id];
+						delete side.sideConditions[id];
+						const effectName = this.dex.conditions.get(id).name;
+						this.add('-sideend', side, effectName, '[silent]');
+						success = true;
+					}
+				}
+				for (let i = 0; i < 4; i++) {
+					const sourceSideConditions = temp[sides[i].n];
+					const targetSide = sides[(i + offset) % 4]; // the next side in rotation
+					for (const id in sourceSideConditions) {
+						targetSide.sideConditions[id] = sourceSideConditions[id];
+						const effectName = this.dex.conditions.get(id).name;
+						let layers = sourceSideConditions[id].layers || 1;
+						for (; layers > 0; layers--) this.add('-sidestart', targetSide, effectName, '[silent]');
+					}
+				}
+			} else {
+				const sourceSideConditions = source.side.sideConditions;
+				const targetSideConditions = source.side.foe.sideConditions;
+				const sourceTemp: typeof sourceSideConditions = {};
+				const targetTemp: typeof targetSideConditions = {};
+				for (const id in sourceSideConditions) {
+					if (!sideConditions.includes(id)) continue;
+					sourceTemp[id] = sourceSideConditions[id];
+					delete sourceSideConditions[id];
+					success = true;
+				}
+				for (const id in targetSideConditions) {
+					if (!sideConditions.includes(id)) continue;
+					targetTemp[id] = targetSideConditions[id];
+					delete targetSideConditions[id];
+					success = true;
+				}
+				for (const id in sourceTemp) {
+					targetSideConditions[id] = sourceTemp[id];
+				}
+				for (const id in targetTemp) {
+					sourceSideConditions[id] = targetTemp[id];
+				}
+				this.add('-swapsideconditions');
+			}
+			// Move pending Robot Masters delayed attacks with Court Change, preserving their slot and timer.
+			if (this.gameType === 'freeforall') {
+				const delayedMoves = sides.map(side => side.slotConditions.map(slot => {
+					const delayedMove = slot['futuremove'];
+					return delayedMove && ['crashbomber', 'remotemine'].includes(delayedMove.move) ? delayedMove : null;
+				}));
+				// Clear every source slot before writing any destination slots.
+				// Otherwise a later iteration can erase a delayed move just transferred into that side.
+				for (let i = 0; i < sides.length; i++) {
+					for (let position = 0; position < delayedMoves[i].length; position++) {
+						if (delayedMoves[i][position]) delete sides[i].slotConditions[position]['futuremove'];
+					}
+				}
+				for (let i = 0; i < sides.length; i++) {
+					for (let position = 0; position < delayedMoves[i].length; position++) {
+						const delayedMove = delayedMoves[i][position];
+						if (!delayedMove) continue;
+						const targetSide = sides[(i + offset) % sides.length];
+						targetSide.slotConditions[position]['futuremove'] = delayedMove;
+						success = true;
+					}
+				}
+			} else {
+				const sourceDelayed = source.side.slotConditions.map(slot => {
+					const delayedMove = slot['futuremove'];
+					return delayedMove && ['crashbomber', 'remotemine'].includes(delayedMove.move) ? delayedMove : null;
+				});
+				const targetDelayed = source.side.foe.slotConditions.map(slot => {
+					const delayedMove = slot['futuremove'];
+					return delayedMove && ['crashbomber', 'remotemine'].includes(delayedMove.move) ? delayedMove : null;
+				});
+				for (let position = 0; position < source.side.slotConditions.length; position++) {
+					if (sourceDelayed[position]) delete source.side.slotConditions[position]['futuremove'];
+					if (targetDelayed[position]) delete source.side.foe.slotConditions[position]['futuremove'];
+				}
+				for (let position = 0; position < sourceDelayed.length; position++) {
+					if (sourceDelayed[position]) source.side.foe.slotConditions[position]['futuremove'] = sourceDelayed[position]!;
+					if (targetDelayed[position]) source.side.slotConditions[position]['futuremove'] = targetDelayed[position]!;
+				}
+				if (sourceDelayed.some(Boolean) || targetDelayed.some(Boolean)) success = true;
+			}
+			if (!success) return false;
+			this.add('-activate', source, 'move: Court Change');
+		},
+	},
+};
