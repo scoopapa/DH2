@@ -15,12 +15,15 @@ const ROBOT_MASTERS_ROSTER = new Set([
 ]);
 
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
-	berryboost: {
-		name: 'Berry Boost',
+	ateberryresetonswitch: {
+		name: 'Ate-Berry Reset on Switch',
 		onAfterUseItem(item, pokemon) {
 			if (item.isBerry && pokemon.hasMove('dustcrusher')) {
 				pokemon.addVolatile('dustcrusherboost');
 			}
+		},
+		onSwitchOut(pokemon) {
+			pokemon.ateBerry = false;
 		},
 	},
 	robotmastersclause: {

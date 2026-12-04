@@ -6,6 +6,6 @@ export const Formats: FormatData[] = [
 		desc: "Mega Man, Robot Masters, and Stardroids only.",
 		mod: "robotmasters",
 		teambuilderFormat: "National Dex",
-		ruleset: ["Gen 9 OU", "!Sleep Moves Clause", "Robot Masters Clause", "Berry Boost"],
+		ruleset: ["Gen 9 OU", "!Sleep Moves Clause", "Robot Masters Clause", "Ate-Berry Reset on Switch"],
 	},
 ];

@@ -3,47 +3,27 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		name: 'Dust Crusher boost',
 		noCopy: true,
 	},
-	partiallytrapped: {
-		name: 'partiallytrapped',
-		duration: 5,
-		durationCallback(target, source, sourceEffect) {
-			// Black Hole Bomb gets three full residual ticks; the application turn also counts toward duration.
-			if (sourceEffect?.id === 'blackholebomb') return 4;
-			if (source?.hasItem('gripclaw')) return 7;
-			return this.random(4, 6);
-		},
+	blackholebombtrap: {
+		name: 'Black Hole Bomb trap',
+		noCopy: true,
+		duration: 4,
 		onStart(pokemon, source) {
-			this.add('-activate', pokemon, 'move: ' + this.effectState.sourceEffect, '[of] ' + source);
-			if (this.effectState.sourceEffect.id !== 'blackholebomb') {
-				this.effectState.boundDivisor = source.hasItem('bindingband') ? 6 : 8;
-			}
+			this.add('-activate', pokemon, 'move: Black Hole Bomb', '[of] ' + source);
 		},
 		onResidualOrder: 13,
 		onResidual(pokemon) {
 			const source = this.effectState.source;
-			const sourceEffect = this.effectState.sourceEffect;
-			const isBlackHoleBomb = sourceEffect.id === 'blackholebomb';
-			// G-Max Centiferno and G-Max Sandblast continue even after the user leaves the field.
-			const gmaxEffect = ['gmaxcentiferno', 'gmaxsandblast'].includes(sourceEffect.id);
-			if (source && (!source.isActive || source.hp <= 0 || !source.activeTurns) && !gmaxEffect) {
-				delete pokemon.volatiles['partiallytrapped'];
-				this.add('-end', pokemon, sourceEffect, '[partiallytrapped]', '[silent]');
+			if (source && (!source.isActive || source.hp <= 0 || !source.activeTurns)) {
+				pokemon.removeVolatile('blackholebombtrap');
 				return;
 			}
-			if (isBlackHoleBomb) {
-				this.boost({evasion: -1}, pokemon, source, this.dex.getActiveMove('blackholebomb'));
-				return;
-			}
-			this.damage(pokemon.baseMaxhp / this.effectState.boundDivisor);
-		},
-		onEnd(pokemon) {
-			this.add('-end', pokemon, this.effectState.sourceEffect, '[partiallytrapped]');
+			this.boost({evasion: -1}, pokemon, source, this.dex.getActiveMove('blackholebomb'));
 		},
 		onTrapPokemon(pokemon) {
-			const gmaxEffect = ['gmaxcentiferno', 'gmaxsandblast'].includes(this.effectState.sourceEffect.id);
-			if (this.effectState.source?.isActive || gmaxEffect) pokemon.tryTrap();
+			if (this.effectState.source?.isActive) pokemon.tryTrap();
 		},
 	},
+
 	flashstopper: {
 		name: "Flash Stopper",
 		noCopy: true,
