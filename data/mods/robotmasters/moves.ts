@@ -341,7 +341,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				this.add('-end', source.side.active[position], 'move: ' + move.name);
 			}
 			if (source.volatiles['partiallytrapped']) source.removeVolatile('partiallytrapped');
-			if (source.volatiles['blackholebombtrap']) source.removeVolatile('blackholebombtrap');
 		},
 		onAfterSubDamage(damage, target, source) {
 			if (!source.hp) return;
@@ -361,7 +360,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				this.add('-end', source.side.active[position], 'move: ' + move.name);
 			}
 			if (source.volatiles['partiallytrapped']) source.removeVolatile('partiallytrapped');
-			if (source.volatiles['blackholebombtrap']) source.removeVolatile('blackholebombtrap');
 		},
 		target: "normal", type: "Normal",
 	},
@@ -613,7 +611,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onTryImmunity(target) {
 			return this.dex.getImmunity("trapped", target);
 		},
-		volatileStatus: "blackholebombtrap",
+		volatileStatus: "partiallytrapped",
 	},
 
 	plugball: {
@@ -801,9 +799,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
 					pokemon.removeVolatile('partiallytrapped');
 				}
-				if (pokemon.hp && pokemon.volatiles['blackholebombtrap']) {
-					pokemon.removeVolatile('blackholebombtrap');
-				}
 			}
 		},
 		onAfterSubDamage(damage, target, pokemon, move) {
@@ -825,9 +820,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				}
 				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
 					pokemon.removeVolatile('partiallytrapped');
-				}
-				if (pokemon.hp && pokemon.volatiles['blackholebombtrap']) {
-					pokemon.removeVolatile('blackholebombtrap');
 				}
 			}
 		},
@@ -855,9 +847,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
 					pokemon.removeVolatile('partiallytrapped');
 				}
-				if (pokemon.hp && pokemon.volatiles['blackholebombtrap']) {
-					pokemon.removeVolatile('blackholebombtrap');
-				}
 			}
 		},
 		onAfterSubDamage(damage, target, pokemon, move) {
@@ -879,9 +868,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				}
 				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
 					pokemon.removeVolatile('partiallytrapped');
-				}
-				if (pokemon.hp && pokemon.volatiles['blackholebombtrap']) {
-					pokemon.removeVolatile('blackholebombtrap');
 				}
 			}
 		},
