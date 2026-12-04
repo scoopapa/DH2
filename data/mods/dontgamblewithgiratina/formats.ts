@@ -11,7 +11,7 @@ export const Formats: FormatData[] = [
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Sleep Clause Mod', 'Evasion Clause', 'OHKO Clause'],
 		banlist: [
 			'Arena Trap', 'Shadow Tag', 'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang',
-			'Shed Tail', 'Baton Pass', 'Assist', 'Last Respects', 'Esthernite', 'Super Art 3 (Cuphead)', 'Super Art 3 (Chalice)'
+			'Shed Tail', 'Baton Pass', 'Assist', 'Last Respects', 'Esthernite', 'Super Art 3 (Cuphead)', 'Super Art 3 (Chalice)', 'Divine Relic'
 		],
 		teambuilderFormat: 'National Dex',
 		onValidateTeam(team, format) {
@@ -35,7 +35,7 @@ export const Formats: FormatData[] = [
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Evasion Clause', 'OHKO Clause', 'Gravity Sleep Clause'],
 		banlist: [
-			'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Assist', 'Devilite X', 'Devilite Y', 'Esthernite', 'Super Art 3 (Cuphead)', 'Super Art 3 (Chalice)'
+			'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Assist', 'Devilite X', 'Devilite Y', 'Esthernite', 'Super Art 3 (Cuphead)', 'Super Art 3 (Chalice)', 'Divine Relic'
 		],
 		teambuilderFormat: 'National Dex',
 		onValidateTeam(team, format) {
@@ -59,7 +59,7 @@ export const Formats: FormatData[] = [
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Evasion Clause', 'OHKO Clause', 'Gravity Sleep Clause'],
 		banlist: [
-			'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Assist'
+			'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang', 'Fissure', 'Guillotine', 'Horn Drill', 'Sheer Cold', 'Assist', 'Divine Relic'
 		],
 		teambuilderFormat: 'National Dex',
 		onValidateTeam(team, format) {
