@@ -377,7 +377,6 @@ sal: {
 	},
 	swiftspectre: {
 		learnset: {
-			swordsdance: ["9L1"],
 			trickroom: ["9L1"],
 			trick: ["9L1"],
 			shadowsneak: ["9L1"],
@@ -2188,6 +2187,7 @@ sal: {
 	},
 	patsymenthols: {
 		learnset: {
+			ballspin: ["9L1"],
 			iciclecrash: ["9L1"],
 			doubleedge: ["9L1"],
 			playrough: ["9L1"],
@@ -2253,6 +2253,7 @@ sal: {
 	},
 	pollenpolice: {
 		learnset: {
+			bodypress: ["9L1"],
 			splash: ["9L1"],
 			firstimpression: ["9L1"],
 			flail: ["9L1"],
@@ -2744,7 +2745,7 @@ sal: {
 			sleeptalk: ["9L1"],
 			alluringvoice: ["9L1"],
 			uproar: ["9L1"],
-			nastyplot: ["9L1"],
+			workup: ["9L1"],
 			moonblast: ["9L1"],
 			moonlight: ["9L1"],
 			roost: ["9L1"],
@@ -3314,7 +3315,6 @@ sal: {
 			hex: ["9L1"],
 			hypervoice: ["9L1"],
 			darkpulse: ["9L1"],
-			risingvoltage: ["9L1"],
 			nightshade: ["9L1"],
 			nastyplot: ["9L1"],
 			willowisp: ["9L1"],
@@ -4893,6 +4893,7 @@ sal: {
 	},
 	bishop: {
 		learnset: {
+			agility: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			flamethrower: ["9L1"],
