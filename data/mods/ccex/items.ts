@@ -91,7 +91,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		itemUser: ["Goddess Aqua"],
 		gen: 9,
 	},
-		vermtechgear: {
+	vermtechgear: {
 		name: "Verm-Tech Gear",
 		desc: "If held by The Verminator with Verm-Tech Net, it can use Depleter Turbo.",
 		spritenum: 647,
