@@ -752,7 +752,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		contestType: "Clever",
 	},
 	depelterturbo: { // TODO: Effect Not Coded
-		name: "Depleter Turbo",
+		name: "Depelter Turbo",
 		type: "Ground",
 		category: "Physical",
 		basePower: 125,
@@ -764,6 +764,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		isZ: "vermtechgear",
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Bug' || type === 'Grass') return 0;
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Thousand Arrows", target);
 		},
 		secondary: null,
 		target: "normal",
