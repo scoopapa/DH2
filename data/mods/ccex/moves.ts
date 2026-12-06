@@ -669,10 +669,18 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Status",
 		basePower: 0,
 		accuracy: true,
-		pp: 16,
+		pp: 10,
 		shortDesc: "Causes the target to hit only themselves with a random attacking move they know.",
 		priority: 3,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+		onDisableMove(pokemon) {
+			for (const moveSlot of pokemon.moveSlots) {
+				const move = this.dex.moves.get(moveSlot.id);
+				if (move.id === 'enchantment' && !pokemon?.hasItem('animusscroll')) {
+					pokemon.disableMove(moveSlot.id);
+				}
+			}
+		},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Nasty Plot", target);
