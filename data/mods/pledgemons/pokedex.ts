@@ -1,0 +1,38 @@
+export const Pokedex: {[k: string]: ModdedSpeciesData} = {
+	heatran: {
+		inherit: true,
+		otherFormes: ["Heatran-Mega"],
+		formeOrder: ["Heatran", "Heatran-Mega"],
+	},
+	heatranmega: {
+		num: 485,
+		name: "Heatran-Mega",
+		baseSpecies: "Heatran",
+		forme: "Mega",
+		types: ["Fire", "Steel"],
+		baseStats: {hp: 91, atk: 120, def: 106, spa: 175, spd: 141, spe: 67},
+		abilities: {0: "Water Compaction"},
+		heightm: 2.8,
+		weightkg: 570,
+		color: "Brown",
+		eggGroups: ["Undiscovered"],
+	},
+	tatsugiri: {
+		inherit: true,
+		otherFormes: ["Tatsugiri-Mega"],
+		formeOrder: ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy", "Tatsugiri-Mega"],
+	},
+	tatsugirimega: {
+		num: 978,
+		name: "Tatsugiri-Mega",
+		baseSpecies: "Tatsugiri",
+		forme: "Mega",
+		types: ["Dragon", "Water"],
+		baseStats: {hp: 68, atk: 65, def: 90, spa: 135, spd: 125, spe: 92},
+		abilities: {0: "Special Order"},
+		heightm: 0.6,
+		weightkg: 24,
+		color: "Red",
+		eggGroups: ["Water 2"],
+	},
+};
