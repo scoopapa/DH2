@@ -2600,4 +2600,162 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
+	reuniclus: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Zapdos-Galar',
+					item: 'choiceband',
+					ability: 'scrappy',
+					gender: 'N',
+					teraType: 'Fighting',
+					nature: 'Jolly',
+				},
+				['thunderouskick', 'bravebird'],
+				['knockoff', 'closecombat', 'uturn'],
+			],
+			[
+				{
+					species: 'Muk-Alola',
+					item: 'leftovers',
+					ability: 'corrosion',
+					teraType: 'Fairy',
+					nature: 'Careful',
+				},
+				['knockoff', 'toxic'],
+				['protect', 'poisonjab', 'drainpunch'],
+			],
+			[
+				{
+					species: 'Raging Bolt',
+					item: 'heavydutyboots',
+					ability: 'protosynthesis',
+					gender: 'N',
+					teraType: 'Fairy',
+					nature: 'Bold',
+				},
+				['voltswitch', 'dracometeor'],
+				['protect', 'wish'],
+			],
+			[
+				{
+					species: 'Heatran',
+					item: 'leftovers',
+					ability: 'flashfire',
+					gender: 'N',
+					teraType: 'Bug',
+					nature: 'Timid',
+				},
+				['magmastorm', 'taunt'],
+				['stealthrock', 'thundercage'],
+			],
+		],
+	},
+	lokix: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Dialga',
+					item: 'assaultvest',
+					ability: 'pressure',
+					gender: 'N',
+					teraType: 'Steel',
+					nature: 'Timid',
+				},
+				['dragonpulse', 'flashcannon'],
+				['bodypress', 'dragontail', 'voltswitch'],
+			],
+			[
+				{
+					species: 'Moltres',
+					item: 'heavydutyboots',
+					ability: 'flamebody',
+					gender: 'N',
+					teraType: ['Grass', 'Dragon', 'Fairy'],
+					nature: 'Timid',
+				},
+				['torchsong', 'roost'],
+				['hurricane', 'agility'],
+			],
+			[
+				{
+					species: 'Slowking-Galar',
+					item: 'leftovers',
+					ability: 'magicbounce',
+					teraType: ['Water', 'Fairy'],
+					nature: 'Bold',
+				},
+				['sludgebomb', 'chillyreception'],
+				['futuresight', 'slackoff'],
+			],
+			[
+				{
+					species: 'Zapdos-Galar',
+					item: 'leftovers',
+					ability: 'marvelscale',
+					gender: 'N',
+					teraType: 'Steel',
+					nature: 'Jolly',
+				},
+				['thunderouskick', 'knockoff'],
+				['rest', 'sleeptalk'],
+			],
+		],
+	},
+	dragapult: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Carbink',
+					item: 'leftovers',
+					ability: 'grassysurge',
+					gender: 'N',
+					teraType: 'Water',
+					nature: 'Careful',
+				},
+				['stealthrock', 'moonblast'],
+				['bodypress', 'irondefense'],
+			],
+			[
+				{
+					species: 'Grafaiai',
+					item: 'sitrusberry',
+					ability: 'unburden',
+					teraType: ['Ghost', 'Dark', 'Poison'],
+					nature: 'Adamant',
+				},
+				['bellydrum', 'gunkshot'],
+				['lowkick', 'knockoff'],
+			],
+			[
+				{
+					species: 'Grimmsnarl',
+					item: 'lightclay',
+					ability: 'prankster',
+					gender: 'M',
+					teraType: ['Ghost', 'Steel'],
+					nature: 'Careful',
+				},
+				['reflect', 'lightscreen'],
+				['teleport', 'spiritbreak'],
+			],
+			[
+				{
+					species: 'Typhlosion-Hisui',
+					item: ['choicescarf', 'choicespecs', 'heavydutyboots'],
+					ability: 'noguard',
+					teraType: 'Fire',
+					nature: 'Timid',
+				},
+				['eruption', 'inferno'],
+				['shadowball', 'focusblast'],
+			],
+		],
+	},
 };
