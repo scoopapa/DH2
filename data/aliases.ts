@@ -91,6 +91,7 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	mayhem: "[Gen 9] Random Battle Mayhem",
 	omotm: "[Gen 9] Pokemoves",
 	lcotm: "[Gen 9] Flipped",
+	dgwg: "[Gen 9] Don't Gamble With Giratina OU",
 
 	// mega evos
 	fabio: "Ampharos-Mega",
