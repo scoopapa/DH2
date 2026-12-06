@@ -670,7 +670,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 0,
 		accuracy: true,
 		pp: 10,
-		shortDesc: "Causes the target to hit only themselves with a random attacking move they know.",
+		shortDesc: "Causes the target to hit only themselves with a random attacking move they know. Cannot be used twice in a row, and cannot be selected if the user is not holding the Animus Scroll",
 		priority: 3,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onDisableMove(pokemon) {
@@ -787,7 +787,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 90,
 		accuracy: 100,
 		pp: 15,
-		shortDesc: "Deals super-effective damage against Ghost-types; Normal-types are immune. Deals 50% more damage if the user has Sharpness.",
+		shortDesc: "Deals super-effective damage against Ghost-types; Normal-types are immune.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		onEffectiveness(typeMod, target, type) {
