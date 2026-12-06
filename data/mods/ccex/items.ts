@@ -91,6 +91,17 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		itemUser: ["Goddess Aqua"],
 		gen: 9,
 	},
+	vermtechgear: {
+		name: "Verm-Tech Gear",
+		desc: "If held by The Verminator with Verm-Tech Net, it can use Depleter Turbo.",
+		spritenum: 647,
+		onTakeItem: false,
+		zMove: "Depleter Turbo",
+		zMoveFrom: "Verm-Tech Net",
+		itemUser: ["The Verminator"],
+		gen: 9,
+	},
+
 	
 	//sig item
 	matrixofleadership: {
@@ -129,5 +140,12 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 		num: -3,
 		gen: 9,
+	},
+	animusscroll: { // TODO: NOT CODED YET
+		name: "Animus Scroll",
+		fling: {
+			basePower: 30,
+		},
+		shortDesc: "If equipped, allows Darkstalker to select Enchantment. The move cannot be selected if this item is removed.",
 	},
 };
