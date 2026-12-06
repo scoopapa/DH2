@@ -104,7 +104,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			chance: 100,
 			volatileStatus: 'torment',
 		},
-		target: "normal",
+		target: "allAdjacent",
 	},
 
 	ballspin: {
@@ -183,8 +183,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		},
 		onHit(target, source, move) {
 			let success = false;
-			if (pokemon.removeVolatile('leechseed')) {
-					this.add('-end', pokemon, 'Leech Seed', '[from] move: Constricting Smoke', `[of] ${pokemon}`);
+			if (source.removeVolatile('leechseed')) {
+					this.add('-end', source, 'Leech Seed', '[from] move: Constricting Smoke', `[of] ${source}`);
 				}
 			if (!target.volatiles['substitute'] || move.infiltrates) success = !!target.trySetStatus('brn', source, move);
 			const removeAll = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
@@ -358,7 +358,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		recoil: [66, 100],
 		willCrit: true,
 		isZ: "spreadiumz",
-		target: "normal",
+		target: "allAdjacent",
 		type: "Normal",
 		contestType: "Cool", 
 	},
@@ -1074,7 +1074,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			this.add('-fieldend', 'Fallen Tiles');
 			},
 		},
-		target: "any",
+		target: "allAdjacentFoes",
 		type: "Dark",
 	},
 
@@ -1116,7 +1116,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			this.add('-fieldend', 'Risen Tiles');
 			},
 		},
-		target: "any",
+		target: "allAdjacentFoes",
 		type: "Fairy",
 	},
 
