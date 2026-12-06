@@ -311,6 +311,112 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
+	keldeoresolute: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Zarude',
+					item: ['choiceband', 'choicescarf'],
+					ability: 'darkaura',
+					gender: 'N',
+					teraType: ['Electric', 'Fighting'],
+					nature: 'Jolly',
+				},
+				['powerwhip', 'knockoff'],
+				['closecombat', 'uturn'],
+			],
+			[
+				{
+					species: 'Manaphy',
+					item: 'leftovers',
+					ability: 'unaware',
+					gender: 'N',
+					teraType: ['Water', 'Grass'],
+					nature: 'Timid',
+				},
+				['tailglow', 'scald'],
+				['energyball', 'icebeam', 'alluringvoice'],
+			],
+			[
+				{
+					species: 'Volcanion',
+					item: 'assaultvest',
+					ability: 'waterabsorb',
+					gender: 'N',
+					teraType: ['Ground', 'Fire'],
+					nature: 'Sassy',
+				},
+				['steameruption', 'bitterblade'],
+				['earthquake', 'sludgebomb', 'flamecharge'],
+			],
+			[
+				{
+					species: 'Shaymin-Sky',
+					item: 'widelens',
+					ability: 'serenegrace',
+					gender: 'N',
+					teraType: 'Fire',
+					nature: 'Timid',
+				},
+				['seedflare', 'fusionflare'],
+				['substitute', 'leechseed'],
+			],
+		],
+	},
+	tsareena: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Ogerpon-Hearthflame',
+					item: 'hearthflamemask',
+					ability: 'grassysurge',
+					gender: 'F',
+					teraType: 'Fire',
+					nature: 'Jolly',
+				},
+				['ivycudgel', 'grassyglide'],
+				['hornleech', 'swordsdance'],
+			],
+			[
+				{
+					species: 'Primarina',
+					item: 'choicespecs',
+					ability: 'liquidvoice',
+					teraType: 'Water',
+					nature: 'Modest',
+				},
+				['clangingscales', 'flipturn'],
+				['energyball', 'moonblast'],
+			],
+			[
+				{
+					species: 'Gouging Fire',
+					item: 'choiceband',
+					ability: 'protosynthesis',
+					gender: 'N',
+					teraType: ['Fire', 'Ground'],
+					nature: 'Adamant',
+				},
+				['sacredfire', 'outrage'],
+				['dragonclaw', 'earthquake'],
+			],
+			[
+				{
+					species: 'Gyarados',
+					item: 'lumberry',
+					ability: ['moxie', 'intimidate'],
+					teraType: 'Flying',
+					nature: 'Jolly',
+				},
+				['dragondance', 'dragonascent'],
+				['earthquake', 'stoneedge', 'waterfall'],
+			],
+		],
+	},
 	zapdos: {
 		inherit: true,
 		hasMons: true,
@@ -1433,7 +1539,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		mons: [
 			[
 				{
-					species: 'Floette',
+					species: 'Floette-Eternal',
 					item: 'floettite',
 					ability: 'symbiosis',
 					teraType: 'Fairy',
@@ -1953,7 +2059,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 					nature: 'Adamant',
 				},
 				['swordsdance', 'suckerpunch'],
-				['ironhead', 'throatpunch', 'lowkick'],
+				['ironhead', 'throatchop', 'lowkick'],
 			],
 			[
 				{
@@ -2501,21 +2607,22 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		mons: [
 			[
 				{
-					species: 'gougingfire',
+					species: 'Gouging Fire',
 					item: 'heavydutyboots',
-					gender: 'N',
 					ability: 'intimidate',
+					gender: 'N',
 					teraType: 'Fairy',
-					nature: 'Careful',
+					nature: 'Adamant',
 				},
-				['stealthrock', 'gigatonhammer'],
-				['thunderwave', 'knockoff', 'encore'],
+				['flareblitz', 'dragonclaw'],
+				['dragondance', 'burningbulwark'],
 			],
 			[
 				{
-					species: 'hatterene',
+					species: 'Hatterene',
 					item: 'leftovers',
 					ability: 'magicbounce',
+					gender: 'F',
 					teraType: ['Steel', 'Water'],
 					nature: 'Modest',
 				},
@@ -2524,7 +2631,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 			[
 				{
-					species: 'ursaluna',
+					species: 'Ursaluna',
 					item: 'flameorb',
 					ability: 'guts',
 					teraType: 'Ghost',
@@ -2543,60 +2650,6 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 				},
 				['waterfall', 'dragonascent'],
 				['scaleshot', 'dragondance'],
-			],
-		],
-	},
-	alomomola: {
-		inherit: true,
-		hasMons: true,
-		mons: [
-			[
-				{
-					species: 'deoxys',
-					item: ['expertbelt', 'whiteherb'],
-					gender: 'N',
-					ability: 'defeatist',
-					teraType: ['Stellar', 'Fighting', 'Psychic'],
-					nature: 'Naive',
-				},
-				['psychoboost', 'icebeam'],
-				['superpower', 'knockoff'],
-			],
-			[
-				{
-					species: 'chienpao',
-					item: 'lifeorb',
-					gender: 'N',
-					ability: 'swordofruin',
-					teraType: ['Dark', 'Ice'],
-					nature: 'Jolly',
-				},
-				['beatup', 'icefang'],
-				['swordsdance', 'sacredsword', 'iceshard'],
-			],
-			[
-				{
-					species: 'fezandipiti',
-					item: 'heavydutyboots',
-					gender: 'N',
-					ability: 'toxicchain',
-					teraType: ['Dark', 'Water'],
-					nature: 'Careful',
-				},
-				['beatup', 'uturn'],
-				['roost', 'spiritbreak'],
-			],
-			[
-				{
-					species: 'landorustherian',
-					item: 'rockyhelmet',
-					gender: 'M',
-					ability: 'intimidate',
-					teraType: ['Ghost', 'Water'],
-					nature: 'Impish',
-				},
-				['earthquake', 'uturn'],
-				['toxic', 'stealthrock', 'taunt'],
 			],
 		],
 	},
