@@ -2653,6 +2653,60 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
+		alomomola: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Deoxys',
+					item: ['expertbelt', 'whiteherb'],
+					ability: 'defeatist',
+					gender: 'N',
+					teraType: ['Stellar', 'Fighting', 'Psychic'],
+					nature: 'Naive',
+				},
+				['psychoboost', 'icebeam'],
+				['superpower', 'knockoff'],
+			],
+			[
+				{
+					species: 'Chien-Pao',
+					item: 'lifeorb',
+					ability: 'swordofruin',
+					gender: 'N',
+					teraType: ['Dark', 'Ice'],
+					nature: 'Jolly',
+				},
+				['beatup', 'icefang'],
+				['swordsdance', 'sacredsword', 'iceshard'],
+			],
+			[
+				{
+					species: 'Fezandipiti',
+					item: 'heavydutyboots',
+					ability: 'toxicchain',
+					gender: 'M',
+					teraType: ['Dark', 'Water'],
+					nature: 'Careful',
+				},
+				['beatup', 'uturn'],
+				['roost', 'spiritbreak'],
+			],
+			[
+				{
+					species: 'Landorus-Therian',
+					item: 'rockyhelmet',
+					ability: 'intimidate',
+					gender: 'M',
+					teraType: ['Ghost', 'Water'],
+					nature: 'Impish',
+				},
+				['earthquake', 'uturn'],
+				['toxic', 'stealthrock', 'taunt'],
+			],
+		],
+	},
 	reuniclus: {
 		inherit: true,
 		hasMons: true,
