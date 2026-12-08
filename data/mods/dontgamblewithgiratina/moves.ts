@@ -68,7 +68,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 					effectType: 'Move',
 					onPrepareHit(target, pokemon, move) {
 					this.attrLastMove('[still]');
-					this.add('-anim', target, "Explosion", target);
+					this.add('-anim', target, "Overheat", target);
 					},
 					type: 'Dark',
 				},
@@ -1091,7 +1091,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Fling", target);
-			this.add('-anim', target, "Circle Throw", target);
+			this.add('-anim', target, "Bounce", target);
 		},
 		onBasePower(basePower) {
 			if (this.field.getPseudoWeather('fallentiles')) {
