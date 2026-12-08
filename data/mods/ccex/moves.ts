@@ -669,10 +669,18 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		category: "Status",
 		basePower: 0,
 		accuracy: true,
-		pp: 16,
-		shortDesc: "Causes the target to hit only themselves with a random attacking move they know.",
+		pp: 10,
+		shortDesc: "Causes the target to hit only themselves with a random attacking move they know. Cannot be used twice in a row, and cannot be selected if the user is not holding the Animus Scroll",
 		priority: 3,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+		onDisableMove(pokemon) {
+			for (const moveSlot of pokemon.moveSlots) {
+				const move = this.dex.moves.get(moveSlot.id);
+				if (move.id === 'enchantment' && !pokemon?.hasItem('animusscroll')) {
+					pokemon.disableMove(moveSlot.id);
+				}
+			}
+		},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Nasty Plot", target);
@@ -752,7 +760,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		contestType: "Clever",
 	},
 	depelterturbo: { // TODO: Effect Not Coded
-		name: "Depleter Turbo",
+		name: "Depelter Turbo",
 		type: "Ground",
 		category: "Physical",
 		basePower: 125,
@@ -765,6 +773,10 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Bug' || type === 'Grass') return 0;
 		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Thousand Arrows", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -775,7 +787,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		basePower: 90,
 		accuracy: 100,
 		pp: 15,
-		shortDesc: "Deals super-effective damage against Ghost-types; Normal-types are immune. Deals 50% more damage if the user has Sharpness.",
+		shortDesc: "Deals super-effective damage against Ghost-types; Normal-types are immune.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		onEffectiveness(typeMod, target, type) {
