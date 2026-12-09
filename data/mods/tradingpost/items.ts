@@ -1014,6 +1014,12 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		name: "Honey",
 		shortDesc: "Vespiquen: ability becomes Supreme Overlord, no damage from Rock moves/Stealth Rock.",
 		rating: 2,
+		fling: {
+			basePower: 10,
+			effect(target, source, move) {
+				this.boost({spe: -1, evasion: -1}, target, target);
+			},
+		},
 		onSwitchIn(pokemon) {
 			if (pokemon.species.id === 'vespiquen') pokemon.setAbility('supremeoverlord');
 		},
@@ -1027,6 +1033,11 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 				this.add('-immune', target, '[from] item: Honey');
 				return null;
 			}
+		},
+		itemUser: "Vespiquen",
+		onTakeItem(item, source) {
+			if (item.itemUser === source.baseSpecies.baseSpecies) return false;
+			return true;
 		},
 	},
 	anactualknife: {
