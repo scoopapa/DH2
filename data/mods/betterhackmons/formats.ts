@@ -8,7 +8,7 @@ export const Formats: FormatData[] = [
 		//teambuilderFormat: 'National Dex',
 		ruleset: [
 			'Standard Natdex', 
-			'!Obtainable', '!Sleep Clause Mod', 'Sleep Moves Clause', 'Terastal Clause',
+			'!Obtainable', 'Sleep Moves Clause', 'Terastal Clause',
 			'Hackmons Forme Legality', 'Species Reveal Clause', 'Data Mod', 'Mega Data Mod'
 		],
 		banlist: [

@@ -39,6 +39,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			if (item.fling.multihit) move.multihit = item.fling.multihit;
 			if (item.fling.priority) move.priority = item.fling.priority;
 			if (item.fling.type) move.type = item.fling.type;
+			if (item.fling.onEffectiveness) move.onEffectiveness = item.fling.onEffectiveness;
 			
 			this.debug('BP: ' + move.basePower);
 			if (item.isBerry) {
@@ -70,11 +71,277 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	recycle: {
 		inherit: true,
 		onHit(pokemon) {
-			if (pokemon.item || !pokemon.lastItem || pokemon.lastItem === 'Bottled Lightning') return false;
+			const unrecyclable = ['Bottled Lightning', 'Sticky Bomb'];
+			if (pokemon.item || !pokemon.lastItem || unrecyclable.includes(pokemon.lastItem)) return false;
 			const item = pokemon.lastItem;
 			pokemon.lastItem = '';
 			this.add('-item', pokemon, this.dex.items.get(item), '[from] move: Recycle');
 			pokemon.setItem(item);
+		},
+	},
+	gravity: {
+		inherit: true,
+		condition: {
+			duration: 5,
+			durationCallback(source, effect) {
+				if (source?.hasAbility('persistent')) {
+					this.add('-activate', source, 'ability: Persistent', '[move] Gravity');
+					return 7;
+				}
+				if (source?.hasItem('ironball')) {
+					this.add('-activate', pokemon, 'item: Iron Ball');
+					return 10;
+				}
+				return 5;
+			},
+			onFieldStart(target, source) {
+				if (source?.hasAbility('persistent')) {
+					this.add('-fieldstart', 'move: Gravity', '[persistent]');
+				} else {
+					this.add('-fieldstart', 'move: Gravity');
+				}
+				for (const pokemon of this.getAllActive()) {
+					let applies = false;
+					if (pokemon.removeVolatile('bounce') || pokemon.removeVolatile('fly')) {
+						applies = true;
+						this.queue.cancelMove(pokemon);
+						pokemon.removeVolatile('twoturnmove');
+					}
+					if (pokemon.volatiles['skydrop']) {
+						applies = true;
+						this.queue.cancelMove(pokemon);
+
+						if (pokemon.volatiles['skydrop'].source) {
+							this.add('-end', pokemon.volatiles['twoturnmove'].source, 'Sky Drop', '[interrupt]');
+						}
+						pokemon.removeVolatile('skydrop');
+						pokemon.removeVolatile('twoturnmove');
+					}
+					if (pokemon.volatiles['magnetrise']) {
+						applies = true;
+						delete pokemon.volatiles['magnetrise'];
+					}
+					if (pokemon.volatiles['telekinesis']) {
+						applies = true;
+						delete pokemon.volatiles['telekinesis'];
+					}
+					if (applies) this.add('-activate', pokemon, 'move: Gravity');
+				}
+			},
+			onModifyAccuracy(accuracy) {
+				if (typeof accuracy !== 'number') return;
+				return this.chainModify([6840, 4096]);
+			},
+			onDisableMove(pokemon) {
+				for (const moveSlot of pokemon.moveSlots) {
+					if (this.dex.moves.get(moveSlot.id).flags['gravity']) {
+						pokemon.disableMove(moveSlot.id);
+					}
+				}
+			},
+			// groundedness implemented in battle.engine.js:BattlePokemon#isGrounded
+			onBeforeMovePriority: 6,
+			onBeforeMove(pokemon, target, move) {
+				if (move.flags['gravity'] && !move.isZ) {
+					this.add('cant', pokemon, 'move: Gravity', move);
+					return false;
+				}
+			},
+			onModifyMove(move, pokemon, target) {
+				if (move.flags['gravity'] && !move.isZ) {
+					this.add('cant', pokemon, 'move: Gravity', move);
+					return false;
+				}
+			},
+			onFieldResidualOrder: 27,
+			onFieldResidualSubOrder: 2,
+			onFieldEnd() {
+				this.add('-fieldend', 'move: Gravity');
+			},
+		},
+	},
+	
+	//max moves
+	maxairstream: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.alliesAndSelf()) {
+					this.boost({ spe: 1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxdarkness: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.foes()) {
+					this.boost({ spd: -1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxflare: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setWeather('sunnyday');
+			},
+		},
+	},
+	maxflutterby: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.foes()) {
+					this.boost({ spa: -1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxgeyser: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setWeather('raindance');
+			},
+		},
+	},
+	maxhailstorm: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setWeather('hail');
+			},
+		},
+	},
+	maxknuckle: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.alliesAndSelf()) {
+					this.boost({ atk: 1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxlightning: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setTerrain('electricterrain');
+			},
+		},
+	},
+	maxmindstorm: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setTerrain('psychicterrain');
+			},
+		},
+	},
+	maxooze: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.alliesAndSelf()) {
+					this.boost({ spa: 1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxovergrowth: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setTerrain('grassyterrain');
+			},
+		},
+	},
+	maxphantasm: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.foes()) {
+					this.boost({ def: -1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxquake: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.alliesAndSelf()) {
+					this.boost({ spd: 1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxrockfall: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setWeather('sandstorm');
+			},
+		},
+	},
+	maxstarfall: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				this.field.setTerrain('mistyterrain');
+			},
+		},
+	},
+	maxsteelspike: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.alliesAndSelf()) {
+					this.boost({ def: 1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxstrike: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.foes()) {
+					this.boost({ spe: -1 }, pokemon);
+				}
+			},
+		},
+	},
+	maxwyrmwind: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
+				for (const pokemon of source.foes()) {
+					this.boost({ atk: -1 }, pokemon);
+				}
+			},
 		},
 	},
 	

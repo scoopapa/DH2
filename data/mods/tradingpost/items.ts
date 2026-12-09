@@ -3,6 +3,10 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	placeholder: {
 		name: "",
 		shortDesc: "",
+		fling: {
+			basePower: 0,
+			effect(target, source, move) {},
+		},
 	},
 	*/
 	heavydutyboots: {
@@ -307,6 +311,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 		onTryBoost(boost, target, source, effect) {
 			if (source && target !== source) return;
+			if (effect.effectType === 'Move' && effect.category === 'Status') return;
 			let showMsg = false;
 			let i: BoostID;
 			for (i in boost) {
@@ -449,7 +454,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	leafcoat: {
 		name: "Leaf Coat",
-		shortDesc: "Grass-type: cures status on switchout. Otherwise: gain Grass-type and 1.5x Def.",
+		shortDesc: "Grass-type: cures status on switchout. Otherwise: gain Grass-type and 1.25x Def.",
 		fling: {
 			basePower: 20,
 		},
@@ -468,7 +473,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 		onModifyDefPriority: 6,
 		onModifyDef(def, pokemon) {
-			if(!pokemon.baseSpecies.types.includes('Grass')) return this.chainModify(1.5);
+			if(!pokemon.baseSpecies.types.includes('Grass')) return this.chainModify(1.25);
 		},
 		onSwitchOut(pokemon) {
 			if(pokemon.baseSpecies.types.includes('Grass')) pokemon.cureStatus();
@@ -877,6 +882,427 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 	},
 	
+	diancite: {
+		inherit: true,
+		isNonstandard: null,
+	},
+	boosterenergy: {
+		inherit: true,
+		shortDesc: "Procs Protosynthesis/Quark Drive if attacked/attacking.",
+		rating: 2,
+		onUpdate: undefined,
+		onTryHitPriority: 1,
+		onTryHit(target, source, move) {
+			if (!this.effectState.started || pokemon.transformed) return;
+			if (pokemon.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
+				pokemon.addVolatile('protosynthesis');
+			}
+			if (pokemon.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
+				pokemon.addVolatile('quarkdrive');
+			}
+		},
+		onPrepareHit(source, target, move) {
+			if (!this.effectState.started || pokemon.transformed) return;
+			if (pokemon.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
+				pokemon.addVolatile('protosynthesis');
+			}
+			if (pokemon.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
+				pokemon.addVolatile('quarkdrive');
+			}
+		},
+	},
+	jabocaberry: {
+		inherit: true,
+		shortDesc: "If holder would take nonrecoil indirect dmg, dmgs opponent instead. Single use.",
+		rating: 2,
+		consumable: true,
+		onDamagingHit: undefined,
+		onDamage(damage, target, source, effect) {
+			if (effect && effect.effectType !== 'Move' && effect.id !== 'jabocaberry' && source.eatItem()) {
+				for (const foes of target.adjacentFoes()) {
+					this.damage(damage, foes, target);
+					return null;
+				}
+			}
+		},
+	},
+	kelpsyberry: {
+		inherit: true,
+		shortDesc: "Holder's next pulse move has 1.3x power. Single use.",
+		rating: 2,
+		consumable: true,
+		onBasePowerPriority: 15,
+		onBasePower(basePower, user, target, move) {
+			if (move.flags["pulse"] && user.eatItem()) {
+				return this.chainModify([5324, 4096]);
+			}
+		},
+		onEat() { },
+	},
+	metronome: {
+		inherit: true,
+		shortDesc: "Holder's Metronome becomes Z-Metronome.",
+		rating: 2,
+		onPrepareHit(source, target, move) {
+			zmove = this.getActiveZMove(move, source);
+			source.useMove(zmove);
+			return null;
+		},
+		onStart: undefined,
+	},
+	icyrock: {
+		inherit: true,
+		shortDesc: "Holder's Snowscape lasts 8 turns. Holder acts as if under snow.",
+		rating: 2,
+		//effect in whereever it goes
+	},
+	quickball: {
+		inherit: true,
+		shortDesc: "Holder's bullet moves move first at 0.5x power.",
+		rating: 2,
+		onBasePower(basePower, user, target, move) {
+			if (move.flags["bullet"]) return this.chainModify(0.5);
+		},
+		onFractionalPriorityPriority: -2,
+		onFractionalPriority(priority, pokemon, target, move) {
+			if (move.flags["bullet"]) return priority + 0.1;
+		},
+	},
+	shellbell: {
+		inherit: true,
+		shortDesc: "After an attack, holder gains 1/3 of the damage in HP dealt to other Pokemon.",
+		rating: 2,
+		onAfterMoveSecondarySelfPriority: -1,
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (move.totalDamage && !pokemon.forceSwitchFlag) {
+				this.heal(move.totalDamage / 3, pokemon);
+			}
+		},
+	},
+	ironball: {
+		inherit: true,
+		shortDesc: "Grounds the holder. Their Gravity lasts 10 turns.",
+		rating: 2,
+		onModifySpe: undefined,
+	},
+	ribbonsweet: {
+		inherit: true,
+		shortDesc: "At 1/2 max HP or less, +Fairy type, Normal moves become Fairy until switchout.",
+		rating: 2,
+		isBerry: true,
+		onUpdate(pokemon) {
+			if (pokemon.hp <= pokemon.maxhp / 2 && pokemon.eatItem()) {
+				if (pokemon.addType('Fairy')) this.add('-start', source, 'typeadd', 
+				'Fairy', '[from] item: Ribbon Sweet');
+				pokemon.addVolatile('ribbonsweet');
+			}
+		},
+		condition: {
+			onModifyTypePriority: -1,
+			onModifyType(move, pokemon) {
+				const noModifyType = [
+					'judgment', 'multiattack', 'naturalgift', 'revelationdance', 'technoblast', 'terrainpulse', 'weatherball',
+				];
+				if (move.type === 'Normal' && !noModifyType.includes(move.id) &&
+					!(move.isZ && move.category !== 'Status') && !(move.name === 'Tera Blast' && pokemon.terastallized)) {
+					move.type = 'Fairy';
+				}
+			},
+		},
+	},
+	honey: {
+		name: "Honey",
+		shortDesc: "Vespiquen: ability becomes Supreme Overlord, no damage from Rock moves/Stealth Rock.",
+		rating: 2,
+		onSwitchIn(pokemon) {
+			if (pokemon.species.id === 'vespiquen') pokemon.setAbility('supremeoverlord');
+		},
+		onDamage(damage, target, source, effect) {
+			if (target.species.id === 'vespiquen' && effect && effect.id === 'stealthrock') {
+				return false;
+			}
+		},
+		onTryHit(target, source, move) {
+			if (target.species.id === 'vespiquen' && move.type === 'Rock') {
+				this.add('-immune', target, '[from] item: Honey');
+				return null;
+			}
+		},
+	},
+	anactualknife: {
+		name: "An actual knife",
+		shortDesc: "Holder's slicing attacks have 1.3× power and do not make contact.",
+		fling: {
+			basePower: 80,
+		},
+		onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.flags['slicing']) {
+				this.debug('Punching Glove boost');
+				return this.chainModify([5324, 4096]);
+			}
+		},
+		onModifyMovePriority: 1,
+		onModifyMove(move) {
+			if (move.flags['slicing']) delete move.flags['contact'];
+		},
+	},
+	apple: {
+		name: "Apple",
+		consumable: true,
+		spritenum: 711,
+		shortDesc: "Heals 50 HP at 3/4 max HP, then heals 1/16 max HP every turn. Single use.",
+		fling: {
+			basePower: 60,
+			effect(target, source, move) {
+				this.boost({def: -1, spd: -1}, target, target);
+			},
+		},
+		onUpdate(pokemon) {
+			if (pokemon.hp <= pokemon.maxhp * 0.75 && pokemon.eatItem()) {
+				this.heal(50, pokemon);
+				pokemon.addVolatile('apple');
+			}
+		},
+		condition: {
+			onResidualOrder: 5,
+			onResidualSubOrder: 4,
+			onResidual(pokemon) {
+				this.heal(pokemon.baseMaxhp / 16);
+			},
+		},
+	},
+	berryplatter: {
+		name: "Berry Platter",
+		consumable: true,
+		shortDesc: "If holder is hit supereffectively, halve damage, restore 1/4 max HP, attacker loses 1/8 max HP. Single use.",
+		fling: {
+			basePower: 20,
+			effect(target, source, move) {
+				this.damage(target.baseMaxhp / 8, target, source);
+				target.addVolatile('confusion');
+			},
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (target.getMoveHitData(move).typeMod > 0) {
+				return this.chainModify(0.5);
+			}
+		},
+		onDamagingHit(damage, target, source, move) {
+			if (!move.damage && !move.damageCallback && target.getMoveHitData(move).typeMod > 0 && target.useItem()) {
+				this.heal(target.baseMaxhp / 4);
+				this.damage(source.baseMaxhp / 8, source, target);
+			}
+		},
+	},
+	abilityorb: {
+		name: "Ability Orb",
+		shortDesc: "Holder's nonbanned obtainable abilities are all active.",
+		spritenum: 742,
+		fling: {
+			basePower: 60,
+		},
+		onSwitchIn(pokemon) {
+			this.add('-item', pokemon, 'Ability Orb');
+			this.add('-message', `${pokemon.name} is holding an Ability Orb!`);
+			const banned = ["Arena Trap", "Moody", "Sand Veil", "Shadow Tag", "Snow Cloak"];
+			pokemon.m.innates = Object.keys(pokemon.species.abilities)
+					.map(key => this.toID(pokemon.species.abilities[key as "0" | "1" | "H" | "S"]))
+					.filter(ability => ability !== pokemon.ability && !banned.includes(ability));
+			if (pokemon.m.innates) {
+				for (const innate of pokemon.m.innates) {
+					if (pokemon.hasAbility(innate)) continue;
+					pokemon.addVolatile("ability:" + innate, pokemon);
+				}
+			}
+		},
+		onEnd(pokemon) {
+			pokemon.m.innates = Object.keys(pokemon.species.abilities)
+					.map(key => this.toID(pokemon.species.abilities[key as "0" | "1" | "H" | "S"]))
+					.filter(ability => ability !== pokemon.ability && !banned.includes(ability));
+			if (pokemon.m.innates) {
+				for (const innate of pokemon.m.innates) {
+					if (pokemon.hasAbility(innate)) continue;
+					pokemon.removeVolatile("ability:" + innate, pokemon);
+				}
+			}
+		},
+	},
+	ejectcookie: {
+		name: "Eject Cookie",
+		shortDesc: "At the end of the turn, holder switches out if at below half HP.",
+		fling: {
+			basePower: 10,
+		},
+		onResidual(pokemon) {
+			let eject = false;
+			let i: BoostID;
+			for (i in boost) {
+				if (boost[i]! < 0) {
+					eject = true;
+				}
+			}
+			if (eject) {
+				if (target.hp) {
+					if (!this.canSwitch(target.side)) return;
+					if (target.volatiles['commanding'] || target.volatiles['commanded']) return;
+					for (const pokemon of this.getAllActive()) {
+						if (pokemon.switchFlag === true) return;
+					}
+					target.switchFlag = true;
+				}
+			}
+		},
+	},
+	maxcandy: {
+		name: "Max Candy",
+		shortDesc: "Once per game, holder can use a Max Move of the first move in its set.",
+		onTakeItem: false,
+		onStart(pokemon) {
+			if (pokemon.m.maxCandyMove) return;
+			const baseMove = this.dex.moves.get(pokemon.baseMoveSlots[0]?.id);
+			if (!baseMove.exists) return;
+			const maxMove = this.actions.getMaxMove(baseMove, pokemon);
+			if (!maxMove) return;
+			const slot = {
+				move: maxMove.name, id: maxMove.id, pp: 1, maxpp: 1,
+				target: maxMove.target, disabled: false, disabledSource: '', used: false,
+			};
+			pokemon.baseMoveSlots.push(slot);
+			pokemon.moveSlots.push(slot);
+			pokemon.m.maxCandyMove = maxMove.id;
+			pokemon.m.maxCandyBase = baseMove.id;
+		},
+		onModifyMovePriority: 1,
+		onModifyMove(move, pokemon) {
+			if (!move.isMax || move.id !== pokemon.m.maxCandyMove || pokemon.volatiles['dynamax']) return;
+			const poweredMove = this.actions.getActiveMaxMove(this.dex.moves.get(pokemon.m.maxCandyBase), pokemon);
+			move.basePower = poweredMove.basePower;
+			move.category = poweredMove.category;
+			move.baseMove = poweredMove.baseMove;
+			move.isZOrMaxPowered = true;
+			move.maxCandy = true;
+		},
+	},
+	corviknightspray: {
+		name: "Corviknight Spray",
+		consumable: true,
+		shortDesc: "On switchin, holder becomes Steel/Flying type. Single use.",
+		fling: {
+			basePower: 70,
+			type: "Steel",
+			onEffectiveness(typeMod, target, type, move) {
+				return typeMod + this.dex.getEffectiveness('Flying', type);
+			},
+		},
+		onSwitchIn(pokemon) {
+			this.add('-activate', pokemon, 'item: Corviknight Spray');
+			let newBaseTypes = ['Steel', 'Flying'];
+			if (pokemon.useItem() && pokemon.setType(newBaseTypes)) this.add('-start', pokemon, 'typechange', 'Steel/Flying', '[from] item: Corviknight Spray');
+		},
+	},
+	stickybomb: {
+        name: "Sticky Bomb",
+		consumable: true,
+		shortDesc: "If holder hit by contact, attacker loses 1/8 max HP, item removed. Single use.",
+        fling: {
+            basePower: 90,
+            effect(target, source, move) {
+				if (source.hp) {
+					const item = target.takeItem();
+					if (item) {
+						this.add('-enditem', target, item.name, '[from] move: Knock Off', '[of] ' + source);
+					}
+				}
+			},
+        },
+        onDamagingHitOrder: 2,
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target) && target.useItem()) {
+				if (move.id === 'knockoff') this.damage(target.baseMaxhp / 8, target, target);
+				this.damage(source.baseMaxhp / 8, source, target);
+				if (source.hp && source.item) {
+					const item = source.takeItem(target);
+					if (item) this.add('-enditem', source, item.name, '[from] item: Sticky Bomb', '[of] ' + target);
+				}
+			}
+		},
+		onTakeItem(item, pokemon, source) {
+			if (this.activeMove?.id === 'knockoff') return false;
+		},
+    },
+	airbag: {
+		name: "Airbag",
+		shortDesc: "The holder does not take recoil or crash damage besides Struggle.",
+		fling: {
+			basePower: 40,
+		},
+		onDamage(damage, target, source, effect) {
+			if (effect.id === 'recoil') {
+				if (!this.activeMove) throw new Error("Battle.activeMove is null");
+				if (this.activeMove.id !== 'struggle') return null;
+			}
+		},
+	},	
+	spectralpiercers: {
+		name: "Spectral Piercers",
+		shortDesc: "Holder's physical moves have 1.1x power. Lowers target's Defense by 1 if they are hit by a resisted physical attack.",
+		fling: {
+			basePower: 0,
+			effect(target, source, move) {
+				this.boost({def: -1}, target, target, null, true);
+			},
+		},
+		onBasePowerPriority: 16,
+		onBasePower(basePower, user, target, move) {
+			if (move.category === 'Physical') {
+				return this.chainModify([4505, 4096]);
+			}
+		},
+	},
+	smugglebag: {
+		name: "Smuggle Bag",
+		shortDesc: "At 1/3 max HP, holder gains a random banned ability or move they have access to.",
+		fling: {
+			basePower: 10,
+		},
+		onUpdate(pokemon) {
+			if (!pokemon.hp || pokemon.hp > pokemon.maxhp / 3) return;
+			const abilities = ['arenatrap', 'moody', 'sandveil', 'shadowtag', 'snowcloak'];
+			const moves = ['batonpass', 'lastrespects', 'shedtail'];
+
+			const options: { type: 'ability' | 'move', id: string }[] = [];
+			const speciesAbilities = Object.values(pokemon.species.abilities).map(a => this.toID(a));
+			for (const id of abilities) {
+				if (speciesAbilities.includes(id as ID) && pokemon.ability !== id) options.push({ type: 'ability', id });
+			}
+			const movePool = this.dex.species.getMovePool(pokemon.baseSpecies.id);
+			for (const id of moves) {
+				if (movePool.has(id as ID) && !pokemon.moves.includes(id)) options.push({ type: 'move', id });
+			}
+			if (!options.length) return;
+			const canChangeAbility = !pokemon.getAbility().flags['cantsuppress'];
+			const usable = options.filter(o => o.type === 'move' || canChangeAbility);
+			if (!usable.length) return;
+
+			if (!pokemon.useItem()) return;
+			const choice = this.sample(usable);
+			if (choice.type === 'ability') {
+				if (pokemon.setAbility(choice.id, pokemon, this.effect)) pokemon.baseAbility = choice.id as ID;
+			} else {
+				const move = this.dex.moves.get(choice.id);
+				const pp = move.noPPBoosts ? move.pp : Math.floor(move.pp * 8 / 5);
+				const slot = {
+					move: move.name, id: move.id, pp, maxpp: pp, target: move.target,
+					disabled: false, disabledSource: '', used: false,
+				};
+				pokemon.baseMoveSlots.push(slot);
+				pokemon.moveSlots.push(slot);
+				this.add('-message', `${pokemon.name} pulled ${move.name} out of its Smuggle Bag!`);
+			}
+		},
+	},
+	
 	//removing every vanilla item
 	abilityshield: null,
 	abomasite: null,
@@ -917,7 +1343,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	blueorb: null,
 	blukberry: null,
 	blunderpolicy: null,
-	boosterenergy: null,
+	//boosterenergy: null,
 	bottlecap: null,
 	brightpowder: null,
 	buggem: null,
@@ -960,7 +1386,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	deepseascale: null,
 	deepseatooth: null,
 	destinyknot: null,
-	diancite: null,
+	//diancite: null,
 	diveball: null,
 	domefossil: null,
 	dousedrive: null,
@@ -1059,17 +1485,17 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	icestone: null,
 	icicleplate: null,
 	iciumz: null,
-	icyrock: null,
+	//icyrock: null,
 	inciniumz: null,
 	insectplate: null,
-	ironball: null,
+	//ironball: null,
 	ironplate: null,
-	jabocaberry: null,
+	//jabocaberry: null,
 	jawfossil: null,
 	kasibberry: null,
 	kebiaberry: null,
 	keeberry: null,
-	kelpsyberry: null,
+	//kelpsyberry: null,
 	kangaskhanite: null,
 	kingsrock: null,
 	kommoniumz: null,
@@ -1121,7 +1547,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	metalalloy: null,
 	metalcoat: null,
 	metalpowder: null,
-	metronome: null,
+	//metronome: null,
 	mewniumz: null,
 	mewtwonitex: null,
 	mewtwonitey: null,
@@ -1185,7 +1611,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	psychiumz: null,
 	//punchingglove: null,
 	qualotberry: null,
-	quickball: null,
+	//quickball: null,
 	quickclaw: null,
 	quickpowder: null,
 	rabutaberry: null,
@@ -1198,7 +1624,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	redcard: null,
 	redorb: null,
 	repeatball: null,
-	ribbonsweet: null,
+	//ribbonsweet: null,
 	rindoberry: null,
 	ringtarget: null,
 	rockgem: null,
@@ -1227,7 +1653,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	sharpbeak: null,
 	sharpedonite: null,
 	shedshell: null,
-	shellbell: null,
+	//shellbell: null,
 	shinystone: null,
 	shockdrive: null,
 	shucaberry: null,

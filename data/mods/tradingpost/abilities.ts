@@ -8,6 +8,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 	},
 	*/
 	poisontouch: {
+		inherit: true,
 		onSourceDamagingHit(damage, target, source, move) {
 			// Despite not being a secondary, Shield Dust / Covert Cloak block Poison Touch's effect
 			if (target.hasAbility('shielddust') || target.hasItem('paladinshield')) return;
@@ -19,12 +20,27 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		},
 	},
 	toxicchain: {
+		inherit: true,
 		onSourceDamagingHit(damage, target, source, move) {
 			// Despite not being a secondary, Shield Dust / Covert Cloak block Toxic Chain's effect
 			if (target.hasAbility('shielddust') || target.hasItem('paladinshield')) return;
 
 			if (this.randomChance(3, 10)) {
 				target.trySetStatus('tox', source);
+			}
+		},
+	},
+	harvest: {
+		inherit: true,
+		onResidual(pokemon) {
+			if (this.field.isWeather(['sunnyday', 'desolateland']) || this.randomChance(1, 2)) {
+				if (pokemon.hp && !pokemon.item && this.dex.items.get(pokemon.lastItem).isBerry) {
+					let item = pokemon.lastItem;
+					if (item === 'Berry Platter') item = 'Enigma Berry';
+					pokemon.setItem(item);
+					pokemon.lastItem = '';
+					this.add('-item', pokemon, pokemon.getItem(), '[from] ability: Harvest');
+				}
 			}
 		},
 	},
