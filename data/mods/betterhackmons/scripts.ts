@@ -1,9 +1,7 @@
 import {Dex} from '../../../sim/dex';
 export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 	gen: 9,
-	teambuilderConfig: {
-		customTiers: ['Illegal'],
-	},	
+
 	
 	runAction(action: Action) {
 		const pokemonOriginalHP = action.pokemon?.hp;
