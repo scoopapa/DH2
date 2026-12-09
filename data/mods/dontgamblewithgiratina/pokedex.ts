@@ -1170,10 +1170,11 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		color: "Green",
 		eggGroups: ["Mineral", "Flying"],
 	},
-	pawn: {
+	pawncuphead: {
 		num: 6680,
-		name: "Pawn",
+		name: "Pawn-Cuphead",
 		types: ["Normal"],
+		chessPiece: true,
 		gender: "M",
 		baseStats: {hp: 60, atk: 90, def: 70, spa: 90, spd: 70, spe: 130},
 		abilities: {0: "Checkmate", H: "Skill Link"},
@@ -1185,6 +1186,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: 6681,
 		name: "Knight",
 		types: ["Steel"],
+		chessPiece: true,
 		gender: "M",
 		baseStats: {hp: 70, atk: 110, def: 120, spa: 50, spd: 70, spe: 110},
 		abilities: {0: "Checkmate", H: "Intrepid Sword"},
@@ -1196,6 +1198,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: 6682,
 		name: "Bishop",
 		types: ["Psychic"],
+		chessPiece: true,
 		gender: "M",
 		baseStats: {hp: 80, atk: 60, def: 90, spa: 120, spd: 110, spe: 70},
 		abilities: {0: "Checkmate", H: "Beads of Ruin"},
@@ -1207,6 +1210,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: 6683,
 		name: "Rook",
 		types: ["Rock"],
+		chessPiece: true,
 		gender: "M",
 		baseStats: {hp: 90, atk: 120, def: 90, spa: 80, spd: 110, spe: 60},
 		abilities: {0: "Checkmate", H: "Sharpness"},
@@ -1218,6 +1222,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: 6684,
 		name: "Queen-Cuphead",
 		types: ["Fairy"],
+		chessPiece: true,
 		gender: "F",
 		baseStats: {hp: 100, atk: 120, def: 60, spa: 120, spd: 60, spe: 130},
 		abilities: {0: "Checkmate", H: "Queenly Majesty"},
@@ -1225,8 +1230,20 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		color: "Yellow",
 		eggGroups: ["Human-Like"],
 	},
-	chefsaltbaker: {
+	thekingofgames: {
 		num: 6685,
+		name: "The King Of Games",
+		types: ["Fighting"],
+		chessPiece: true,
+		gender: "M",
+		baseStats: {hp: 95, atk: 75, def: 105, spa: 125, spd: 115, spe: 85},
+		abilities: {0: "Endgame", H: "Competitive"},
+		weightkg: 90.0,
+		color: "Yellow",
+		eggGroups: ["Human-Like"],
+	},
+	chefsaltbaker: {
+		num: 6686,
 		name: "Chef Saltbaker",
 		types: ["Rock"],
 		gender: "M",
@@ -1237,7 +1254,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Mineral"],
 	},
 	heartofitall: {
-		num: 6686,
+		num: 6687,
 		name: "Heart of it All",
 		types: ["Steel", "Fairy"],
 		gender: "M",
@@ -1248,7 +1265,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Fairy", "Mineral"],
 	},
 	cuphead: {
-		num: 6687,
+		num: 6688,
 		name: "Cuphead",
 		types: ["Normal", "Fighting"],
 		gender: "M",
@@ -1261,7 +1278,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	cupheadmega: {
-		num: 6687,
+		num: 6688,
 		name: "Cuphead-Mega",
 		baseSpecies: "Cuphead",
 		forme: "Mega",
@@ -1275,7 +1292,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	chalice: {
-		num: 6688,
+		num: 6689,
 		name: "Chalice",
 		types: ["Normal", "Fairy"],
 		gender: "F",
@@ -1288,7 +1305,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	chalicemega: {
-		num: 6688,
+		num: 6689,
 		name: "Chalice-Mega",
 		baseSpecies: "Chalice",
 		forme: "Mega",
@@ -1302,7 +1319,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	mugman: {
-		num: 6689,
+		num: 6690,
 		name: "Mugman",
 		types: ["Normal", "Ground"],
 		gender: "M",
@@ -1315,7 +1332,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	mugmanmega: {
-		num: 6689,
+		num: 6690,
 		name: "Mugman-Mega",
 		baseSpecies: "Mugman",
 		forme: "Mega",
@@ -1329,7 +1346,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	sweetdream: {
-		num: 6690,
+		num: 6691,
 		name: "Sweetdream",
 		types: ["Ghost", "Water"],
 		gender: "M",
@@ -1340,7 +1357,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		eggGroups: ["Human-Like", "Fairy"],
 	},
 	nightmare: {
-		num: 6691,
+		num: 6692,
 		name: "Nightmare",
 		types: ["Ghost", "Fire"],
 		gender: "M",

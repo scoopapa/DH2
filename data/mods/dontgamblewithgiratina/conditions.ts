@@ -60,4 +60,19 @@ export const Conditions: {[id: string]: ModdedConditionData} = {
 			this.damage(pokemon.baseMaxhp / 6);
 		},
 	},
+
+	endgame: {
+		name: "Endgame",
+		duration: 8,
+		onFieldStart() {
+			this.add('-message', "The endgame has begun. Checkmate.");
+			this.add('-fieldstart', 'Endgame');
+		},
+		onFieldResidualOrder: 27,
+		onFieldResidualSubOrder: 7,
+		onFieldEnd() {
+			this.add('-message', "The battle has equalized.");
+			this.add('-fieldend', 'Endgame');
+		},
+	},
 };
