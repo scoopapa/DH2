@@ -428,7 +428,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...KaensDex,
 	...gen1KantoExpansionPack,
 	...BoboliefFakemon,
-	...LibraryofPokemon
+	...LibraryofPokemon,
 	...Lovelymod,
 	...LucklessPlay,
 	...Maadowr,
