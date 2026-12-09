@@ -1298,7 +1298,6 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 				};
 				pokemon.baseMoveSlots.push(slot);
 				pokemon.moveSlots.push(slot);
-				this.add('-message', `${pokemon.name} pulled ${move.name} out of its Smuggle Bag!`);
 			}
 		},
 	},
