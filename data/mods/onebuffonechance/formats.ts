@@ -10,7 +10,7 @@ export const Formats: FormatData[] = [
         `&bullet; <a href="https://docs.google.com/spreadsheets/d/1kxUL3kICKCxj6EkUJCZiAOrBaYmMp09sUblkjYeCoO0/edit?gid=152753293#gid=152753293">Spreadsheet</a>`,
     ],
 		ruleset: ['Standard', 'Team Preview', 'Data Mod'],
-    banlist: ['AG', 'Uber', 'Arena Trap', 'Moody', 'Shadow Tag', 'King\'s Rock', 'Baton Pass', 'Last Respects', 'Shed Tail'],
+    	banlist: ['AG', 'Uber', 'Arena Trap', 'Moody', 'Shadow Tag', 'King\'s Rock', 'Baton Pass', 'Last Respects', 'Shed Tail'],
 		teambuilderFormat: 'National Dex',
 	},
 ];
