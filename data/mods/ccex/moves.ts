@@ -699,6 +699,17 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Nasty Plot", target);
 		},
+		self: {
+			volatileStatus: "enchantment",
+		},
+		condition: {
+			onDisableMove(pokemon) {
+				if (pokemon.lastMove?.id === 'enchantment') pokemon.disableMove('enchantment');
+			},
+		},
+		beforeMoveCallback(pokemon) {
+			if (pokemon.lastMove?.id === 'enchantment') pokemon.addVolatile('enchantment');
+		},
 		secondary: null,
 		target: "normal",
 	},
