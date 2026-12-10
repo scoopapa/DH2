@@ -325,7 +325,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...NaturalSelection,
 	...GenNext,
 	...NotMyType,
-	...OneBuffOneChance,
+	// ...OneBuffOneChance,
 	...OUTheorymons,
 	...Paleomons,
 	...PokeTypos,
