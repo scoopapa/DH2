@@ -93,10 +93,10 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	vermtechgear: {
 		name: "Verm-Tech Gear",
-		desc: "If held by The Verminator with Verm-Tech Net, it can use Depleter Turbo.",
+		desc: "If held by The Verminator with Verm-Tech Net, it can use Depelter Turbo.",
 		spritenum: 647,
 		onTakeItem: false,
-		zMove: "Depleter Turbo",
+		zMove: "Depelter Turbo",
 		zMoveFrom: "Verm-Tech Net",
 		itemUser: ["The Verminator"],
 		gen: 9,

@@ -15,7 +15,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	inherit: 'gen9',
 	// @ts-expect-error client only
 	teambuilderConfig: {
-		excludeStandardTiers: true,
+		// excludeStandardTiers: true, Trying to get non Heads to show up in teambuilder as well
 		customTiers: ['Head'],
 	},
 };
