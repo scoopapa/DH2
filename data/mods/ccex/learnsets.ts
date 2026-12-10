@@ -1821,7 +1821,7 @@ export const Learnsets: {[speciesid: string]: LearnsetData} = {
 	percyjackson: {
 		learnset: {
 			amnesia: ["9L1"],
-			anchorshor: ["9L1"],
+			anchorshot: ["9L1"],
 			aquacutter: ["9L1"],
 			aquaring: ["9L1"],
 			brine: ["9L1"],
