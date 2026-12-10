@@ -168,6 +168,55 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilitiesData
 				return 1.8;
 			}
 		},
+		onStart(pokemon) {
+			if (this.field.getPseudoWeather('endgame')) {
+				pokemon.addVolatile('checkmate');
+			}
+		},
+		onEnd(pokemon) {
+			delete pokemon.volatiles['checkmate'];
+			this.add('-end', pokemon, 'Checkmate', '[silent]');
+		},
+		condition: {
+			noCopy: true,
+			onStart(pokemon, source, effect) {
+				this.effectState.bestStat = pokemon.getBestStat(false, true);
+				this.add('-start', pokemon, 'checkmate' + this.effectState.bestStat);
+			},
+			onModifyAtkPriority: 5,
+			onModifyAtk(atk, pokemon) {
+				if (this.effectState.bestStat !== 'atk' || pokemon.ignoringAbility()) return;
+				this.boost({ atk: 1 }, pokemon);
+				delete pokemon.volatiles['checkmate'];
+			},
+			onModifyDefPriority: 6,
+			onModifyDef(def, pokemon) {
+				if (this.effectState.bestStat !== 'def' || pokemon.ignoringAbility()) return;
+				this.boost({ def: 1 }, pokemon);
+				delete pokemon.volatiles['checkmate'];
+			},
+			onModifySpAPriority: 5,
+			onModifySpA(spa, pokemon) {
+				if (this.effectState.bestStat !== 'spa' || pokemon.ignoringAbility()) return;
+				this.boost({ spa: 1 }, pokemon);
+				delete pokemon.volatiles['checkmate'];
+			},
+			onModifySpDPriority: 6,
+			onModifySpD(spd, pokemon) {
+				if (this.effectState.bestStat !== 'spd' || pokemon.ignoringAbility()) return;
+				this.boost({ spd: 1 }, pokemon);
+				delete pokemon.volatiles['checkmate'];
+			},
+			onModifySpePriority: 6,
+			onModifySpe(spe, pokemon) {
+				if (this.effectState.bestStat !== 'spe' || pokemon.ignoringAbility()) return;
+				this.boost({ spe: 1 }, pokemon);
+				delete pokemon.volatiles['checkmate'];
+			},
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'Checkmate');
+			},
+		},
 		onSourceAfterFaint(length, target, source, effect) {
 			if (effect?.effectType === 'Move') {
 				const bestStat = source.getBestStat(true, true);
@@ -468,4 +517,39 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilitiesData
 		rating: 2,
 		shortDesc: "The user has 1.5x damage on all attacks. All moves are set to 1pp upon switch in.",
 	},
+
+	endgame: {
+		onStart(pokemon, source) {
+			const chessPiece = pokemon.side.pokemon.filter(p => p != pokemon && p.fainted && p.baseSpecies.chessPiece);
+			if (chessPiece.length > 2) {
+				this.add('-activate', pokemon, 'ability: Endgame');
+				this.add('-start', pokemon, `chessPiece${chessPiece.length}`, '[silent]');
+				this.field.addPseudoWeather('endgame', source);
+			}
+		},
+		onEnd(pokemon) {
+			this.add('-end', pokemon, `chessPiece${this.effectState.chessPiece}`, '[silent]');
+		},
+		flags: {},
+		name: "Endgame",
+		shortDesc: "If this Pokemon is sent out on field with 3 or more chess allies fainted, activate the Endgame field effect. While Endgame is active, Checkmate will boost your highest non-HP stat before you attack.",
+	},
+
+	/*endgame: {
+		onStart(pokemon) {
+			const chessPiece = pokemon.side.pokemon.filter(p => p != pokemon && !p.fainted && p.baseSpecies.chessPiece);
+			if (chessPiece.length > 0) {
+				this.add('-activate', pokemon, 'ability: Endgame');
+				this.add('-start', pokemon, `chessPiece${chessPiece.length}`, '[silent]');
+				this.effectState.chessPiece = chessPiece.length;
+				this.boost({atk: -1 * chessPiece.length, spa: -1 * chessPiece.length}, pokemon, pokemon);
+			}
+		},
+		onEnd(pokemon) {
+			this.add('-end', pokemon, `chessPiece${this.effectState.chessPiece}`, '[silent]');
+		},
+		flags: {},
+		name: "Endgame",
+		shortDesc: "This Pokemon's Atk/SpA -1, but crit rate +1 for each other unfainted Diamond Hand ally.",
+	}, */
 }
