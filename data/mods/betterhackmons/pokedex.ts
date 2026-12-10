@@ -79,4 +79,12 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		types: ["Psychic", "Fighting"],
 	},
+	terapagos: {
+		inherit: true,
+		forceTeraType: null,
+	},
+	terapagosterastal: {
+		inherit: true,
+		forceTeraType: null,
+	},
 };
