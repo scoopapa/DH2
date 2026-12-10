@@ -1,4 +1,5 @@
 export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
+	//banned mons
 	aerodactylmega: {
 		tier: "Illegal",
 	},
@@ -165,6 +166,179 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "Illegal",
 	},
 	zygardecomplete: {
+		tier: "Illegal",
+	},
+
+	//illegal mons
+	absolmegaz: {
+		tier: "Illegal",
+	},
+	barbaraclemega: {
+		tier: "Illegal",
+	},
+	baxcaliburmega: {
+		tier: "Illegal",
+	},
+	chandeluremega: {
+		tier: "Illegal",
+	},
+	chesnaughtmega: {
+		tier: "Illegal",
+	},
+	chimechomega: {
+		tier: "Illegal",
+	},
+	clefablemega: {
+		tier: "Illegal",
+	},
+	crabominablemega: {
+		tier: "Illegal",
+	},
+	drampamega: {
+		tier: "Illegal",
+	},
+	eelektrossmega: {
+		tier: "Illegal",
+	},
+	eeveestarter: {
+		tier: "Illegal",
+	},
+	emboarmega: {
+		tier: "Illegal",
+	},
+	excadrillmega: {
+		tier: "Illegal",
+	},
+	falinksmega: {
+		tier: "Illegal",
+	},
+	feraligatrmega: {
+		tier: "Illegal",
+	},
+	floetteeternal: {
+		tier: "Illegal",
+	},
+	floettemega: {
+		tier: "Illegal",
+	},
+	froslassmega: {
+		tier: "Illegal",
+	},
+	garchompmegaz: {
+		tier: "Illegal",
+	},
+	glimmoramega: {
+		tier: "Illegal",
+	},
+	golisopodmega: {
+		tier: "Illegal",
+	},
+	golurkmega: {
+		tier: "Illegal",
+	},
+	greninjamega: {
+		tier: "Illegal",
+	},
+	hawluchamega: {
+		tier: "Illegal",
+	},
+	malamarmega: {
+		tier: "Illegal",
+	},
+	meganiummega: {
+		tier: "Illegal",
+	},
+	missingno: {
+		tier: "Illegal",
+	},
+	pikachustarter: {
+		tier: "Illegal",
+	},
+	pokestarblackbelt: {
+		tier: "Illegal",
+	},
+	pokestarblackdoor: {
+		tier: "Illegal",
+	},
+	pokestarbrycenman: {
+		tier: "Illegal",
+	},
+	'pokestarf00': {
+		tier: "Illegal",
+	},
+	'pokestarf002': {
+		tier: "Illegal",
+	},
+	pokestargiant: {
+		tier: "Illegal",
+	},
+	pokestarhumanoid: {
+		tier: "Illegal",
+	},
+	pokestarmonster: {
+		tier: "Illegal",
+	},
+	pokestarmt: {
+		tier: "Illegal",
+	},
+	'pokestarmt2': {
+		tier: "Illegal",
+	},
+	pokestarsmeargle: {
+		tier: "Illegal",
+	},
+	pokestarspirit: {
+		tier: "Illegal",
+	},
+	pokestartransport: {
+		tier: "Illegal",
+	},
+	pokestarufo: {
+		tier: "Illegal",
+	},
+	'pokestarufo2': {
+		tier: "Illegal",
+	},
+	'pokestarufopropu2': {
+		tier: "Illegal",
+	},
+	pokestarwhitedoor: {
+		tier: "Illegal",
+	},
+	pokestarwhitedoor: {
+		tier: "Illegal",
+	},
+	pyroarmega: {
+		tier: "Illegal",
+	},
+	raichumegax: {
+		tier: "Illegal",
+	},
+	raichumegay: {
+		tier: "Illegal",
+	},
+	ramnarokradiant: {
+		tier: "Illegal",
+	},
+	scolipedemega: {
+		tier: "Illegal",
+	},
+	scovillainmega: {
+		tier: "Illegal",
+	},
+	scraftymega: {
+		tier: "Illegal",
+	},
+	staraptormega: {
+		tier: "Illegal",
+	},
+	starmiemega: {
+		tier: "Illegal",
+	},
+	victreebelmega: {
+		tier: "Illegal",
+	},
+	zygardemega: {
 		tier: "Illegal",
 	},
 };

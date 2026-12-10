@@ -55,10 +55,28 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	escavalier: {
 		inherit: true,
-		baseStats: {hp: 80, atk: 110, def: 165, spa: 30, spd: 115, spe: 55},
+		baseStats: {hp: 70, atk: 135, def: 125, spa: 50, spd: 125, spe: 20},
 	},
 	sandyshocks: {
 		inherit: true,
 		baseStats: {hp: 85, atk: 69, def: 97, spa: 133, spd: 99, spe: 107},
+	},
+
+	//slate 4
+	urshifu: {
+		inherit: true,
+		baseStats: {hp: 100, atk: 110, def: 85, spa: 63, spd: 75, spe: 117},
+	},
+	urshifurapidstrike: {
+		inherit: true,
+		baseStats: {hp: 100, atk: 125, def: 75, spa: 63, spd: 60, spe: 127},
+	},
+	clodsire: {
+		inherit: true,
+		baseStats: {hp: 130, atk: 125, def: 80, spa: 45, spd: 100, spe: 20},
+	},
+	azelf: {
+		inherit: true,
+		types: ["Psychic", "Fighting"],
 	},
 };
