@@ -188,7 +188,7 @@ import { Formats as PokemonThrone               } from '../data/mods/pokemonthro
 import { Formats as MoreBalancedHackmons        } from '../data/mods/morebalancedhackmons/formats';
 import { Formats as NaturalSelection            } from '../data/mods/naturalselection/formats';
 import { Formats as NotMyType                   } from '../data/mods/notmytype/formats';
-// import { Formats as OneBuffOneChance                } from '../data/mods/onebuffonechance/formats';
+import { Formats as OneBuffOneChance                } from '../data/mods/onebuffonechance/formats';
 import { Formats as OneStepFurther                } from '../data/mods/onestepfurther/formats';
 import { Formats as OUTheorymons                } from '../data/mods/outheorymons/formats';
 import { Formats as Pacifistmons                  } from '../data/mods/pacifistmons/formats';
@@ -325,7 +325,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...NaturalSelection,
 	...GenNext,
 	...NotMyType,
-	// ...OneBuffOneChance,
+	...OneBuffOneChance,
 	...OUTheorymons,
 	...Paleomons,
 	...PokeTypos,
