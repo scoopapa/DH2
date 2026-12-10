@@ -663,7 +663,144 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		secondary: null,
 		target: "normal",
 	},
-	
+	enchantment: { // TODO: Not Coded
+		name: "Enchantment",
+		type: "Dark",
+		category: "Status",
+		basePower: 0,
+		accuracy: true,
+		pp: 10,
+		shortDesc: "Causes the target to hit only themselves with a random attacking move they know. Cannot be used twice in a row, and cannot be selected if the user is not holding the Animus Scroll",
+		priority: 3,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onDisableMove(pokemon) {
+			for (const moveSlot of pokemon.moveSlots) {
+				const move = this.dex.moves.get(moveSlot.id);
+				if (move.id === 'enchantment' && !pokemon?.hasItem('animusscroll')) {
+					pokemon.disableMove(moveSlot.id);
+				}
+			}
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Nasty Plot", target);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	vermtechnet: {
+		accuracy: 100,
+		basePower: 40,
+		basePowerCallback(pokemon, target, move) {
+			// You can't get here unless the pursuit succeeds
+			if (target.beingCalledBack || target.switchFlag) {
+				this.debug('Verm-Tech Net damage boost');
+				return move.basePower * 2;
+			}
+			return move.basePower;
+		},
+		category: "Physical",
+		name: "Verm-Tech Net",
+		pp: 10,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
+		beforeTurnCallback(pokemon, target) {
+			pokemon.addVolatile('pursuit', pokemon, this.dex.getActiveMove('pursuit'));
+		},
+		onModifyMove(move, source, target) {
+			if (target?.beingCalledBack || target?.switchFlag) {
+				move.accuracy = true;
+				move.tracksTarget = true;
+			}
+		},
+		condition: {
+			duration: 1,
+			onFoeBeforeSwitchOut(pokemon) {
+				const source: Pokemon = this.effectState.source;
+				this.debug('Verm-Tech Net start');
+				if (
+					!source.isAdjacent(pokemon) || !source.hp ||
+					(source.volatiles['encore'] && source.volatiles['encore'].move !== 'vermtechnet') ||
+					!this.queue.cancelMove(source)
+				) {
+					return;
+				}
+				if (!pokemon.pursuitActivated) {
+					this.add('-activate', pokemon, 'move: Verm-Tech Net');
+					pokemon.pursuitActivated = true;
+				}
+				// Run through each action in queue to check if the Pursuit user is supposed to Mega Evolve this turn.
+				// If it is, then Mega Evolve before moving.
+				if (source.canMegaEvo || source.canUltraBurst || source.canTerastallize) {
+					for (const [actionIndex, action] of this.queue.entries()) {
+						if (action.pokemon === source) {
+							if (action.choice === 'megaEvo') {
+								this.actions.runMegaEvo(source);
+							} else if (action.choice === 'terastallize') {
+								// Also a "forme" change that happens before moves, though only possible in NatDex
+								this.actions.terastallize(source);
+							} else {
+								continue;
+							}
+							this.queue.list.splice(actionIndex, 1);
+							break;
+						}
+					}
+				}
+				pokemon.removeVolatile('destinybond');
+				this.actions.runMove('vermtechnet', source, source.getLocOf(pokemon), { sourceEffect: this.effectState.sourceEffect });
+			},
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Pursuit", target);
+		},
+		target: "normal",
+		type: "Ground",
+		contestType: "Clever",
+	},
+	depelterturbo: { // TODO: Effect Not Coded
+		name: "Depelter Turbo",
+		type: "Ground",
+		category: "Physical",
+		basePower: 125,
+		accuracy: true,
+		pp: 1,
+		shortDesc: "Does not deal immediate damage. Can hit the target at any time after use, but only if they switch out and before they leave the field. Fails if the target faints before they switch out. Deals neutral damage against Grass- and Bug-types.",
+		priority: 6,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		isZ: "vermtechgear",
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Bug' || type === 'Grass') return 0;
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Thousand Arrows", target);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	riptideslash: {
+		name: "Riptide Slash",
+		type: "Fighting",
+		category: "Physical",
+		basePower: 90,
+		accuracy: 100,
+		pp: 15,
+		shortDesc: "Deals super-effective damage against Ghost-types; Normal-types are immune.",
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Ghost') return 1;
+			if (type === 'Normal') return 3;
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Smart Strike", target);
+		},
+		secondary: null,
+		target: "normal",
+	},
 	//vanilla
 	toxicspikes: {
 		inherit: true,

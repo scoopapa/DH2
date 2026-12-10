@@ -156,5 +156,13 @@ export const FormatsData: {[speciesid: IDEntry]: ModdedSpeciesFormatsData} = {
 	alomomola: {
 		tier: "Head",
 	},
-	
+   reuniclus: {
+      tier: "Head",
+   },
+	lokix: {
+      tier: "Head",
+   },
+	dragapult: {
+      tier: "Head",
+   },
 };

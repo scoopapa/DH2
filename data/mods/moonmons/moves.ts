@@ -916,7 +916,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "normal",
 	},
 	refraction: {
-		name: "85",
+		name: "Refraction",
 		type: "Dark",
 		category: "Special",
 		basePower: 85,
@@ -930,7 +930,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.add('-anim', pokemon, "Night Daze", target);
 		},
 		secondary: {
-			chance: 100,
+			chance: 50,
 				boosts: {
 					atk: -1,
 				},

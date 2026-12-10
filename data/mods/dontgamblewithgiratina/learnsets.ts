@@ -1,6 +1,8 @@
 export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTable = {
 sal: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			frenzyplant: ["9L1"],
 			energyball: ["9L1"],
 			earthquake: ["9L1"],
 			earthpower: ["9L1"],
@@ -54,6 +56,7 @@ sal: {
 	},
 	ollie: {
 		learnset: {
+			hydrocannon: ["9L1"],
 			energyball: ["9L1"],
 			waterspout: ["9L1"],
 			scald: ["9L1"],
@@ -193,10 +196,13 @@ sal: {
 			hurricane: ["9L1"],
 			airslash: ["9L1"],
 			energyball: ["9L1"],
+			frenzyplant: ["9L1"],
 		},
 	},
 	goopylegrande: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			meteorassault: ["9L1"],
 			jetpunch: ["9L1"],
 			icepunch: ["9L1"],
 			firepunch: ["9L1"],
@@ -249,6 +255,7 @@ sal: {
 	},
 	goopylegrave: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			poltergeist: ["9L1"],
 			phantomforce: ["9L1"],
 			liquidation: ["9L1"],
@@ -336,6 +343,7 @@ sal: {
 			curse: ["9L1"],
 			rockpolish: ["9L1"],
 			gravity: ["9L1"],
+			frenzyplant: ["9L1"],
 		},
 	},
 	ghoul: {
@@ -377,7 +385,6 @@ sal: {
 	},
 	swiftspectre: {
 		learnset: {
-			swordsdance: ["9L1"],
 			trickroom: ["9L1"],
 			trick: ["9L1"],
 			shadowsneak: ["9L1"],
@@ -419,7 +426,6 @@ sal: {
 			flareblitz: ["9L1"],
 			thunderpunch: ["9L1"],
 			drillrun: ["9L1"],
-			rapidspin: ["9L1"],
 			aerialace: ["9L1"],
 			headsmash: ["9L1"],
 			wildcharge: ["9L1"],
@@ -586,6 +592,7 @@ sal: {
 	},
 	dragonfly: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			leechlife: ["9L1"],
 			incinerate: ["9L1"],
 			fireblast: ["9L1"],
@@ -646,7 +653,6 @@ sal: {
 			airslash: ["9L1"],
 			explosion: ["9L1"],
 			autotomize: ["9L1"],
-			rapidspin: ["9L1"],
 			protect: ["9L1"],
 			sleeptalk: ["9L1"],
 			rest: ["9L1"],
@@ -662,6 +668,8 @@ sal: {
 	},
 	hilda: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			prismaticlaser: ["9L1"],
 			tailwind: ["9L1"],
 			doubleedge: ["9L1"],
 			hypervoice: ["9L1"],
@@ -677,7 +685,6 @@ sal: {
 			swift: ["9L1"],
 			ironhead: ["9L1"],
 			defog: ["9L1"],
-			rapidspin: ["9L1"],
 			rockslide: ["9L1"],
 			stoneedge: ["9L1"],
 			headsmash: ["9L1"],
@@ -726,6 +733,8 @@ sal: {
 	},
 	hildamega: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			prismaticlaser: ["9L1"],
 			tailwind: ["9L1"],
 			doubleedge: ["9L1"],
 			hypervoice: ["9L1"],
@@ -741,7 +750,6 @@ sal: {
 			swift: ["9L1"],
 			ironhead: ["9L1"],
 			defog: ["9L1"],
-			rapidspin: ["9L1"],
 			rockslide: ["9L1"],
 			stoneedge: ["9L1"],
 			headsmash: ["9L1"],
@@ -840,6 +848,7 @@ sal: {
 			furyattack: ["9L1"],
 			furyswipes: ["9L1"],
 			lashout: ["9L1"],
+			frenzyplant: ["9L1"],
 		},
 	},
 	cagneymega: {
@@ -894,10 +903,14 @@ sal: {
 			furyattack: ["9L1"],
 			furyswipes: ["9L1"],
 			lashout: ["9L1"],
+			frenzyplant: ["9L1"],
 		},
 	},
 	ribby: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			meteorassault: ["9L1"],
+			hydrocannon: ["9L1"],
 			slackoff: ["9L1"],
 			aquajet: ["9L1"],
 			closecombat: ["9L1"],
@@ -946,6 +959,9 @@ sal: {
 	},
 	croaks: {
 		learnset: {
+			meteorassault: ["9L1"],
+			hydrocannon: ["9L1"],
+			hyperbeam: ["9L1"],
 			slackoff: ["9L1"],
 			aquajet: ["9L1"],
 			closecombat: ["9L1"],
@@ -996,6 +1012,8 @@ sal: {
 	},
 	djimmi: {
 		learnset: {
+			prismaticlaser: ["9L1"],
+			hyperbeam: ["9L1"],
 			psychic: ["9L1"],
 			earthpower: ["9L1"],
 			earthquake: ["9L1"],
@@ -1192,6 +1210,7 @@ sal: {
 	},
 	grimmatchstick: {
 		learnset: {
+			blastburn: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
@@ -1274,7 +1293,6 @@ sal: {
 			jawlock: ["9L1"],
 			raindance: ["9L1"],
 			defog: ["9L1"],
-			rapidspin: ["9L1"],
 			thunder: ["9L1"],
 			zenheadbutt: ["9L1"],
 			workup: ["9L1"],
@@ -1334,6 +1352,8 @@ sal: {
 	},
 	wallywarbles: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			hyperbeam: ["9L1"],
 			doubleedge: ["9L1"],
 			bravebird: ["9L1"],
 			woodhammer: ["9L1"],
@@ -1353,7 +1373,6 @@ sal: {
 			toxicspikes: ["9L1"],
 			roost: ["9L1"],
 			defog: ["9L1"],
-			rapidspin: ["9L1"],
 			bulkup: ["9L1"],
 			taunt: ["9L1"],
 			featherdance: ["9L1"],
@@ -1385,6 +1404,7 @@ sal: {
 	},
 	wallywarblesmega: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			doubleedge: ["9L1"],
 			bravebird: ["9L1"],
 			woodhammer: ["9L1"],
@@ -1404,7 +1424,6 @@ sal: {
 			toxicspikes: ["9L1"],
 			roost: ["9L1"],
 			defog: ["9L1"],
-			rapidspin: ["9L1"],
 			bulkup: ["9L1"],
 			taunt: ["9L1"],
 			featherdance: ["9L1"],
@@ -1436,6 +1455,8 @@ sal: {
 	},
 	willywarbles: {
 		learnset: {
+			prismaticlaser: ["9L1"],
+			hyperbeam: ["9L1"],
 			hurricane: ["9L1"],
 			thunder: ["9L1"],
 			weatherball: ["9L1"],
@@ -1493,6 +1514,7 @@ sal: {
 	},
 	tuba: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			trickroom: ["9L1"],
 			destinybond: ["9L1"],
 			explosion: ["9L1"],
@@ -1621,6 +1643,7 @@ sal: {
 	},
 	beppi: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			rest: ["9L1"],
 			suckerpunch: ["9L1"],
 			volttackle: ["9L1"],
@@ -1935,6 +1958,7 @@ sal: {
 	},
 	bonbon: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			spiritbreak: ["9L1"],
 			dazzlinggleam: ["9L1"],
 			magicaltorque: ["9L1"],
@@ -2070,7 +2094,6 @@ sal: {
 			camouflage: ["9L1"],
 			sweetscent: ["9L1"],
 			sweetkiss: ["9L1"],
-			rapidspin: ["9L1"],
 			hypervoice: ["9L1"],
 			triattack: ["9L1"],
 			soultrap: ["9L1"],
@@ -2079,6 +2102,7 @@ sal: {
 	},
 	ccandycorn: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			dragondance: ["9L1"],
 			dragonrush: ["9L1"],
 			dragonhammer: ["9L1"],
@@ -2106,6 +2130,7 @@ sal: {
 	},
 	muffsky: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			swordsdance: ["9L1"],
 			highjumpkick: ["9L1"],
 			earthquake: ["9L1"],
@@ -2188,6 +2213,7 @@ sal: {
 	},
 	patsymenthols: {
 		learnset: {
+			ballspin: ["9L1"],
 			iciclecrash: ["9L1"],
 			doubleedge: ["9L1"],
 			playrough: ["9L1"],
@@ -2253,6 +2279,8 @@ sal: {
 	},
 	pollenpolice: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			bodypress: ["9L1"],
 			splash: ["9L1"],
 			firstimpression: ["9L1"],
 			flail: ["9L1"],
@@ -2304,6 +2332,9 @@ sal: {
 	},
 	honeybottoms: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			prismaticlaser: ["9L1"],
+			hyperbeam: ["9L1"],
 			splash: ["9L1"],
 			firstimpression: ["9L1"],
 			flail: ["9L1"],
@@ -2368,6 +2399,7 @@ sal: {
 	},
 	honeybottomsmega: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			splash: ["9L1"],
 			firstimpression: ["9L1"],
 			flail: ["9L1"],
@@ -2481,6 +2513,8 @@ sal: {
 	},
 	cyclops: {
 		learnset: {
+			rockwrecker: ["9L1"],
+			meteorassault: ["9L1"],
 			facade: ["9L1"],
 			superpower: ["9L1"],
 			closecombat: ["9L1"],
@@ -2539,6 +2573,8 @@ sal: {
 	},
 	khallerrobot: {
 		learnset: {
+			eternabeam: ["9L1"],
+			prismaticlaser: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			explosion: ["9L1"],
@@ -2594,6 +2630,8 @@ sal: {
 	},
 	khalorbekhalled: {
 		learnset: {
+			recycle: ["9L1"],
+			hyperbeam: ["9L1"],
 			explosion: ["9L1"],
 			selfdestruct: ["9L1"],
 			mistyexplosion: ["9L1"],
@@ -2744,7 +2782,7 @@ sal: {
 			sleeptalk: ["9L1"],
 			alluringvoice: ["9L1"],
 			uproar: ["9L1"],
-			nastyplot: ["9L1"],
+			workup: ["9L1"],
 			moonblast: ["9L1"],
 			moonlight: ["9L1"],
 			roost: ["9L1"],
@@ -2900,6 +2938,7 @@ sal: {
 	},
 	brineybeard: {
 		learnset: {
+			hydrocannon: ["9L1"],
 			octazooka: ["9L1"],
 			snipeshot: ["9L1"],
 			stormthrow: ["9L1"],
@@ -2988,6 +3027,7 @@ sal: {
 	},
 	kaptainkrustacean: {
 		learnset: {
+			hydrocannon: ["9L1"],
 			thunder: ["9L1"],
 			thunderbolt: ["9L1"],
 			weatherball: ["9L1"],
@@ -3031,6 +3071,7 @@ sal: {
 	},
 	crabbyclawster: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			shellsmash: ["9L1"],
 			stoneedge: ["9L1"],
 			earthquake: ["9L1"],
@@ -3067,6 +3108,8 @@ sal: {
 	},
 	theoctopus: {
 		learnset: {
+			gigaimpact: ["9L1"],
+			hydrocannon: ["9L1"],
 			aurasphere: ["9L1"],
 			darkpulse: ["9L1"],
 			waterpulse: ["9L1"],
@@ -3105,6 +3148,8 @@ sal: {
 	},
 	calamaria: {
 		learnset: {
+			hydrocannon: ["9L1"],
+			hyperbeam: ["9L1"],
 			scald: ["9L1"],
 			wish: ["9L1"],
 			dazzlinggleam: ["9L1"],
@@ -3294,6 +3339,7 @@ sal: {
 	},
 	lollipopghoul: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			voltswitch: ["9L1"],
 			thunderbolt: ["9L1"],
 			wildboltstorm: ["9L1"],
@@ -3314,7 +3360,6 @@ sal: {
 			hex: ["9L1"],
 			hypervoice: ["9L1"],
 			darkpulse: ["9L1"],
-			risingvoltage: ["9L1"],
 			nightshade: ["9L1"],
 			nastyplot: ["9L1"],
 			willowisp: ["9L1"],
@@ -3340,6 +3385,7 @@ sal: {
 	},
 	phantomexpress: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			willowisp: ["9L1"],
@@ -3527,7 +3573,6 @@ sal: {
 			flamewheel: ["9L1"],
 			spinout: ["9L1"],
 			trumpcard: ["9L1"],
-			rapidspin: ["9L1"],
 			facade: ["9L1"],
 			endeavor: ["9L1"],
 			frustration: ["9L1"],
@@ -3554,6 +3599,7 @@ sal: {
 	},
 	mrwheezy: {
 		learnset: {
+			blastburn: ["9L1"],
 			rest: ["9L1"],
 			defog: ["9L1"],
 			willowisp: ["9L1"],
@@ -3739,6 +3785,8 @@ sal: {
 	},
 	mangosteen: {
 		learnset: {
+			prismaticlaser: ["9L1"],
+			hyperbeam: ["9L1"],
 			doomdesire: ["9L1"],
 			expandingforce: ["9L1"],
 			stockpile: ["9L1"],
@@ -3804,6 +3852,8 @@ sal: {
 	},
 	kingdice: {
 		learnset: {
+			agility: ["9L1"],
+			suckerpunch: ["9L1"],
 			knockoff: ["9L1"],
 			nightslash: ["9L1"],
 			playrough: ["9L1"],
@@ -3861,6 +3911,8 @@ sal: {
 	},
 	kingdicemega: {
 		learnset: {
+			agility: ["9L1"],
+			suckerpunch: ["9L1"],
 			knockoff: ["9L1"],
 			nightslash: ["9L1"],
 			playrough: ["9L1"],
@@ -3918,6 +3970,7 @@ sal: {
 	},
 	devil: {
 		learnset: {
+			blastburn: ["9L1"],
 			ragingflame: ["9L1"],
 			flamethrower: ["9L1"],
 			nastyplot: ["9L1"],
@@ -3990,6 +4043,7 @@ sal: {
 	},
 	devilmegax: {
 		learnset: {
+			blastburn: ["9L1"],
 			ragingflame: ["9L1"],
 			flamethrower: ["9L1"],
 			nastyplot: ["9L1"],
@@ -4062,6 +4116,7 @@ sal: {
 	},
 	devilmegay: {
 		learnset: {
+			blastburn: ["9L1"],
 			ragingflame: ["9L1"],
 			flamethrower: ["9L1"],
 			nastyplot: ["9L1"],
@@ -4134,6 +4189,7 @@ sal: {
 	},
 	glumstone: {
 		learnset: {
+			meteorassault: ["9L1"],
 			spikes: ["9L1"],
 			stealthrock: ["9L1"],
 			slackoff: ["9L1"],
@@ -4236,6 +4292,8 @@ sal: {
 	},
 	mortimerfreeze: {
 		learnset: {
+			hydrocannon: ["9L1"],
+			hydropump: ["9L1"],
 			calmmind: ["9L1"],
 			blizzard: ["9L1"],
 			psychic: ["9L1"],
@@ -4283,6 +4341,7 @@ sal: {
 	},
 	mortimerfight: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			iciclecrash: ["9L1"],
@@ -4577,7 +4636,6 @@ sal: {
 			spikes: ["9L1"],
 			agility: ["9L1"],
 			vacuumwave: ["9L1"],
-			rapidspin: ["9L1"],
 			gunkshot: ["9L1"],
 			facade: ["9L1"],
 			taunt: ["9L1"],
@@ -4620,7 +4678,6 @@ sal: {
 			spikes: ["9L1"],
 			agility: ["9L1"],
 			vacuumwave: ["9L1"],
-			rapidspin: ["9L1"],
 			gunkshot: ["9L1"],
 			facade: ["9L1"],
 			taunt: ["9L1"],
@@ -4658,6 +4715,7 @@ sal: {
 	},
 	howlingmuscle: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			howl: ["9L1"],
 			hammerarm: ["9L1"],
 			dynamicpunch: ["9L1"],
@@ -4749,6 +4807,7 @@ sal: {
 	},
 	howlingace: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			defog: ["9L1"],
 			healorder: ["9L1"],
 			spikes: ["9L1"],
@@ -4793,7 +4852,7 @@ sal: {
 			rest: ["9L1"],
 		},
 	},
-	pawn: {
+	pawncuphead: {
 		learnset: {
 			barrage: ["9L1"],
 			triplekick: ["9L1"],
@@ -4817,7 +4876,6 @@ sal: {
 			weatherball: ["9L1"],
 			raindance: ["9L1"],
 			sunnyday: ["9L1"],
-			rapidspin: ["9L1"],
 			uturn: ["9L1"],
 			thunderwave: ["9L1"],
 			trickroom: ["9L1"],
@@ -4893,6 +4951,9 @@ sal: {
 	},
 	bishop: {
 		learnset: {
+			prismaticlaser: ["9L1"],
+			blastburn: ["9L1"],
+			agility: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			flamethrower: ["9L1"],
@@ -4951,6 +5012,7 @@ sal: {
 	},
 	rook: {
 		learnset: {
+			gigaimpact: ["9L1"],
 			headsmash: ["9L1"],
 			doubleedge: ["9L1"],
 			stoneedge: ["9L1"],
@@ -5054,6 +5116,55 @@ sal: {
 			sandstorm: ["9L1"],
 			mistyexplosion: ["9L1"],
 			mistyterrain: ["9L1"],
+		},
+	},
+	thekingofgames: {
+		learnset: {
+			secretsword: ["9L1"],
+			focusblast: ["9L1"],
+			powergem: ["9L1"],
+			lightscreen: ["9L1"],
+			reflect: ["9L1"],
+			fakeout: ["9L1"],
+			calmmind: ["9L1"],
+			helpinghand: ["9L1"],
+			coaching: ["9L1"],
+			encore: ["9L1"],
+			disable: ["9L1"],
+			knockoff: ["9L1"],
+			roleplay: ["9L1"],
+			taunt: ["9L1"],
+			endeavor: ["9L1"],
+			painsplit: ["9L1"],
+			dazzlinggleam: ["9L1"],
+			steelbeam: ["9L1"],
+			hyperbeam: ["9L1"],
+			airslash: ["9L1"],
+			protect: ["9L1"],
+			sleeptalk: ["9L1"],
+			subtitute: ["9L1"],
+			rest: ["9L1"],
+			healorder: ["9L1"],
+			pursuit: ["9L1"],
+			holdhands: ["9L1"],
+			finalgambit: ["9L1"],
+			stealthrock: ["9L1"],
+			makeitrain: ["9L1"],
+			swordsdance: ["9L1"],
+			sacredsword: ["9L1"],
+			guillotine: ["9L1"],
+			dragoncheer: ["9L1"],
+			allyswitch: ["9L1"],
+			covet: ["9L1"],
+			risingtiles: ["9L1"],
+			fallingtiles: ["9L1"],
+			kowtowcleave: ["9L1"],
+			barrage: ["9L1"],
+			beatup: ["9L1"],
+			orderup: ["9L1"],
+			suckerpunch: ["9L1"],
+			return: ["9L1"],
+			endure: ["9L1"],
 		},
 	},
 	chefsaltbaker: {
@@ -5221,7 +5332,6 @@ sal: {
 			meteorbeam: ["9L1"],
 			hurricane: ["9L1"],
 			airslash: ["9L1"],
-			rapidspin: ["9L1"],
 			spikes: ["9L1"],
 			toxic: ["9L1"],
 			shadowball: ["9L1"],
@@ -5283,7 +5393,6 @@ sal: {
 			meteorbeam: ["9L1"],
 			hurricane: ["9L1"],
 			airslash: ["9L1"],
-			rapidspin: ["9L1"],
 			spikes: ["9L1"],
 			toxic: ["9L1"],
 			shadowball: ["9L1"],
@@ -5317,6 +5426,7 @@ sal: {
 	},
 	chalice: {
 		learnset: {
+			hyperbeam: ["9L1"],
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			peashooter: ["9L1"],
@@ -5479,7 +5589,6 @@ sal: {
 			meteorbeam: ["9L1"],
 			hurricane: ["9L1"],
 			airslash: ["9L1"],
-			rapidspin: ["9L1"],
 			spikes: ["9L1"],
 			toxic: ["9L1"],
 			shadowball: ["9L1"],
@@ -5541,7 +5650,6 @@ sal: {
 			meteorbeam: ["9L1"],
 			hurricane: ["9L1"],
 			airslash: ["9L1"],
-			rapidspin: ["9L1"],
 			spikes: ["9L1"],
 			toxic: ["9L1"],
 			shadowball: ["9L1"],
@@ -5575,6 +5683,7 @@ sal: {
 	},
 	sweetdream: {
 		learnset: {
+			hydrocannon: ["9L1"],
 			sleeptalk: ["9L1"],
 			blazingball: ["9L1"],
 			sparklingsong: ["9L1"],
@@ -5632,6 +5741,7 @@ sal: {
 	},
 	nightmare: {
 		learnset: {
+			blastburn: ["9L1"],
 			sleeptalk: ["9L1"],
 			blazingball: ["9L1"],
 			sparklingsong: ["9L1"],

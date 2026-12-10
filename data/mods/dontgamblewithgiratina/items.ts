@@ -568,41 +568,149 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 			basePower: 20,
 		},
 		onModifyMovePriority: -5,
-		onModifyMove(move) {
+		onModifyMove(move, pokemon) {
 			if (!move.ignoreImmunity) move.ignoreImmunity = {};
 			if (move.ignoreImmunity !== true) {
 				move.ignoreImmunity['Normal'] = true;
+				pokemon.useItem();
 			}
 		},
 		rating: 3,
-		shortDesc: "Your normal type moves can hit ghost types for neutral damage.",
+		shortDesc: "Your normal type moves can hit ghost types for neutral damage. One time use.",
 		gen: 2,
 	},
 
-/*	twinheart: {
+	twinheart: {
 		name: "Twin Heart",
 		fling: {
 			basePower: 10,
 		},
-		onModifyAtkPriority: 1,
-		onModifyAtk(atk, pokemon) {
-			if (pokemon.volatiles['dynamax']) return;
+		onModifyDamage(damage, source, target, move) {
+				this.debug('Heart Ring Weaken (Run this with chaser, trust. Why do you have debug on in the first place?)');
+				return this.chainModify([3276, 4096]);
+			},
+		onResidual(pokemon) {
+				for (const ally of pokemon.adjacentAllies()) {
+				this.heal(ally.baseMaxhp / 8, ally, pokemon);
+				}
+			},
+		gen: 7,
+		rating: 3,
+		shortDesc: "Your ally heals 1/8th HP at the end of every turn but you deal 0.8x damage.",
+	},
+
+	coffee: {
+		name: "Coffee",
+		fling: {
+			basePower: 30,
+		},
+		onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.flags['recharge']) {
+				this.debug('Coffee boost');
+				return this.chainModify([4915, 4096]);
+			}
+		},
+		onUpdate(pokemon) {
+			if (pokemon.volatiles['mustrecharge']) {
+				if (!pokemon.ignoringItem()) {
+				pokemon.useItem();
+				pokemon.removeVolatile('mustrecharge');
+				this.add('-end', pokemon, 'mustrecharge');
+				}
+			}
+		},
+		rating: 3,
+		shortDesc: "Your recharge moves are boosted by 1.2x. The recharge effect is removed by using up this item.",
+	},
+
+	cursedrelic: {
+		name: "Cursed Relic",
+		fling: {
+			basePower: 20,
+			volatileStatus: 'curse',
+		},
+		onTakeItem: false,
+		onStart(pokemon) {
+			this.add('-item', pokemon, 'Cursed Relic');
+			this.add('-message', `${pokemon.name} is jinxed!`);
+		},
+		onModifySpDPriority: 1,
+		onModifySpD(spd) {
 			return this.chainModify(0.8);
 		},
 		onModifySpAPriority: 1,
-		onModifySpA(spa, pokemon) {
-			if (pokemon.volatiles['dynamax']) return;
-			return this.chainModify(0.8);
+		onModifySpA(spa) {
+		return this.chainModify(0.8);
 		},
-		onResidualOrder: 5,
-		onResidualSubOrder: 4,
+		onModifyAtkPriority: 1,
+		onModifyAtk(atk) {
+		return this.chainModify(0.8);
+		},
+		onModifyDefPriority: 1,
+		onModifyDef(def) {
+		return this.chainModify(0.8);
+		},
+		onModifySpePriority: 1,
+		onModifySpe(spe) {
+		return this.chainModify(0.8);
+		}, 
+		onSourceAfterFaint(length, target, source, effect) {
+			if (effect?.effectType === 'Move') {
+				source.addVolatile('divinity');
+			}
+		},
+		onResidualOrder: 28,
+		onResidualSubOrder: 3,
 		onResidual(pokemon) {
-			this.heal(ally.baseMaxhp / 8);
-		},
-		gen: 7,
+			if (pokemon.volatiles['divinity']) {
+			const itemList = ['divinerelic'];
+				const itemIndex = this.random(itemList.length);
+				const itemMade = itemList[itemIndex];
+				if (pokemon.hp) {
+					pokemon.setItem(itemMade);
+					this.add('-item', pokemon, pokemon.getItem(), '[from] item: Broken Relic');
+						}
+					}
+				},
 		rating: 3,
-		shortDesc: "Your ally heals 1/8th HP at the end of every turn but you deal 0.8x damage",
-	}, */
+		gen: 6,
+		shortDesc: "A simple bauble of unknown origin. You feel weaker just holding it.",
+	},
+
+	divinerelic: {
+		name: "Divine Relic",
+		fling: {
+			basePower: 77,
+			},
+			onTakeItem: false,
+  			onModifyDamage(damage, source, target, move) {
+				this.debug('Divine Relic Boost');
+				return this.chainModify([5324, 4096]);
+			},
+			onModifySpe(spe, pokemon) {
+				if (this.effectState.counter) {
+				return this.chainModify(1.3);
+				}
+			},
+		gen: 3,
+		rating: 3,
+		shortDesc: "Bestows power. Repaired from claiming a soul.",
+	},
+
+	smokebomb: {
+		name: "Smoke Bomb",
+		fling: {
+			basePower: 30,
+			volatileStatus: 'lock-on',
+		},
+		onDamagingHit(damage, target, source, move) {
+			this.boost({ evasion: -1 }, source, target, this.dex.items.get("smokebomb"));
+			},
+		gen: 6,
+		rating: 3,
+		shortDesc: "Your opponents evasivness is lowered upon them hitting you.",
+	},
 
 	boosterenergy: {
 		inherit: true,
@@ -636,4 +744,4 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		num: 1880,
 		gen: 9,
 	},
-}
+};

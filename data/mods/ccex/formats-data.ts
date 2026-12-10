@@ -111,4 +111,20 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "CCEX OU",
 		doublesTier: "DCCEX OU",
 	},
+	obiwankenobi: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	darkstalker: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	theverminator: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	percyjackson: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
 };

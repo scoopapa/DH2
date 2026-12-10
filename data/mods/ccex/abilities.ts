@@ -212,4 +212,14 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		name: "Innate Potential",
 		shortDesc: "If The Second Coming, changes to Awakened if at 1/3 max HP or less at end of turn.",
 	},
+	soresu: { // TOD: Code
+		name: "Soresu",
+		shortDesc: "When the user takes a hit from a pulse or bullet move, they will take no damage and instead reflect the damage at halved power.",
+		flags: {},
+	},
+	exterminator: { // TODO: Code
+		name: "Exterminator",
+		shortDesc: "Sets one layer of Spikes if the user prevents or delays an opponent from switching due to a move.",
+		flags: {},
+	},
 };

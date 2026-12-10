@@ -48,7 +48,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -1008, // DLN-008
 		name: "Elec Man", types: ["Electric"], gender: "M",
 		baseStats: {hp: 70, atk: 60, def: 80, spa: 115, spd: 80, spe: 135},
-		abilities: {0: "Lightning Rod", H: "Electric Surge"},
+		abilities: {0: "Teravolt", H: "Electric Surge"},
 		heightm: 1.75, weightkg: 85, color: "Yellow", eggGroups: ["Undiscovered"],
 	},
 	metalman: {
@@ -175,7 +175,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	toadman: {
 		num: -2026, // DWN-026
 		name: "Toad Man", types: ["Water"], gender: "M",
-		baseStats: {hp: 90, atk: 75, def: 95, spa: 110, spd: 100, spe: 70},
+		baseStats: {hp: 129, atk: 64, def: 91, spa: 113, spd: 98, spe: 45},
 		abilities: {0: "Soundproof", H: "Hydration"},
 		heightm: 1.65, weightkg: 90, color: "Green", eggGroups: ["Undiscovered"],
 	},
@@ -210,8 +210,8 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	diveman: {
 		num: -2031, // DWN-031
 		name: "Dive Man", types: ["Normal", "Water"], gender: "M",
-		baseStats: {hp: 150, atk: 110, def: 115, spa: 65, spd: 65, spe: 35},
-		abilities: {0: "Stalwart", H: "Water Veil"},
+		baseStats: {hp: 110, atk: 115, def: 90, spa: 53, spd: 88, spe: 84},
+		abilities: {0: "Water Veil", H: "Swift Swim"},
 		heightm: 1.85, weightkg: 160, color: "Blue", eggGroups: ["Undiscovered"],
 	},
 	skullman: {
@@ -226,7 +226,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	dynamoman: {
 		num: -4001, // KGN-001
 		name: "Dynamo Man", types: ["Electric"], gender: "M",
-		baseStats: {hp: 122, atk: 64, def: 103, spa: 103, spd: 103, spe: 45},
+		baseStats: {hp: 80, atk: 65, def: 135, spa: 75, spd: 135, spe: 50},
 		abilities: {0: "Volt Absorb", H: "Electromorphosis"},
 		heightm: 2.0, weightkg: 150, color: "Green", eggGroups: ["Undiscovered"],
 	},
@@ -282,8 +282,8 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	splashwoman: {
 		num: -1067, // DLN-067
 		name: "Splash Woman", types: ["Fairy", "Water"], gender: "F",
-		baseStats: {hp: 80, atk: 74, def: 74, spa: 126, spd: 116, spe: 70},
-		abilities: {0: "Liquid Voice", H: "Swift Swim"},
+		baseStats: {hp: 75, atk: 60, def: 125, spa: 115, spd: 90, spe: 75},
+		abilities: {0: "Liquid Voice", H: "Lightning Rod"},
 		heightm: 1.8, weightkg: 90, color: "Blue", eggGroups: ["Undiscovered"],
 	},
 	plugman: {

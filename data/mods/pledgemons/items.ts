@@ -41,6 +41,13 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	heatranite: {
 		inherit: true,
+		megaStone: "Heatran-Mega",
+		megaEvolves: "Heatran",
+		itemUser: ["Heatran"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 		isNonstandard: null,
 	},
 	scovillainite: {
@@ -49,6 +56,13 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	tatsugirinite: {
 		inherit: true,
+		megaStone: "Tatsugiri-Mega",
+		megaEvolves: "Tatsugiri",
+		itemUser: ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 		isNonstandard: null,
 	},
 }

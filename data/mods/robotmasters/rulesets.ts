@@ -15,6 +15,12 @@ const ROBOT_MASTERS_ROSTER = new Set([
 ]);
 
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
+	ateberryresetonswitch: {
+		name: 'Ate-Berry Reset on Switch',
+		onSwitchOut(pokemon) {
+			pokemon.ateBerry = false;
+		},
+	},
 	robotmastersclause: {
 		inherit: true,
 		ruleset: ['Terastal Clause'],
