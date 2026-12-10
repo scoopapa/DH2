@@ -686,7 +686,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		pp: 10,
 		shortDesc: "Causes the target to hit only themselves with a random attacking move they know. Cannot be used twice in a row, and cannot be selected if the user is not holding the Animus Scroll",
 		priority: 3,
-		flags: {protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		onDisableMove(pokemon) {
 			for (const moveSlot of pokemon.moveSlots) {
 				const move = this.dex.moves.get(moveSlot.id);
@@ -698,17 +698,6 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Nasty Plot", target);
-		},
-		self: {
-			volatileStatus: "enchantment",
-		},
-		condition: {
-			onDisableMove(pokemon) {
-				if (pokemon.lastMove?.id === 'enchantment') pokemon.disableMove('enchantment');
-			},
-		},
-		beforeMoveCallback(pokemon) {
-			if (pokemon.lastMove?.id === 'enchantment') pokemon.addVolatile('enchantment');
 		},
 		secondary: null,
 		target: "normal",
