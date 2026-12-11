@@ -362,9 +362,6 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 	pokestarwhitedoor: {
 		tier: "Unobtainable",
 	},
-	pokestarwhitedoor: {
-		tier: "Unobtainable",
-	},
 	pyroarmega: {
 		tier: "Unobtainable",
 	},
