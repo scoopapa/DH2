@@ -12,7 +12,7 @@ export const Formats: FormatData[] = [
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Sleep Clause Mod', 'Evasion Clause', 'OHKO Clause', 'Z-Move Clause'],
 		banlist: [
 			'Arena Trap', 'Shadow Tag', 'Moody', 'King\'s Rock', 'Quick Claw', 'Razor Fang',
-			'Shed Tail', 'Baton Pass', 'Assist', 'Last Respects', 'Prismatic Omega Petal'
+			'Shed Tail', 'Baton Pass', 'Assist', 'Last Respects',
 		],
 		teambuilderFormat: 'National Dex',
 		onValidateTeam(team, format) {
