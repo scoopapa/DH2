@@ -568,14 +568,15 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 			basePower: 20,
 		},
 		onModifyMovePriority: -5,
-		onModifyMove(move) {
+		onModifyMove(move, pokemon) {
 			if (!move.ignoreImmunity) move.ignoreImmunity = {};
-			if (move.ignoreImmunity !== true && move.id !== 'rapidspin') {
+			if (move.ignoreImmunity !== true) {
 				move.ignoreImmunity['Normal'] = true;
+				pokemon.useItem();
 			}
 		},
 		rating: 3,
-		shortDesc: "Your normal type moves (except for rapid spin) can hit ghost types for neutral damage.",
+		shortDesc: "Your normal type moves can hit ghost types for neutral damage. One time use.",
 		gen: 2,
 	},
 
@@ -600,7 +601,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 
 	coffee: {
 		name: "Coffee",
-		spritenum: 749,
 		fling: {
 			basePower: 30,
 		},
@@ -631,12 +631,16 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 			volatileStatus: 'curse',
 		},
 		onTakeItem: false,
+		onStart(pokemon) {
+			this.add('-item', pokemon, 'Cursed Relic');
+			this.add('-message', `${pokemon.name} is jinxed!`);
+		},
 		onModifySpDPriority: 1,
 		onModifySpD(spd) {
 			return this.chainModify(0.8);
 		},
-		onModifySpaPriority: 1,
-		onModifySpa(spa) {
+		onModifySpAPriority: 1,
+		onModifySpA(spa) {
 		return this.chainModify(0.8);
 		},
 		onModifyAtkPriority: 1,
@@ -698,7 +702,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
 		name: "Smoke Bomb",
 		fling: {
 			basePower: 30,
-			volatileStatus: 'lockon',
+			volatileStatus: 'lock-on',
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.boost({ evasion: -1 }, source, target, this.dex.items.get("smokebomb"));

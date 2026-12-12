@@ -300,4 +300,109 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		secondary: null,
 		target: "normal",
 	},
+
+	//slate 4
+	purify: {
+		inherit: true,
+		isNonstandard: null,
+		shortDesc: "Cures target's status; boosts user's stats by 1 if so.",
+		pp: 5,
+		flags: {protect: 1, reflectable: 1, metronome: 1},
+		onHit(target, source) {
+			if (!target.cureStatus()) {
+				this.add('-fail', source);
+				this.attrLastMove('[still]');
+				return this.NOT_FAIL;
+			}
+			this.boost({atk: 1, def: 1, spa: 1, spd: 1, spe: 1}, source, source, move);
+		},
+	},
+	bloodmoon: {
+		accuracy: 100,
+		basePower: 90,
+		category: "Special",
+		name: "Blood Moon",
+		shortDesc: "Hits first. First turn out only.",
+		pp: 5,
+		priority: 2,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onTry(source) {
+			if (source.activeMoveActions > 1) {
+				this.hint("Blood Moon only works on your first turn out.");
+				return false;
+			}
+		},
+		secondary: null,
+		target: "normal",
+		type: "Normal",
+		contestType: "Cute",
+	},
+	aquacutter: {
+		inherit: true,
+		shortDesc: "Power doubles if the target has a status ailment.",
+		basePower: 65,
+		basePowerCallback(pokemon, target, move) {
+			if (target.status || target.hasAbility('comatose')) {
+				this.debug('BP doubled from status condition');
+				return move.basePower * 2;
+			}
+			return move.basePower;
+		},
+		critRatio: 1,
+	},
+	terastarstorm: {
+		inherit: true,
+		shortDesc: "SE if Terapagos' Tera is SE against target.",
+		basePower: 100,
+		pp: 10,
+		onModifyType: undefined,
+		onModifyMove: undefined,
+		onEffectiveness(typeMod, target, type, move) {
+			if (!this.activePokemon || this.activePokemon.baseSpecies.baseSpecies !== "Terapagos") return;
+			const teraType = this.activePokemon?.teraType;
+			if (!target || !teraType) return;
+			if (teraType === 'Stellar') return type === target.getTypes()[0] ? 1 : 0;
+			if (this.dex.getEffectiveness(teraType, target) <= 0) return;
+			return this.dex.getEffectiveness(teraType, type);
+		},
+	},
+	skyattack: {
+		accuracy: 100,
+		basePower: 120,
+		basePowerCallback(pokemon, target, move) {
+			if (pokemon.volatiles['skyattack']?.hurt) return move.basePower / 2;
+			return move.basePower;
+		},
+		category: "Physical",
+		name: "Sky Attack",
+		shortDesc: "If hit before moving, hits at half power and 100% -1 Def.",
+		pp: 10,
+		priority: -3,
+		flags: {protect: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1, bullet: 1},
+		priorityChargeCallback(pokemon) {
+			pokemon.addVolatile('skyattack');
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.volatiles['skyattack']?.hurt) {
+				move.secondaries = [{ chance: 100, boosts: { def: -1 } }];
+			}
+		},
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+				this.add('-singleturn', pokemon, 'move: Sky Attack');
+			},
+			onHit(target, source, move) {
+				if (move.category !== 'Status') this.effectState.hurt = true;
+			},
+		},
+		// FIXME: onMoveAborted(pokemon) {pokemon.removeVolatile('skyattack')},
+		onAfterMove(pokemon) {
+			pokemon.removeVolatile('skyattack');
+		},
+		secondary: null,
+		target: "normal",
+		type: "Flying",
+		contestType: "Tough",
+	},
 };

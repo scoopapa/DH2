@@ -407,7 +407,7 @@ sal: {
 		tier: "CUP OU",
 		doublesTier: "MUG OU",
 	},
-	pawn: {
+	pawncuphead: {
 		tier: "CUP OU",
 		doublesTier: "MUG OU",
 	},
@@ -424,6 +424,10 @@ sal: {
 		doublesTier: "MUG OU",
 	},
 	queencuphead: {
+		tier: "CUP OU",
+		doublesTier: "MUG OU",
+	},
+	thekingofgames: {
 		tier: "CUP OU",
 		doublesTier: "MUG OU",
 	},

@@ -311,6 +311,60 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
+	keldeoresolute: {
+		inherit: true,
+		hasMons: true,
+		mons: [
+			[
+				{
+					species: 'Zarude',
+					item: ['choiceband', 'choicescarf'],
+					ability: 'darkaura',
+					gender: 'N',
+					teraType: ['Electric', 'Fighting'],
+					nature: 'Jolly',
+				},
+				['powerwhip', 'knockoff'],
+				['closecombat', 'uturn'],
+			],
+			[
+				{
+					species: 'Manaphy',
+					item: 'leftovers',
+					ability: 'unaware',
+					gender: 'N',
+					teraType: ['Water', 'Grass'],
+					nature: 'Timid',
+				},
+				['tailglow', 'scald'],
+				['energyball', 'icebeam', 'alluringvoice'],
+			],
+			[
+				{
+					species: 'Volcanion',
+					item: 'assaultvest',
+					ability: 'waterabsorb',
+					gender: 'N',
+					teraType: ['Ground', 'Fire'],
+					nature: 'Sassy',
+				},
+				['steameruption', 'bitterblade'],
+				['earthquake', 'sludgebomb', 'flamecharge'],
+			],
+			[
+				{
+					species: 'Shaymin-Sky',
+					item: 'widelens',
+					ability: 'serenegrace',
+					gender: 'N',
+					teraType: 'Fire',
+					nature: 'Timid',
+				},
+				['seedflare', 'fusionflare'],
+				['substitute', 'leechseed'],
+			],
+		],
+	},
 	zapdos: {
 		inherit: true,
 		hasMons: true,
@@ -1433,7 +1487,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		mons: [
 			[
 				{
-					species: 'Floette',
+					species: 'Floette-Eternal',
 					item: 'floettite',
 					ability: 'symbiosis',
 					teraType: 'Fairy',
@@ -1953,7 +2007,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 					nature: 'Adamant',
 				},
 				['swordsdance', 'suckerpunch'],
-				['ironhead', 'throatpunch', 'lowkick'],
+				['ironhead', 'throatchop', 'lowkick'],
 			],
 			[
 				{
@@ -2501,21 +2555,22 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		mons: [
 			[
 				{
-					species: 'gougingfire',
+					species: 'Gouging Fire',
 					item: 'heavydutyboots',
-					gender: 'N',
 					ability: 'intimidate',
+					gender: 'N',
 					teraType: 'Fairy',
-					nature: 'Careful',
+					nature: 'Adamant',
 				},
-				['stealthrock', 'gigatonhammer'],
-				['thunderwave', 'knockoff', 'encore'],
+				['flareblitz', 'dragonclaw'],
+				['dragondance', 'burningbulwark'],
 			],
 			[
 				{
-					species: 'hatterene',
+					species: 'Hatterene',
 					item: 'leftovers',
 					ability: 'magicbounce',
+					gender: 'F',
 					teraType: ['Steel', 'Water'],
 					nature: 'Modest',
 				},
@@ -2524,7 +2579,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 			[
 				{
-					species: 'ursaluna',
+					species: 'Ursaluna',
 					item: 'flameorb',
 					ability: 'guts',
 					teraType: 'Ghost',
@@ -2546,16 +2601,16 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
-	alomomola: {
+		alomomola: {
 		inherit: true,
 		hasMons: true,
 		mons: [
 			[
 				{
-					species: 'deoxys',
+					species: 'Deoxys',
 					item: ['expertbelt', 'whiteherb'],
-					gender: 'N',
 					ability: 'defeatist',
+					gender: 'N',
 					teraType: ['Stellar', 'Fighting', 'Psychic'],
 					nature: 'Naive',
 				},
@@ -2564,10 +2619,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 			[
 				{
-					species: 'chienpao',
+					species: 'Chien-Pao',
 					item: 'lifeorb',
-					gender: 'N',
 					ability: 'swordofruin',
+					gender: 'N',
 					teraType: ['Dark', 'Ice'],
 					nature: 'Jolly',
 				},
@@ -2576,10 +2631,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 			[
 				{
-					species: 'fezandipiti',
+					species: 'Fezandipiti',
 					item: 'heavydutyboots',
-					gender: 'N',
 					ability: 'toxicchain',
+					gender: 'M',
 					teraType: ['Dark', 'Water'],
 					nature: 'Careful',
 				},
@@ -2588,10 +2643,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 			[
 				{
-					species: 'landorustherian',
+					species: 'Landorus-Therian',
 					item: 'rockyhelmet',
-					gender: 'M',
 					ability: 'intimidate',
+					gender: 'M',
 					teraType: ['Ghost', 'Water'],
 					nature: 'Impish',
 				},
