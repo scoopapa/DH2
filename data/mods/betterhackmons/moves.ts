@@ -367,6 +367,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	skyattack: {
+		num: 143,
 		accuracy: 100,
 		basePower: 120,
 		basePowerCallback(pokemon, target, move) {
@@ -375,7 +376,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 		category: "Physical",
 		name: "Sky Attack",
-		shortDesc: "If hit before moving, hits at half power and 100% -1 Def.",
+		shortDesc: "If hit before moving, half power but 100% -1 Def.",
 		pp: 10,
 		priority: -3,
 		flags: {protect: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1, bullet: 1},

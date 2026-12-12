@@ -5,7 +5,7 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 		// for micrometas to only show custom tiers
 		// excludeStandardTiers: true,
 		// only to specify the order of custom tiers
-		customTiers: ['Illegal'],
+		customTiers: ['Modified', 'Illegal'],
 	},	
 	runAction(action: Action) {
 		const pokemonOriginalHP = action.pokemon?.hp;
