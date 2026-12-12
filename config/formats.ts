@@ -151,7 +151,8 @@ import { Formats as JolteMons                   } from '../data/mods/joltemons/f
 import { Formats as KaensDex                    } from '../data/mods/kaensdex/formats';
 import { Formats as FakemonKitchen              } from '../data/mods/kitchen/formats';
 //import { Formats as LegendsHoopa                } from '../data/mods/legendshoopa/formats';
-//import { Formats as LetsGo                      } from '../data/mods/letsgo/formats';
+//import { Formats as LetsGo                    } from '../data/mods/letsgo/formats';
+// import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemon/formats';
 import { Formats as LittleColosseum             } from '../data/mods/littlecolosseum/formats';
 //import { Formats as Littleestcup                } from '../data/mods/littleestcup/formats';
 import { Formats as LittlestCup                 } from '../data/mods/littlestcup/formats';
@@ -188,6 +189,7 @@ import { Formats as PokemonThrone               } from '../data/mods/pokemonthro
 import { Formats as MoreBalancedHackmons        } from '../data/mods/morebalancedhackmons/formats';
 import { Formats as NaturalSelection            } from '../data/mods/naturalselection/formats';
 import { Formats as NotMyType                   } from '../data/mods/notmytype/formats';
+import { Formats as OneBuffOneChance                } from '../data/mods/onebuffonechance/formats';
 import { Formats as OneStepFurther                } from '../data/mods/onestepfurther/formats';
 import { Formats as OUTheorymons                } from '../data/mods/outheorymons/formats';
 import { Formats as Pacifistmons                  } from '../data/mods/pacifistmons/formats';
@@ -324,6 +326,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...NaturalSelection,
 	...GenNext,
 	...NotMyType,
+	...OneBuffOneChance,
 	...OUTheorymons,
 	...Paleomons,
 	...PokeTypos,
@@ -427,6 +430,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...KaensDex,
 	...gen1KantoExpansionPack,
 	...BoboliefFakemon,
+	// ...LibraryofPokemon,
 	...Lovelymod,
 	...LucklessPlay,
 	...Maadowr,
