@@ -253,6 +253,318 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Bug",
 	},
+	lasershot: {
+		num: -9,
+		accuracy: 100,
+		basePower: 90,
+		category: "Special",
+		shortDesc: "Lowers targets Special Defense by 1.",
+		name: "Laser Shot",
+		pp: 5,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Hyper Beam", target);
+		},
+		secondary: {
+			chance: 100,
+			boosts: {
+				spd: -1,
+			},
+		},
+		target: "normal",
+		type: "Steel",
+	},
+	relicrinse: {
+		num: -10,
+		accuracy: 100,
+		basePower: 20,
+		basePowerCallback(source, target, move, side) {
+			const yourSide = source.side;
+			let allLayers = 0;
+			if (yourSide.getSideCondition('stealthrock')) allLayers++;
+			if (yourSide.getSideCondition('healingstones')) allLayers++;
+			if (yourSide.getSideCondition('stickyweb')) allLayers++;
+			if (yourSide.sideConditions['spikes']) {
+				allLayers += yourSide.sideConditions['spikes'].layers;
+			}
+			if (yourSide.sideConditions['toxicspikes']) {
+				allLayers += yourSide.sideConditions['toxicspikes'].layers;
+			}
+			this.debug('Relic Rinse damage boost');
+			return move.basePower + 20 * allLayers;
+		},
+		category: "Special",
+		shortDesc: "Hazards: Removes & +20 BP for each. Else: Heals 25% HP.",
+		name: "Relic Rinse",
+		pp: 20,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Power Gem", target);
+		},
+		onAfterHit(target, pokemon, move) {
+			let success = false;
+			const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+			/*if (!sideConditions.includes(pokemon.side.getSideCondition)) {
+				this.heal(pokemon.maxhp / 4, pokemon);
+			}*/
+			for (const condition of sideConditions) {
+				if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+					this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Relic Sinse', '[of] ' + pokemon);
+					success = true;
+				}
+			}
+			if (!success) !!this.heal(this.modify(pokemon.maxhp, 0.25, pokemon));
+			return success;
+		},
+		onAfterSubDamage(damage, target, pokemon, move) {
+			let success = false;
+			const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+			/*if (!sideConditions.includes(pokemon.side.getSideCondition)) {
+				this.heal(pokemon.maxhp / 4, pokemon);
+			}*/
+			for (const condition of sideConditions) {
+				if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
+					this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Relic Sinse', '[of] ' + pokemon);
+					success = true;
+				}
+			}
+			if (!success) this.heal(this.modify(pokemon.maxhp, 0.25, pokemon));
+			return success;
+		},
+		secondary: null,
+		target: "normal",
+		type: "Rock",
+	},
+	pepperspray: {
+		num: -11,
+		accuracy: 100,
+		basePower: 70,
+		category: "Special",
+		shortDesc: "If target uses Status move: -1/8 max HP. 1/4 if Fairy or Normal.",
+		name: "Pepper Spray",
+		pp: 20,
+		priority: 0,
+		flags: {protect: 1, reflectable: 1, mirror: 1, bypasssub: 1, metronome: 1, powder: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Powder", target);
+		},
+		volatileStatus: 'pepperspray',
+		condition: {
+			onStart(target) {
+				this.add('-singleturn', target, 'Powder');
+			},
+			onTryMovePriority: -1,
+			onTryMove(pokemon, target, move) {
+				if (move.category === 'Status') {
+					this.add('-activate', pokemon, 'move: Pepper Spray');
+					this.damage(this.clampIntRange(Math.round(pokemon.maxhp / (['Normal', 'Fairy'].includes(move.type) ? 4 : 8)), 1));
+					this.attrLastMove('[still]');
+					return false;
+				}
+			},
+		},
+		secondary: null,
+		target: "normal",
+		type: "Grass",
+	},
+	courtesycrash: {
+		num: -12,
+		accuracy: 100,
+		basePower: 85,
+		category: "Special",
+		shortDesc: "Damages target based on Defense, not Sp. Def.",
+		overrideDefensiveStat: 'def',
+		name: "Courtesy Crash",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Psyshock", target);
+		},
+		secondary: null,
+		target: "normal",
+		type: "Fairy",
+	},
+	coppercoating: {
+		num: -13,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		shortDesc: "Target gets -1 defenses and becomes weaker to Electric.",
+		name: "Copper Coating",
+		pp: 15,
+		priority: 0,
+		flags: {protect: 1, reflectable: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Copper Coating", target);
+		},
+		volatileStatus: 'coppercoating',
+		condition: {
+			onStart(pokemon) {
+				if (pokemon.terastallized) return false;
+				this.add('-start', pokemon, 'Copper Coating');
+			},
+			onEffectivenessPriority: -2,
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type !== 'Electric') return;
+				if (!target) return;
+				if (type !== target.getTypes()[0]) return;
+				return typeMod + 1;
+			},
+		},
+		boosts: {
+			def: -1,
+			spd: 1,
+		},
+		secondary: null,
+		target: "normal",
+		type: "Rock",
+	},
+	psychoblast: {
+		num: -14,
+		accuracy: 100,
+		basePower: 60,
+		category: "Special",
+		shortDesc: "Changes type to be supereffective against the target's first typing.",
+		name: "Psycho Blast",
+		pp: 5,
+		priority: 0,
+		flags: {protect: 1, mirror: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Techno Blast", target);
+		},
+		onModifyType(move, pokemon, target) {
+			const types = target.getTypes();
+			let type = types[0];
+			if (type === 'Bird') type = '???';
+			if (type === '???' && types[1]) type = types[1];
+			switch (type) {
+			case 'Bug':
+				move.type = 'Fire';
+				break;
+			case 'Dark':
+				move.type = 'Bug';
+				break;
+			case 'Dragon':
+				move.type = 'Dragon';
+				break;
+			case 'Electric':
+				move.type = 'Ground';
+				break;
+			case 'Fairy':
+				move.type = 'Poison';
+				break;
+			case 'Fighting':
+				move.type = 'Fairy';
+				break;
+			case 'Fire':
+				move.type = 'Ground';
+				break;
+			case 'Flying':
+				move.type = 'Electric';
+				break;
+			case 'Ghost':
+				move.type = 'Dark';
+				break;
+			case 'Grass':
+				move.type = 'Bug';
+				break;
+			case 'Ground':
+				move.type = 'Grass';
+				break;
+			case 'Ice':
+				move.type = 'Fire';
+				break;
+			case 'Normal':
+				move.type = 'Fighting';
+				break;
+			case 'Poison':
+				move.type = 'Ground';
+				break;
+			case 'Psychic':
+				move.type = 'Bug';
+				break;
+			case 'Rock':
+				move.type = 'Grass';
+				break;
+			case 'Steel':
+				move.type = 'Fire';
+				break;
+			case 'Water':
+				move.type = 'Electric';
+				break;
+			}
+		},
+		secondary: null,
+		target: "normal",
+		type: "Psychic",
+	},
+	holywater: {
+		num: -15,
+		accuracy: true,
+		basePower: 95,
+		category: "Special",
+		shortDesc: "This move does not check accuracy.",
+		name: "Holy Water",
+		pp: 10,
+		priority: 0,
+		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Kowtow Cleave", target);
+		},
+		secondary: null,
+		target: "normal",
+		type: "Water",
+	},
+	necroticgnaw: {
+		num: -16,
+		accuracy: 100,
+		basePower: 95,
+		category: "Physical",
+		shortDesc: "50% chance to badly poison the target.",
+		name: "Necrotic Gnaw",
+		pp: 5,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1, bite: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Poison Fang", target);
+		},
+		secondary: {
+			chance: 50,
+			status: 'tox',
+		},
+		target: "normal",
+		type: "Poison",
+	},
+	hydrothermalvortex: {
+		num: -17,
+		accuracy: 75,
+		basePower: 100,
+		category: "Special",
+		shortDesc: "Traps and damages the target for 4-5 turns.",
+		name: "Hydrothermal Vortex",
+		pp: 5,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', source, "Whirlpool", target);
+		},
+		volatileStatus: 'partiallytrapped',
+		secondary: null,
+		target: "normal",
+		type: "Water",
+	},
 	
 	doubleironbash: {
 		inherit: true,

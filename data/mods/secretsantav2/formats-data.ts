@@ -209,4 +209,49 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	envueria: {
 		tier: "santa",
 	},
+	ironcrawler: {
+		tier: "santa",
+	},
+	porpoisless: {
+		tier: "santa",
+	},
+	porpoislessmechination: {
+		tier: "santa",
+	},
+	ironecho: {
+		tier: "santa",
+	},
+	chnojin: {
+		tier: "santa",
+	},
+	ataqueen: {
+		tier: "santa",
+	},
+	gengantuan: {
+		tier: "santa",
+	},
+	psykadon: {
+		tier: "santa",
+	},
+	slogoat: {
+		tier: "santa",
+	},
+	psionite: {
+		tier: "santa",
+	},
+	cadissoil: {
+		tier: "santa",
+	},
+	aquangel: {
+		tier: "santa",
+	},
+	smeagol: {
+		tier: "santa",
+	},
+	rottenmouth: {
+		tier: "santa",
+	},
+	hydron: {
+		tier: "santa",
+	},
 };
