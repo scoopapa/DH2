@@ -960,6 +960,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		inherit: true,
 		shortDesc: "Holder's bullet moves move first at 0.5x power.",
 		rating: 2,
+		isPokeball: null,
 		onBasePower(basePower, user, target, move) {
 			if (move.flags["bullet"]) return this.chainModify(0.5);
 		},
