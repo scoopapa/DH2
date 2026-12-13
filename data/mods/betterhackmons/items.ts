@@ -45,6 +45,30 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 	},
 	
+	//slate 4
+	dragonfang: {
+		inherit: true,
+		rating: 3,
+		shortDesc: "On switchin, holder gains the Dragon typing.",
+		onBasePower: undefined,
+		onSwitchIn(pokemon) {
+			if (!pokemon.addType('Dragon')) return;
+			this.add('-start', pokemon, 'typeadd', 'Dragon', '[from] item: Dragon Fang');
+		},
+	},
+	ringtarget: {
+		inherit: true,
+		rating: 3,
+		shortDesc: "Ring Target + An attacker making contact can receive it.",
+		onHit(target, source, move) {
+			if (source && source !== target && !source.item && move && this.checkMoveMakesContact(move, source, target)) {
+				const barb = target.takeItem();
+				if (!barb) return; // Gen 4 Multitype
+				source.setItem(barb);
+			}
+		},
+	},
+	
 	//reordering
 	//down
 	aguavberry: {

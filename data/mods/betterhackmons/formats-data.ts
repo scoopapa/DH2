@@ -1,170 +1,398 @@
 export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
+	//modified mons
+	gengarmega: {
+		tier: "Modified",
+	},
+	alakazammega: {
+		tier: "Modified",
+	},
+	kartana: {
+		tier: "Modified",
+	},
+	skarmory: {
+		tier: "Modified",
+	},
+	skarmorymega: {
+		tier: "Modified",
+	},
+	gyaradosmega: {
+		tier: "Modified",
+	},
+	volcanion: {
+		tier: "Modified",
+	},
+	crobat: {
+		tier: "Modified",
+	},
+	manectricmega: {
+		tier: "Modified",
+	},
+	zamazenta: {
+		tier: "Modified",
+	},
+	jynx: {
+		tier: "Modified",
+	},
+	escavalier: {
+		tier: "Modified",
+	},
+	sandyshocks: {
+		tier: "Modified",
+	},
+	urshifu: {
+		tier: "Modified",
+	},
+	urshifurapidstrike: {
+		tier: "Modified",
+	},
+	clodsire: {
+		tier: "Modified",
+	},
+	azelf: {
+		tier: "Modified",
+	},
+	terapagosterastal: {
+		tier: "Modified",
+	},
+	
+	
+	//banned mons
 	aerodactylmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	aggronmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	ampharosmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	arceus: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	blastoisemega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	blazikenmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	calyrexice: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	calyrexshadow: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	charizardmegax: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	charizardmegay: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	deoxysattack: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	dialga: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	dianciemega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	eternatus: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	gallademega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	garchompmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	gardevoirmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	giratina: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	groudon: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	hooh: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	hoopaunbound: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	koraidon: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	kyogre: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	kyurem: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	latiasmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	latiosmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	lucariomega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	lugia: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	lunala: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	metagrossmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	mewtwo: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	miraidon: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	necrozmadawnwings: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	necrozmaduskmane: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	necrozmaultra: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	palafinhero: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	palkia: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	rayquaza: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	regigigas: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	reshiram: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	salamencemega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	sceptilemega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	shedinja: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	slaking: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	solgaleo: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	steelixmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	swampertmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	terapagosstellar: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	tyranitarmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	venusaurmega: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	wishiwashischool: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	xerneas: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	zacian: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	zamazentacrowned: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	zekrom: {
-		tier: "Illegal",
+		tier: "Unobtainable",
 	},
 	zygardecomplete: {
-		tier: "Illegal",
+		tier: "Unobtainable",
+	},
+
+	//Unobtainable mons
+	absolmegaz: {
+		tier: "Unobtainable",
+	},
+	barbaraclemega: {
+		tier: "Unobtainable",
+	},
+	baxcaliburmega: {
+		tier: "Unobtainable",
+	},
+	chandeluremega: {
+		tier: "Unobtainable",
+	},
+	chesnaughtmega: {
+		tier: "Unobtainable",
+	},
+	chimechomega: {
+		tier: "Unobtainable",
+	},
+	clefablemega: {
+		tier: "Unobtainable",
+	},
+	crabominablemega: {
+		tier: "Unobtainable",
+	},
+	drampamega: {
+		tier: "Unobtainable",
+	},
+	eelektrossmega: {
+		tier: "Unobtainable",
+	},
+	eeveestarter: {
+		tier: "Unobtainable",
+	},
+	emboarmega: {
+		tier: "Unobtainable",
+	},
+	excadrillmega: {
+		tier: "Unobtainable",
+	},
+	falinksmega: {
+		tier: "Unobtainable",
+	},
+	feraligatrmega: {
+		tier: "Unobtainable",
+	},
+	floetteeternal: {
+		tier: "Unobtainable",
+	},
+	floettemega: {
+		tier: "Unobtainable",
+	},
+	froslassmega: {
+		tier: "Unobtainable",
+	},
+	garchompmegaz: {
+		tier: "Unobtainable",
+	},
+	glimmoramega: {
+		tier: "Unobtainable",
+	},
+	golisopodmega: {
+		tier: "Unobtainable",
+	},
+	golurkmega: {
+		tier: "Unobtainable",
+	},
+	greninjamega: {
+		tier: "Unobtainable",
+	},
+	hawluchamega: {
+		tier: "Unobtainable",
+	},
+	malamarmega: {
+		tier: "Unobtainable",
+	},
+	meganiummega: {
+		tier: "Unobtainable",
+	},
+	missingno: {
+		tier: "Unobtainable",
+	},
+	pikachustarter: {
+		tier: "Unobtainable",
+	},
+	pokestarblackbelt: {
+		tier: "Unobtainable",
+	},
+	pokestarblackdoor: {
+		tier: "Unobtainable",
+	},
+	pokestarbrycenman: {
+		tier: "Unobtainable",
+	},
+	'pokestarf00': {
+		tier: "Unobtainable",
+	},
+	'pokestarf002': {
+		tier: "Unobtainable",
+	},
+	pokestargiant: {
+		tier: "Unobtainable",
+	},
+	pokestarhumanoid: {
+		tier: "Unobtainable",
+	},
+	pokestarmonster: {
+		tier: "Unobtainable",
+	},
+	pokestarmt: {
+		tier: "Unobtainable",
+	},
+	'pokestarmt2': {
+		tier: "Unobtainable",
+	},
+	pokestarsmeargle: {
+		tier: "Unobtainable",
+	},
+	pokestarspirit: {
+		tier: "Unobtainable",
+	},
+	pokestartransport: {
+		tier: "Unobtainable",
+	},
+	pokestarufo: {
+		tier: "Unobtainable",
+	},
+	'pokestarufo2': {
+		tier: "Unobtainable",
+	},
+	'pokestarufopropu2': {
+		tier: "Unobtainable",
+	},
+	pokestarwhitedoor: {
+		tier: "Unobtainable",
+	},
+	pyroarmega: {
+		tier: "Unobtainable",
+	},
+	raichumegax: {
+		tier: "Unobtainable",
+	},
+	raichumegay: {
+		tier: "Unobtainable",
+	},
+	ramnarokradiant: {
+		tier: "Unobtainable",
+	},
+	scolipedemega: {
+		tier: "Unobtainable",
+	},
+	scovillainmega: {
+		tier: "Unobtainable",
+	},
+	scraftymega: {
+		tier: "Unobtainable",
+	},
+	staraptormega: {
+		tier: "Unobtainable",
+	},
+	starmiemega: {
+		tier: "Unobtainable",
+	},
+	victreebelmega: {
+		tier: "Unobtainable",
+	},
+	zygardemega: {
+		tier: "Unobtainable",
 	},
 };

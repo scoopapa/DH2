@@ -5103,4 +5103,13 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	swampertsapphire: {
 		tier: "OU",
 	},
+	darkraieldritch: {
+		tier: "OU",
+	},
+	dianciecoronation: {
+		tier: "OU",
+	},
+	zeraorablanc: {
+		tier: "OU",
+	},
 };

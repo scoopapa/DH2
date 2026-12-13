@@ -241,6 +241,33 @@ export const Scripts: ModdedBattleScriptsData = {
 		this.modData("Learnsets", "blaziken").learnset.rapidspin = ["9L1"];
 		this.modData("Learnsets", "swampert").learnset.originpulse = ["9L1"];
 		this.modData("Learnsets", "swampert").learnset.thunder = ["9L1"];
+		
+		this.modData("Learnsets", "darkrai").learnset.clearsmog = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.encore = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.glare = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.gunkshot = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.malignantchain = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.partingshot = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.perishsong = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.roar = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.sludgebomb = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.sludgewave = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.throatchop = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.torment = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.toxic = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.toxicspikes = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.venoshock = ["9L1"];
+		this.modData("Learnsets", "darkrai").learnset.yawn = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.alluringvoice = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.mistyterrain = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.moonlight = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.spiritbreak = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.accelerock = ["9L1"];
+		this.modData("Learnsets", "diancie").learnset.swordsdance = ["9L1"];
+		this.modData("Learnsets", "zeraora").learnset.gunkshot = ["9L1"];
+		this.modData("Learnsets", "zeraora").learnset.sludgebomb = ["9L1"];
+		this.modData("Learnsets", "zeraora").learnset.poisonjab = ["9L1"];
+		this.modData("Learnsets", "zeraora").learnset.honeclaws = ["9L1"];
 
 	},
 };

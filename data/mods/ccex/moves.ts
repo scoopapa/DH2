@@ -663,6 +663,20 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		secondary: null,
 		target: "normal",
 	},
+	forcepush: {
+		accuracy: 95,
+		basePower: 85,
+		category: "Special",
+		name: "Force Push",
+		pp: 10,
+		shortDesc: "Deals damage, then switches the target and brings in a random opponent.",
+		priority: -6,
+		flags: { protect: 1, mirror: 1, metronome: 1, noassist: 1, failcopycat: 1 },
+		forceSwitch: true,
+		target: "normal",
+		type: "Psychic",
+		contestType: "Tough",
+	},
 	enchantment: { // TODO: Not Coded
 		name: "Enchantment",
 		type: "Dark",
@@ -672,7 +686,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		pp: 10,
 		shortDesc: "Causes the target to hit only themselves with a random attacking move they know. Cannot be used twice in a row, and cannot be selected if the user is not holding the Animus Scroll",
 		priority: 3,
-		flags: {protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		onDisableMove(pokemon) {
 			for (const moveSlot of pokemon.moveSlots) {
 				const move = this.dex.moves.get(moveSlot.id);

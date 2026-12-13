@@ -365,58 +365,6 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 			],
 		],
 	},
-	tsareena: {
-		inherit: true,
-		hasMons: true,
-		mons: [
-			[
-				{
-					species: 'Ogerpon-Hearthflame',
-					item: 'hearthflamemask',
-					ability: 'grassysurge',
-					gender: 'F',
-					teraType: 'Fire',
-					nature: 'Jolly',
-				},
-				['ivycudgel', 'grassyglide'],
-				['hornleech', 'swordsdance'],
-			],
-			[
-				{
-					species: 'Primarina',
-					item: 'choicespecs',
-					ability: 'liquidvoice',
-					teraType: 'Water',
-					nature: 'Modest',
-				},
-				['clangingscales', 'flipturn'],
-				['energyball', 'moonblast'],
-			],
-			[
-				{
-					species: 'Gouging Fire',
-					item: 'choiceband',
-					ability: 'protosynthesis',
-					gender: 'N',
-					teraType: ['Fire', 'Ground'],
-					nature: 'Adamant',
-				},
-				['sacredfire', 'outrage'],
-				['dragonclaw', 'earthquake'],
-			],
-			[
-				{
-					species: 'Gyarados',
-					item: 'lumberry',
-					ability: ['moxie', 'intimidate'],
-					teraType: 'Flying',
-					nature: 'Jolly',
-				},
-				['dragondance', 'dragonascent'],
-				['earthquake', 'stoneedge', 'waterfall'],
-			],
-		],
-	},
 	zapdos: {
 		inherit: true,
 		hasMons: true,

@@ -220,4 +220,135 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		},
 		shortDesc: "On switch-in, this Pokemon's Defense is raised by 1 stage.",
 	},
+
+	//slate 4
+	reckless: {
+		inherit: true,
+		shortDesc: "This Pokemon's recoil attacks have 2x power but 1.5x recoil.",
+		onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.recoil) {
+				this.debug('Reckless boost');
+				return this.chainModify(2);
+			}
+		},
+		onDamage(damage, target, source, effect) {
+			if (effect.id === 'recoil') {
+				if (!this.activeMove) throw new Error("Battle.activeMove is null");
+				if (this.activeMove.id !== 'struggle') return this.chainModify(1.5);
+			}
+		},
+	},
+	vaporwave: {
+		onPrepareHit(source, target, move) {
+			if (move.category === 'Status' || move.multihit || move.flags['noparentalbond'] || move.flags['charge'] ||
+			move.flags['futuremove'] || move.spreadHit || move.isZ || move.isMax || move.damage) return;
+			move.multihit = 2;
+			move.multihitType = 'parentalbond';
+		},
+		// Damage modifier implemented in BattleActions#modifyDamage()
+		onSourceModifySecondaries(secondaries, target, source, move) {
+			if (move.multihitType === 'parentalbond' && move.id === 'secretpower' && move.hit < 2) {
+				// hack to prevent accidentally suppressing King's Rock/Razor Fang
+				return secondaries.filter(effect => effect.volatileStatus === 'flinch');
+			}
+		},
+		flags: {},
+		name: "Vaporwave",
+		shortDesc: "This Pokemon's moves with BP hit an extra time at 0.25x power in Misty Terrain.",
+	},
+	magnetpull: {
+		onUpdate(pokemon) {
+			if (this.effectState.magpulled || pokemon.hasType('Steel')) return;
+			const possibleTargets = pokemon.adjacentFoes().filter(
+				target => target.getTypes(true).includes('Steel') && !target.terastallized &&
+					target.species.num !== 493 && target.species.num !== 773
+			);
+			if (!possibleTargets.length) return;
+			if (!pokemon.addType('Steel')) return;
+
+			const target = this.sample(possibleTargets);
+			const remainingTypes = target.getTypes(true).filter(type => type !== 'Steel');
+			target.setType(remainingTypes.length ? remainingTypes : ['???']);
+
+			this.add('-start', pokemon, 'typeadd', 'Steel', '[from] ability: Magnet Pull');
+			this.add('-start', target, 'typechange', target.getTypes(true).join('/'), '[from] ability: Magnet Pull', '[of] ' + pokemon);
+			this.effectState.magpulled = true;
+		},
+		onSwitchOut(pokemon) {
+			delete this.effectState.magpulled;
+		},
+		flags: {},
+		name: "Magnet Pull",
+		shortDesc: "When possible, this Pokemon steals the opponent's Steel typing. Once per switchin.",
+	},
+	brainfreeze: {
+		onModifyMove(move) {
+			if (!move.secondaries) return;
+			const nofrz = move.secondaries.filter(secondary => secondary.status !== 'frz');
+			if (nofrz.length === move.secondaries.length) return;
+			move.secondaries = nofrz;
+			move.brainFreeze = true;
+		},
+		onBasePowerPriority: 19,
+		onBasePower(basePower, attacker, defender, move) {
+			let modifier = 1;
+			if (move.type === 'Psychic' && this.field.isWeather('snowscape')) modifier *= 1.3;
+			if (move.brainFreeze) modifier *= 1.2;
+			if (modifier !== 1) return this.chainModify(modifier);
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (move.type === 'Ice') return this.chainModify(2);
+		},
+		flags: {},
+		name: "Brain Freeze",
+		shortDesc: "Psychic moves 1.3x power in snow; freeze moves have 1.2x power instead; 2x from Ice.",
+	},
+	shadowtag: {
+		onStart(pokemon) {
+			if (this.suppressingAbility(pokemon)) return;
+			this.add('-ability', pokemon, 'Shadow Tag');
+		},
+		onFoeDisableMove(pokemon) {
+			for (const moveSlot of pokemon.moveSlots) {
+				const move = this.dex.moves.get(moveSlot.id);
+				if (move.selfSwitch) {
+					pokemon.disableMove(moveSlot.id, false, this.effectState.target.getAbility().name);
+				}
+			}
+		},
+		flags: {},
+		name: "Shadow Tag",
+		shortDesc: "While this Pokemon is active, opponents cannot select pivoting moves.",
+	},
+	flamebody: {
+		inherit: true,
+		shortDesc: "This Pokemon deals 1/8 max HP Fire damage when hit by contact.",
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target)) {
+				const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('flamethrower')), -6, 6);
+				this.damage(pokemon.maxhp * Math.pow(2, typeMod) / 8);
+			}
+		},
+	},
+	static: {
+		inherit: true,
+		shortDesc: "This Pokemon deals 1/8 max HP Electric damage when hit by contact.",
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target)) {
+				const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('thunderbolt')), -6, 6);
+				this.damage(pokemon.maxhp * Math.pow(2, typeMod) / 8);
+			}
+		},
+	},
+	icebody: {
+		inherit: true,
+		shortDesc: "This Pokemon deals 1/8 max HP Ice damage when hit by contact.",
+		onDamagingHit(damage, target, source, move) {
+			if (this.checkMoveMakesContact(move, source, target)) {
+				const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('icebeam')), -6, 6);
+				this.damage(pokemon.maxhp * Math.pow(2, typeMod) / 8);
+			}
+		},
+	},
 };
