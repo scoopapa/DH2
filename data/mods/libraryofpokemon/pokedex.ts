@@ -166,7 +166,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		baseStats: {hp: 90, atk: 100, def: 105, spa: 30, spd: 105, spe: 95},
 		abilities: {0: "Floor of Gen. Works Patron Librarian"},
 		weightkg: 50,
-		otherFormes: ['The BlackSilence'],
+		otherFormes: ['The Black Silence'],
 		formeOrder: ['Roland', 'The Black Silence'],
 	},
 	theblacksilence: {
