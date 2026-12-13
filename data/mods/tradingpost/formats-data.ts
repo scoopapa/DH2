@@ -11,6 +11,9 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 	venusaurmega: {
 		tier: "OU",
 	},
+	dianciemega: {
+		tier: "OU",
+	},
 	
 	//no item mons
 	ogerponhearthflame: {
