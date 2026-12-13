@@ -2,8 +2,8 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	theblacksilencesgloves: {
 		name: "The Black Silence's Gloves",
 		megaStone: "The Black Silence",
-		megaEvolves: "Roland"
-		itemUser: ["Roland"]
+		megaEvolves: "Roland",
+		itemUser: ["Roland"],
 		onTakeItem(item, source) {
 			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
 			return true;

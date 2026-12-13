@@ -345,7 +345,6 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		types: ["Dragon", "Ghost"],
 		requiredAbility: "Disposal Failure",
 		requiredMove: "Hello",
-		requiredMove: "Goodbye",
 		baseSpecies: "Nothing There",
 		baseStats: {hp: 66, atk: 125, def: 79, spa: 125, spd: 135, spe: 70},
 		abilities: {0: "Breaching"},
