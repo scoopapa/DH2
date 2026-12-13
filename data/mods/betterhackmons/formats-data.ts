@@ -159,7 +159,7 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		tier: "Regular",
 	},
 	pikachustarter: {
-		tier: "Unobtainable",
+		tier: "Regular",
 	},
 	pikachugmax: {
 		tier: "Unobtainable",
@@ -726,7 +726,7 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		tier: "LC",
 	},
 	eeveestarter: {
-		tier: "Unobtainable",
+		tier: "Regular",
 	},
 	eeveegmax: {
 		tier: "Unobtainable",
