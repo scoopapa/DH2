@@ -697,6 +697,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	bizarrevest: {
 		name: "Bizarre Vest",
+		spritenum: 581,
 		shortDesc: "Holder moves last, but (Special) Defense = (Special) Attack if latter is higher.",
 		fling: {
 			basePower: 50,
@@ -1217,6 +1218,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	stickybomb: {
         name: "Sticky Bomb",
+		spritenum: 476,
 		consumable: true,
 		shortDesc: "If holder hit by contact, attacker loses 1/8 max HP, item removed. Single use.",
         fling: {
