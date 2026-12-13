@@ -809,7 +809,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	pineapplepizza: {
 		name: "Pineapple Pizza",
-		shortDesc: "At 1/2 max HP or less: restores 1/2 max HP if neutral nature, else confused. Single use.",
+		shortDesc: "At 1/2 max HP or less: heals 1/2 max HP if neutral nature, else confused. Single use.",
 		isBerry: true,
 		fling: {
 			basePower: 30,
@@ -1012,7 +1012,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	honey: {
 		name: "Honey",
-		shortDesc: "Vespiquen: ability becomes Supreme Overlord, no damage from Rock moves/Stealth Rock.",
+		shortDesc: "Vespiquen: ability becomes Supreme Overlord, no damage from Rock moves/SR.",
 		rating: 2,
 		fling: {
 			basePower: 10,
@@ -1086,7 +1086,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	berryplatter: {
 		name: "Berry Platter",
 		consumable: true,
-		shortDesc: "If holder is hit supereffectively, halve damage, restore 1/4 max HP, attacker loses 1/8 max HP. Single use.",
+		shortDesc: "If holder is hit SE, halve damage, restore 1/4 max HP, attacker loses 1/8 max HP. Single use.",
 		fling: {
 			basePower: 20,
 			effect(target, source, move) {

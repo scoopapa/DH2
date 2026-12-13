@@ -48,6 +48,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	//slate 4
 	dragonfang: {
 		inherit: true,
+		rating: 3,
 		shortDesc: "On switchin, holder gains the Dragon typing.",
 		onBasePower: undefined,
 		onSwitchIn(pokemon) {
@@ -57,6 +58,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	ringtarget: {
 		inherit: true,
+		rating: 3,
 		shortDesc: "Ring Target + An attacker making contact can receive it.",
 		onHit(target, source, move) {
 			if (source && source !== target && !source.item && move && this.checkMoveMakesContact(move, source, target)) {
