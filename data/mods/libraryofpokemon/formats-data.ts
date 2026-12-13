@@ -164,8 +164,8 @@ export const FormatsData: import('../../../sim/dex-formats').ModdedFormatDataTab
 		doublesTier: "DLOP",
 	},
 	nothingtheremetamorphosis: {
-		tier: "LOP",
-		doublesTier: "DLOP",
+		tier: "Illegal",
+		doublesTier: "Illegal",
 	},
 	ebonyqueensapple: {
 		tier: "LOP",

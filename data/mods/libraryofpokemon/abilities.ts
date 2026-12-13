@@ -92,6 +92,28 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	whatiscast: {
 		name: "What Is Cast",
 		shortDesc: "This unit's normal type moves are turned to Ice type and gain a 1.25x boost as well as 1/3rd of their HP being restored upon eating a berry.",
+
+		onModifyTypePriority: -1,
+		onModifyType(move, pokemon) {
+			const noModifyType = [
+				'judgment', 'multiattack', 'naturalgift', 'revelationdance', 'technoblast', 'terrainpulse', 'weatherball',
+			];
+			if (move.type === 'Normal' && !noModifyType.includes(move.id) &&
+				!(move.isZ && move.category !== 'Status') && !(move.name === 'Tera Blast' && pokemon.terastallized)) {
+				move.type = 'Ice';
+				move.typeChangerBoosted = this.effect;
+			}
+		},
+
+		onBasePowerPriority: 28,
+		onBasePower(basePower, pokemon, target, move) {
+			if (move.typeChangerBoosted === this.effect) return this.chainModify([4915, 4096]);
+		},
+
+		onEatItem(item, pokemon) {
+			this.heal(pokemon.baseMaxhp / 3)
+		},
+          
 		flags: {},
 	},
 	disposalfailure: {
@@ -146,7 +168,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	extremeluck: {
 		name: "Extreme Luck",
-		shortDesc: "This unit's critical-hit ration is raised by 2 stages.",
+		shortDesc: "This unit's critical-hit ratio is raised by 2 stages.",
+         
+		onModifyMovePriority: -2,
+		onModifyCritRatio(critRatio) {
+			return critRatio + 2;
+		},
+		
 		flags: {},
 	},
 	oracledevicecaduceus: {
