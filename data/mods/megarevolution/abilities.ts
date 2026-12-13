@@ -44,14 +44,15 @@ export const Abilities: {[abilityid: string]: AbilityData} = {
 		shortDesc: "This Pokemon receives 1/2 damage from contact moves.",
 		isNonstandard: null,
 	},
-	premiumgrade: {
+	specialorder: {
 		onStart(pokemon) {
 			this.boost({spa: 1}, pokemon);
 		},
 		flags: {},
-		name: "Premium Grade",
+		name: "Special Order",
 		rating: 4,
 		num: 320,
 		shortDesc: "On switch-in, this Pokemon's Special Attack is raised by 1 stage.",
+		isNonstandard: null,
 	},
 };
