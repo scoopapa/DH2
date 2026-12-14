@@ -340,12 +340,12 @@ export const FormatsData: import('../../../sim/dex-formats').ModdedFormatDataTab
 		doublesTier: "DLOP",
 	},
 	efflorescedegowaxenpinionsearingsword: {
-		tier: "LOP",
-		doublesTier: "DLOP",
+		tier: "Illegal",
+		doublesTier: "Illegal",
 	},
 	efflorescedegowaxenpinionfeathershield: {
-		tier: "LOP",
-		doublesTier: "DLOP",
+		tier: "Illegal",
+		doublesTier: "Illegal",
 	},
 	yuna: {
 		tier: "LOP",
