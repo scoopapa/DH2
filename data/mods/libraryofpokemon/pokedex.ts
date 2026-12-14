@@ -705,7 +705,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	efflorescedegowaxenpinionsearingsword: {
 		num: 750086,
 		name: "Effloresced E.G.O::Waxen Pinion (Searing Sword)",
-		baseSpexies: "Phillip",
+		baseSpecies: "Phillip",
 		types: ["Fire", "Rock"],
 		baseStats: {hp: 100, atk: 135, def: 60, spa: 135, spd: 60, spe: 110},
 		abilities: {0: "Unstable Shell of Ego"},
