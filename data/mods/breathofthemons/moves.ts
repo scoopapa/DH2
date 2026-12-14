@@ -21441,7 +21441,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
     	flags: {metronome: 1},
     	volatileStatus: 'protect',
 		stallingMove: true,
-		volatileStatus: 'burningbulwark',
 		onPrepareHit(pokemon) {
 			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
 		},

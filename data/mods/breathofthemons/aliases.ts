@@ -2602,9 +2602,9 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	chire: "Chuchu-Fire",
 	chice: "Chuchu-Ice",
 	chelectric: "Chuchu-Electric",
-	chuchuf: "Chuchu-Fire"
-	chuchui: "Chuchu-Ice"
-	chuchue: "Chuchu-Electric"
+	chuchuf: "Chuchu-Fire",
+	chuchui: "Chuchu-Ice",
+	chuchue: "Chuchu-Electric",
 	octo: "Octorok",
 	robefire: "Wizzrobe-Fire",
 	robeice: "Wizzrobe-Ice",
@@ -2635,8 +2635,8 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	yblademaster: "Yiga Blademaster",
 	yfoot: "Yiga Footsoldier",
 	yblade: "Yiga Blademaster",
-	kohga: "Master Kohga"
-	mold: "Molduga",
+	kohga: "Master Kohga",
+	duga: "Molduga",
 	waterblight: "Waterblight Ganon",
 	windblight: "Windblight Ganon",
 	fireblight: "Fireblight Ganon",
@@ -2647,7 +2647,6 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	darkbeast: "Dark Beast Ganon",
 	soldier: "Soldier Construct",
 	captain: "Captain Construct",
-	queen: "Queen Gibdo",
 	horr: "Horriblin",
 	shorr: "Silver Horriblin",
 	shorriblin: "Silver Horriblin",
@@ -2658,7 +2657,6 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	slike: "Like Like-Mega",
 	ever: "Evermean",
 	mean: "Evermean",
-	aero: "Aerokuda",
 	gloom: "Gloom Spawn",
 	spawn: "Gloom Spawn",
 	phantom: "Phantom Ganon",
@@ -2681,7 +2679,6 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	medoh: "Vah Medoh",
 	rudania: "Vah Rudania",
 	naboris: "Vah Naboris",
-	light: "Light Dragon",
 
 };
 
