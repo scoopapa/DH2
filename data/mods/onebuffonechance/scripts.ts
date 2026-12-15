@@ -9,6 +9,6 @@ export const Scripts: ModdedBattleScriptsData = {
     // Slate 3
     this.modData('Learnsets', 'bewear').learnset.slackoff = ['9L1'];
     // Slate 4
-	  this.modData('Learnsets', 'tangrowth').learnset.voltswitch = ['9L1'];
+	  this.modData('Learnsets', 'tangrowth').learnset.uturn = ['9L1'];
   },
 };
