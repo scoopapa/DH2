@@ -8,14 +8,15 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
     inherit: true,
 		baseStats: { hp: 85, atk: 90, def: 80, spa: 110, spd: 80, spe: 130 },
 	},
+	// Slate 3
   chesnaught: {
     inherit: true,
-		abilities: { 0: "Overgrow", H: "Bulletproof" },
+		abilities: { 0: "Overgrow", H: "Stamina" },
 	},
-  // Slate 4
   mamoswine: {
 		abilities: { 0: "Oblivious", 1: "Slush Rush", H: "Thick Fat" },
 	},
+	// Slate 4
   mienshao: {
 		baseStats: { hp: 90, atk: 125, def: 60, spa: 95, spd: 60, spe: 120 },
   },
