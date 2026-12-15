@@ -446,7 +446,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		name: "Effloresced E.G.O::GasHarpoon",
 		baseSpecies: "Ahab",
 		form: "Mega",
-		requiredItem: "Delude Whailing",
+		requiredItem: "Deluded Whailing",
 		types: ["Steel", "Fairy"],
 		baseStats: {hp: 85, atk: 120, def: 100, spa: 110, spd: 80, spe: 125},
 		abilities: {0: "Battle Bond"},
