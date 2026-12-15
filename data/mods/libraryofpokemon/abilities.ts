@@ -55,10 +55,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Lose 10% of your max HP if you use an attacking move but inflict Light Possession's effect. Gains 25% of the damage dealt back as health.",
 		flags: {},
         
-		/* Gotta add the bleed conditional when i add the volatile statuses. for now, itll be confusion*/
-        onHit(target, source, move) {
+		/*Hope this works...*/
+        onHit(source, target, move) {
 		move.drain[1,4];
-	    target.addVolatile('confusion', source, move);
+	    target.addVolatile('bleed', source);
+		condition: {
+			duration: 5
+		};
         source.damage(source.baseMaxhp / 10, source, source);
 		},
 		
