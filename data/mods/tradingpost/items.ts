@@ -697,6 +697,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	bizarrevest: {
 		name: "Bizarre Vest",
+		spritenum: 581,
 		shortDesc: "Holder moves last, but (Special) Defense = (Special) Attack if latter is higher.",
 		fling: {
 			basePower: 50,
@@ -893,21 +894,21 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		onUpdate: undefined,
 		onTryHitPriority: 1,
 		onTryHit(target, source, move) {
-			if (!this.effectState.started || pokemon.transformed) return;
-			if (pokemon.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
-				pokemon.addVolatile('protosynthesis');
+			if (!this.effectState.started || target.transformed) return;
+			if (target.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
+				target.addVolatile('protosynthesis');
 			}
-			if (pokemon.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
-				pokemon.addVolatile('quarkdrive');
+			if (target.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
+				target.addVolatile('quarkdrive');
 			}
 		},
 		onPrepareHit(source, target, move) {
-			if (!this.effectState.started || pokemon.transformed) return;
-			if (pokemon.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
-				pokemon.addVolatile('protosynthesis');
+			if (!this.effectState.started || source.transformed) return;
+			if (source.hasAbility('protosynthesis') && !this.field.isWeather('sunnyday')) {
+				source.addVolatile('protosynthesis');
 			}
-			if (pokemon.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
-				pokemon.addVolatile('quarkdrive');
+			if (source.hasAbility('quarkdrive') && !this.field.isTerrain('electricterrain')) {
+				source.addVolatile('quarkdrive');
 			}
 		},
 	},
@@ -943,10 +944,11 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		inherit: true,
 		shortDesc: "Holder's Metronome becomes Z-Metronome.",
 		rating: 2,
-		onPrepareHit(source, target, move) {
-			zmove = this.getActiveZMove(move, source);
-			source.useMove(zmove);
-			return null;
+		onModifyMove(move, pokemon) {
+			if (move.id !== 'metronome') return;
+			this.add('-zpower', pokemon);
+			move.isZ = true;
+			move.isZOrMaxPowered = true;
 		},
 		onStart: undefined,
 	},
@@ -960,6 +962,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		inherit: true,
 		shortDesc: "Holder's bullet moves move first at 0.5x power.",
 		rating: 2,
+		isPokeball: null,
 		onBasePower(basePower, user, target, move) {
 			if (move.flags["bullet"]) return this.chainModify(0.5);
 		},
@@ -1193,6 +1196,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			move.baseMove = poweredMove.baseMove;
 			move.isZOrMaxPowered = true;
 			move.maxCandy = true;
+			pokemon.side.maxMoveUsed = true;
 		},
 	},
 	corviknightspray: {
@@ -1214,6 +1218,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	},
 	stickybomb: {
         name: "Sticky Bomb",
+		spritenum: 476,
 		consumable: true,
 		shortDesc: "If holder hit by contact, attacker loses 1/8 max HP, item removed. Single use.",
         fling: {

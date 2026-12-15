@@ -161,9 +161,33 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	
+	//metronome
+	metronome: {
+		inherit: true,
+		onHit(target, source, effect) {
+			const moves = this.dex.moves.all().filter(move => (
+				(![2, 4].includes(this.gen) || !source.moves.includes(move.id)) &&
+				(!move.isNonstandard || move.isNonstandard === 'Unobtainable') &&
+				move.flags['metronome']
+			));
+			let randomMove = '';
+			if (moves.length) {
+				moves.sort((a, b) => a.num - b.num);
+				randomMove = this.sample(moves).id;
+			}
+			if (!randomMove) return false;
+			const move = this.dex.getActiveMove(randomMove);
+			if (this.activeMove?.isZ && move.category === 'Status') this.actions.runZPower(move, target);
+			this.actions.useMove(randomMove, target);
+		},
+	},
+	
 	//max moves
 	maxairstream: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxairstream');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -175,6 +199,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxdarkness: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxdarkness');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -186,6 +213,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxflare: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxflare');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -195,6 +225,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxflutterby: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxflutterby');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -206,6 +239,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxgeyser: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxgeyser');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -215,6 +251,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxhailstorm: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxhailstorm');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -224,6 +263,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxknuckle: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxknuckle');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -235,6 +277,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxlightning: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxlightning');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -244,6 +289,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxmindstorm: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxmindstorm');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -253,6 +301,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxooze: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxooze');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -264,6 +315,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxovergrowth: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxovergrowth');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -273,6 +327,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxphantasm: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxphantasm');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -284,6 +341,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxquake: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxquake');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -295,6 +355,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxrockfall: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxrockfall');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -304,6 +367,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxstarfall: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxstarfall');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -313,6 +379,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxsteelspike: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxsteelspike');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -324,6 +393,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxstrike: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxstrike');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -335,6 +407,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	maxwyrmwind: {
 		inherit: true,
+		onDisableMove(pokemon) {
+			if (pokemon.side.usedMaxMove) pokemon.disableMove('maxwyrmwind');
+		},
 		self: {
 			onHit(source) {
 				if (!source.volatiles['dynamax'] && !this.activeMove?.maxCandy) return;
@@ -353,7 +428,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "deoxysspikes",
 		pp: 1,
 		priority: 0,
-		flags: {reflectable: 1, nonsky: 1, metronome: 1, mustpressure: 1, nosketch: 1},
+		flags: {reflectable: 1, nonsky: 1, mustpressure: 1, nosketch: 1},
 		sideCondition: 'deoxysspikes',
 		condition: {
 			// this is a side condition
@@ -376,7 +451,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "deoxysatkspikes",
 		pp: 1,
 		priority: 0,
-		flags: {reflectable: 1, nonsky: 1, metronome: 1, mustpressure: 1, nosketch: 1},
+		flags: {reflectable: 1, nonsky: 1, mustpressure: 1, nosketch: 1},
 		sideCondition: 'deoxysatkspikes',
 		condition: {
 			// this is a side condition
@@ -399,7 +474,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "deoxysdefspikes",
 		pp: 1,
 		priority: 0,
-		flags: {reflectable: 1, nonsky: 1, metronome: 1, mustpressure: 1, nosketch: 1},
+		flags: {reflectable: 1, nonsky: 1, mustpressure: 1, nosketch: 1},
 		sideCondition: 'deoxysdefspikes',
 		condition: {
 			// this is a side condition
@@ -422,7 +497,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "deoxysspespikes",
 		pp: 1,
 		priority: 0,
-		flags: {reflectable: 1, nonsky: 1, metronome: 1, mustpressure: 1, nosketch: 1},
+		flags: {reflectable: 1, nonsky: 1, mustpressure: 1, nosketch: 1},
 		sideCondition: 'deoxysspespikes',
 		condition: {
 			// this is a side condition
