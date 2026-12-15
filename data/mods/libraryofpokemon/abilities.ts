@@ -30,7 +30,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 
 		onModifyPriority(priority, pokemon, target, move) {
-              if (source.activeMoveActions <= 1) {
+              if (pokemon.activeMoveActions <= 1) {
 				return priority + 2;
 			  }
 		},
@@ -56,10 +56,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
         
 		/* Gotta add the bleed conditional when i add the volatile statuses. for now, itll be confusion*/
-        onHit(target, source, move) {
-		this.drain[1,4];
+        onHit(source, target, move) {
+		move.drain[1,4];
 	    target.addVolatile('confusion', source, move);
-        this.damage(source.baseMaxhp / 10, source, source);
+        source.damage(source.baseMaxhp / 10, source, source);
 		},
 		
 	},
