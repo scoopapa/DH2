@@ -398,7 +398,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...Balls,
 	//...BareBones
   ...Beaftopia,
-	...BreathOfTheMons
+	...BreathOfTheMons,
 	...gen5BestWishesYoshiblaze,
 	...ChatBats,
 	...ClubmonsRequiem,
