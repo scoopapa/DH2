@@ -56,7 +56,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
         
 		/* Gotta add the bleed conditional when i add the volatile statuses. for now, itll be confusion*/
-        onHit(source, target, move) {
+        onHit(target, source, move) {
 		move.drain[1,4];
 	    target.addVolatile('confusion', source, move);
         source.damage(source.baseMaxhp / 10, source, source);
