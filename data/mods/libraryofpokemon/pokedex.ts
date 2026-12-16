@@ -448,7 +448,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		forme: "Mega",
 		types: ["Steel", "Fairy"],
 		baseStats: {hp: 85, atk: 120, def: 100, spa: 110, spd: 80, spe: 125},
-		abilities: {0: "Battle Bond"},
+		abilities: {0: "Beast Boost"},
 		weightkg: 50,
 		requiredItem: "Deluded Whailing",
 	},
