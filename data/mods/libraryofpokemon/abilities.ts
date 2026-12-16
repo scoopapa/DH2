@@ -72,7 +72,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onStart(pokemon) {
 			this.add('-ability', pokemon, 'directorofherrolesnamesake');
 		},
-		onDeductPP(self, self) {
+		onDeductPP(source, self) {
 			return 1;
 		},
 
