@@ -2670,7 +2670,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			mirrorcoat: ["9L1"],
 			mirrorshot: ["9L1"],
 			partingshot: ["9L1"],
-			payback: ["9L1"],
+			yourpayback: ["9L1"],
 			poisonjab: ["9L1"],
 			promisedsuffering: ["9L1"],
 			protect: ["9L1"],

@@ -1,28 +1,81 @@
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
 	timedial: {
 		name: "Time Dial",
-		shortDesc: "Upon switch in, ALL turn-based effects (Future Sight, Terrain turns, Trick Room, etc) will all have their remaining turn count cut in half on both sides, rounded down. The user of the ability will be granted a +1 speed boost.",
+		shortDesc: "Upon switch in, the effects of screens will be ended for both sides. The user of the ability will be granted a +1 Speed and Defense boost.",
 		flags: {},
+
+		onStart(pokemon) {
+			let activated = false;
+			for (const sideCondition of ['reflect', 'lightscreen', 'auroraveil']) {
+				for (const side of [pokemon.side, ...pokemon.side.foeSidesWithConditions()]) {
+					if (side.getSideCondition(sideCondition)) {
+						if (!activated) {
+							this.add('-activate', pokemon, 'ability: Time Dial');
+							activated = true;
+						}
+						side.removeSideCondition(sideCondition);
+					}
+				}
+			}
+        
+        this.boost({spe: 1}, pokemon, pokemon);
+		this.boost({def: 1}, pokemon, pokemon);
+        
+		},
+
 	},
 	enkephalinrush: {
 		name: "Enkephalin Rush",
-		shortDesc: "Upon switching in this unit's first move will move first in its priority bracket.",
+		shortDesc: "Upon switching in this unit's first move will gain +2 priority",
 		flags: {},
-	},
+
+		onModifyPriority(priority, pokemon, target, move) {
+              if (pokemon.activeMoveActions < 1) {
+				return priority + 2;
+			  }
+		},
+
+    },
 	anincompletearbiter: {
 		name: "An Incomplete Arbiter",
 		shortDesc: "This unit's Fairy, Steel, and Dark type attacks have their power boosted by 33%.",
+
+        onModifySpAPriority: 5,
+		onModifySpA(atk, attacker, defender, move) {
+			if (move.type === 'Dark' || 'Steel' || 'Fairy') {
+				this.debug('Incomplete Arbiter boost');
+				return this.chainModify(1.33);
+			}
+		},
+
 		flags: {},
 	},
 	bloodbath: {
 		name: "Bloodbath",
-		shortDesc: "This unit's loses 10% of their HP at the end of the turn if they used an attacking move. Gains 25% of the damage dealt back as health.",
+		shortDesc: "Lose 10% of your max HP if you use an attacking move but inflict Light Possession's effect. Gains 25% of the damage dealt back as health.",
 		flags: {},
+        
+		/*Hope this works...*/
+        onDamagingHit(damage, source, target, move) {
+		
+	    target.addVolatile('bleed', source);
+		this.add('-start', target, 'bleed5', ['silent']);
+        source.damage(source.baseMaxhp / 10, source, source);
+		},
+		
 	},
 	directorofherrolesnamesake: {
 		name: "Director of Her Role's Namesake",
 		shortDesc: "This unit and its allies take 15% less damage from all direct sources. All moves this unit use deplete 1 extra PP upon use; restore 1 PP to the last used move at the start of each turn.",
 		flags: {},
+
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'directorofherrolesnamesake');
+		},
+		onDeductPP(self, self) {
+			return 1;
+		},
+
 	},
 	floorofhistorypatronlibrarian: {
 		name: "Floor of History Patron Librarian",
@@ -92,6 +145,28 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	whatiscast: {
 		name: "What Is Cast",
 		shortDesc: "This unit's normal type moves are turned to Ice type and gain a 1.25x boost as well as 1/3rd of their HP being restored upon eating a berry.",
+
+		onModifyTypePriority: -1,
+		onModifyType(move, pokemon) {
+			const noModifyType = [
+				'judgment', 'multiattack', 'naturalgift', 'revelationdance', 'technoblast', 'terrainpulse', 'weatherball',
+			];
+			if (move.type === 'Normal' && !noModifyType.includes(move.id) &&
+				!(move.isZ && move.category !== 'Status') && !(move.name === 'Tera Blast' && pokemon.terastallized)) {
+				move.type = 'Ice';
+				move.typeChangerBoosted = this.effect;
+			}
+		},
+
+		onBasePowerPriority: 28,
+		onBasePower(basePower, pokemon, target, move) {
+			if (move.typeChangerBoosted === this.effect) return this.chainModify([4915, 4096]);
+		},
+
+		onEatItem(item, pokemon) {
+			this.heal(pokemon.baseMaxhp / 3)
+		},
+          
 		flags: {},
 	},
 	disposalfailure: {
@@ -146,7 +221,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	extremeluck: {
 		name: "Extreme Luck",
-		shortDesc: "This unit's critical-hit ration is raised by 2 stages.",
+		shortDesc: "This unit's critical-hit ratio is raised by 2 stages.",
+         
+		onModifyMovePriority: -2,
+		onModifyCritRatio(critRatio) {
+			return critRatio + 2;
+		},
+		
 		flags: {},
 	},
 	oracledevicecaduceus: {
