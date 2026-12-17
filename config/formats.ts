@@ -127,7 +127,6 @@ import { Formats as gen9EvolutionProject        } from '../data/mods/gen9evoluti
 import { Formats as gen9FusionEvolution         } from '../data/mods/gen9fe/formats';
 import { Formats as gen9FusionEvolutionR        } from '../data/mods/gen9ferestrictions/formats';
 import { Formats as gen9FusionEvolutionVGC      } from '../data/mods/gen9fevgc/formats';
-import { Formats as halloadvent			      	} from '../data/mods/gen9halloween/formats';
 import { Formats as gen9Multiverse              } from '../data/mods/gen9multiverse/formats';
 //import { Formats as gen9SSB                     } from '../data/mods/gen9ssb/formats';
 import { Formats as gen9Ubermons                } from '../data/mods/gen9ubermons/formats';
@@ -496,7 +495,6 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	//...CrossoverChaos,
 	...gen3UUHoennGaiden,
 	...gen6MixAndMegasRevisited,
-	...halloadvent,
 
 	///////////////////////////////////////////////////////////////
 	////////////////// Monster Hunter Solomod /////////////////////
