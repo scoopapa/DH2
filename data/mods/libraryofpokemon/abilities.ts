@@ -30,7 +30,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 
 		onModifyPriority(priority, pokemon, target, move) {
-              if (pokemon.activeMoveActions <= 1) {
+              if (pokemon.activeMoveActions < 1) {
 				return priority + 2;
 			  }
 		},
@@ -56,12 +56,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
         
 		/*Hope this works...*/
-        onHit(source, target, move) {
-		move.drain[1,4];
+        onDamagingHit(damage, source, target, move) {
+		
 	    target.addVolatile('bleed', source);
-		condition: {
-			duration: 5
-		};
+		this.add('-start', target, 'bleed5', ['silent']);
         source.damage(source.baseMaxhp / 10, source, source);
 		},
 		
@@ -74,7 +72,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onStart(pokemon) {
 			this.add('-ability', pokemon, 'directorofherrolesnamesake');
 		},
-		onDeductPP(self, source) {
+		onDeductPP(source, self) {
 			return 1;
 		},
 

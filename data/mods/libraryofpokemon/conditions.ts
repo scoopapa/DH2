@@ -6,31 +6,23 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 
 	bleed: {
 	name: 'bleed',
-    nocopy: true,
-    
-	onStart(target, source, duration) {
-		this.effectState.layers = this.effectState.duration; 
-		this.add('-start', target, 'bleed' + this.effectState.layers);
-
-	},
-	onRestart(target) {
-				this.effectState.layers++;
-				this.add('-start', target, 'bleed' + this.effectState.layers);
-	}, 
 
 	onEnd(target) {
-		target.damage(this.effectState.layers);
-		this.effectState.duration = this.effectState.duration/2;
-		this.add('-end', target, 'bleed');
+    target.damage(target.volatiles['bleed'].duration);
+	this.add('-end', target, 'bleed');
 	},
 
-
+	onResidualOrder: 24,
+	onResidual(pokemon) {
+    const duration = pokemon.volatiles['bleed'].duration/2;
+    this.add('-start', pokemon, 'bleed' + duration);
+	pokemon.damage(pokemon.volatiles['bleed'].duration);
+	},
+    
 	onBeforeSwitchOutPriority: 3,
 	onBeforeSwitchOut(pokemon) {
-		pokemon.damage(this.effectState.layers);
+	pokemon.damage(pokemon.volatiles['bleed'].duration);
 	},
-
-	
 
 },
 
