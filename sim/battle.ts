@@ -2238,6 +2238,13 @@ export class Battle {
 		}
 		return stats;
 	}
+	
+	calculatePP(move: Move, ppUps = 3) {
+		if (move.noPPBoosts) return move.pp;
+		let pp = move.pp * (5 + ppUps) / 5;
+		if (this.gen <= 2 && move.pp === 40) pp -= ppUps;
+		return pp;
+	}
 
 	finalModify(relayVar: number) {
 		relayVar = this.modify(relayVar, this.event.modifier);
