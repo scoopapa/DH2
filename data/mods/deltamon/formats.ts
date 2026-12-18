@@ -7,6 +7,7 @@ export const Formats: FormatData[] = [
 		desc: "A format where Deltarune and Undertale characters are Pokemon!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`,
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Sleep Clause Mod', 'Evasion Clause', 'OHKO Clause'],
 		banlist: [
@@ -32,6 +33,7 @@ export const Formats: FormatData[] = [
 		desc: "A format where Deltarune and Undertale characters are Pokemon!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`,
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Evasion Clause', 'OHKO Clause', 'Gravity Sleep Clause'],
 		banlist: [
@@ -55,6 +57,7 @@ export const Formats: FormatData[] = [
 		desc: "A format where Deltarune and Undertale characters are Pokemon!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`,
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Sleep Clause Mod', 'Evasion Clause', 'OHKO Clause'],
 		banlist: [
@@ -79,6 +82,7 @@ export const Formats: FormatData[] = [
 		desc: "A format where Deltarune and Undertale characters are Pokemon!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`,
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Evasion Clause', 'OHKO Clause', 'Gravity Sleep Clause'],
 		banlist: [
@@ -102,6 +106,7 @@ export const Formats: FormatData[] = [
 		desc: "National Dex Dark World is a format where you can use Deltamon Recruits with any Pokemon available in the Generation 9 National Dex format!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Sleep Clause Mod', 'Evasion Clause', 'OHKO Clause'],
 		banlist: [
@@ -119,6 +124,7 @@ export const Formats: FormatData[] = [
 		desc: "National Dex Dark World Doubles is a doubles format where you can use Deltamon Recruits with any Pokemon available in the Generation 9 National Dex format!",
 		threads: [
 			`&bullet; <a href= "https://docs.google.com/spreadsheets/d/1BEBnhDP6YXtgm3b-lXv4wIK7_mC847meN7O31AIAqVw/edit?gid=0#gid=0"> Deltamon Spreadsheet </a>`,
+			`&bullet; <a href= "https://www.smogon.com/forums/threads/deltamon.3788207/"> Deltamon Thread </a>`
 		],
 		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod', 'Mega Data Mod', 'Species Clause', 'Gravity Sleep Clause', 'OHKO Clause', 'Evasion Clause'],
 		banlist: [

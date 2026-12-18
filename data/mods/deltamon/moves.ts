@@ -780,6 +780,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		pp: 1,
 		noPPBoosts: true,
 		shortDesc: "The ULTIMATE ATTACK! Atk/SpA +6, Spe +1 upon enemy KO.",
+		desc: "Seth and Aqua's ULTIMATE ATTACK! Atk/SpA +6, Spe +1 upon enemy KO.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onAfterMoveSecondarySelf(pokemon, target, move) {

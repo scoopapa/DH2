@@ -104,7 +104,7 @@ boosterenergy: {
 	shortDesc: "If held by Flowery with Jarona, he can Ultra Burst and use Last Jarona",
 	zMove: "Last Jarona",
 	zMoveFrom: "Jarona",
-	itemUser: ["Flowery-Omega"],
+	itemUser: ["Flowery", "Flowery-Omega"],
 	},
 
 	queenite: {
@@ -112,7 +112,7 @@ boosterenergy: {
 		megaStone: "Queen-Mega",
 		megaEvolves: "Queen-Delta",
 		shortDesc: "If Held By Queen This Item Allows Her To: Mega Evolve In Battle.",
-		itemUser: ["Queen-Delta"],
+		itemUser: ["Queen-Delta", "Queen-Mega"],
 		fling: {
 			basePower: 80,
 		},
@@ -127,7 +127,7 @@ boosterenergy: {
 		megaStone: "Spamton-Mega",
 		megaEvolves: "Spamton",
 		shortDesc: "If held by Spamton, this item allows him to Mega Evolve in battle.",
-		itemUser: ["Spamton"],
+		itemUser: ["Spamton", "Spamton-Mega"],
 		fling: {
 			basePower: 97,
 		},
@@ -142,7 +142,7 @@ boosterenergy: {
 		megaStone: "Gerson-Mega",
 		megaEvolves: "Gerson",
 		shortDesc: "If held by Gerson, this item allows him to Mega Evolve in battle.",
-		itemUser: ["Gerson"],
+		itemUser: ["Gerson", "Gerson-Mega"],
 		fling: {
 			basePower: 80,
 		},
@@ -157,7 +157,7 @@ boosterenergy: {
 		megaStone: "Rouxls Kaard-Mega",
 		megaEvolves: "Rouxls Kaard",
 		shortDesc: "If held by Rouxls Kaard, this item allows him to Mega Evolve in battle.",
-		itemUser: ["Rouxls Kaard"],
+		itemUser: ["Rouxls Kaard", "Rouxls Kaard-Mega"],
 		fling: {
 			basePower: 80,
 		},
@@ -172,7 +172,7 @@ boosterenergy: {
 		megaStone: "Undyne-Mega",
 		megaEvolves: "Undyne",
 		shortDesc: "If held by Undyne, this item allows her to Mega Evolve in battle.",
-		itemUser: ["Undyne"],
+		itemUser: ["Undyne", "Undyne-Mega"],
 		fling: {
 			basePower: 80,
 		},
@@ -187,7 +187,7 @@ boosterenergy: {
 		megaStone: "Mettaton-Mega-X",
 		megaEvolves: "Mettaton",
 		shortDesc: "If held by Mettaton, this item allows him to Mega Evolve into his X form in battle.",
-		itemUser: ["Mettaton"],
+		itemUser: ["Mettaton", "Mettaton-Mega-X"],
 		fling: {
 			basePower: 80,
 		},
@@ -202,7 +202,7 @@ boosterenergy: {
 		megaStone: "Mettaton-Mega-Y",
 		megaEvolves: "Mettaton",
 		shortDesc: "If held by Mettaton, this item allows him to Mega Evolve into his Y form in battle.",
-		itemUser: ["Mettaton"],
+		itemUser: ["Mettaton", "Mettaton-Mega-Y"],
 		fling: {
 			basePower: 80,
 		},
@@ -217,7 +217,7 @@ boosterenergy: {
 		megaStone: "Flowey-Mega",
 		megaEvolves: "Flowey",
 		shortDesc: "If held by Flowey, this item allows him to Mega Evolve in battle.",
-		itemUser: ["Flowey"],
+		itemUser: ["Flowey", "Flowey-Mega"],
 		fling: {
 			basePower: 80,
 		},
@@ -291,7 +291,7 @@ boosterenergy: {
 		shortDesc: "If held by Asriel, this item allows him to Ultra Burst and use the Z-Move Hyper Goner from the move Star Blazing.",
 		zMove: "Hyper Goner",
 		zMoveFrom: "Star Blazing",
-		itemUser: ["Asriel-Hyperdeath"],
+		itemUser: ["Asriel", "Asriel-Hyperdeath"],
 	},
 
 };
