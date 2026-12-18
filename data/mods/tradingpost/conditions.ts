@@ -76,4 +76,13 @@ export const Conditions: {[id: string]: ModdedConditionData} = {
 			return 5;
 		},
 	},
+	snowscape: {
+		inherit: true,
+		onModifyDefPriority: 10,
+		onModifyDef(def, pokemon) {
+			if (pokemon.hasType('Ice') && (pokemon.effectiveWeather() === 'snowscape' || pokemon.hasItem('icyrock')) {
+				return this.modify(def, 1.5);
+			}
+		},
+	},
 };
