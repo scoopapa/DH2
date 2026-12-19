@@ -1,5 +1,7 @@
-export const Formats: FormatList = [
-{
+import { FormatData } from '../../../sim/dex-formats';
+
+export const Formats: FormatData[] = [
+	{
 		name: "[Gen 9] Breath Of The \'Mons Doubles OU",
 		desc: "A doubles format where characters from Legend Of Zelda: Breath Of The Wild and Legend Of Zelda: Tears Of The Kingdom are turned into Pokemon.",
 		threads: [
