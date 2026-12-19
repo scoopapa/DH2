@@ -44,6 +44,7 @@ import { Formats as BlackMarket                 } from '../data/mods/blackmarket
 import { Formats as BlankCanvas                 } from '../data/mods/blankcanvas/formats';
 import { Formats as BoboliefFakemon             } from '../data/mods/bobolieffakemon/formats';
 import { Formats as BookOfEnigmas               } from '../data/mods/bookofenigmas/formats';
+import { Formats as BreathOfTheMons               } from '../data/mods/breathofthemons/formats';
 import { Formats as BreedingVariants            } from '../data/mods/breedingvariants/formats';
 import { Formats as BreedingVariantsNatDex      } from '../data/mods/breedingvariantsnatdex/formats';
 import { Formats as BustAMove                   } from '../data/mods/bustamove/formats';
@@ -152,7 +153,7 @@ import { Formats as KaensDex                    } from '../data/mods/kaensdex/fo
 import { Formats as FakemonKitchen              } from '../data/mods/kitchen/formats';
 //import { Formats as LegendsHoopa                } from '../data/mods/legendshoopa/formats';
 //import { Formats as LetsGo                    } from '../data/mods/letsgo/formats';
-import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemons/formats';
+import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemon/formats';
 import { Formats as LittleColosseum             } from '../data/mods/littlecolosseum/formats';
 //import { Formats as Littleestcup                } from '../data/mods/littleestcup/formats';
 import { Formats as LittlestCup                 } from '../data/mods/littlestcup/formats';
@@ -397,6 +398,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...Balls,
 	//...BareBones
   ...Beaftopia,
+	...BreathOfTheMons,
 	...gen5BestWishesYoshiblaze,
 	...ChatBats,
 	...ClubmonsRequiem,
