@@ -1,4 +1,4 @@
-export const Aliases: import('../sim/dex').AliasesTable = {
+export const Aliases: {[alias: string]: string} = {
 	// formats
 	randbats: "[Gen 9] Random Battle",
 	randbat: "[Gen 9] Random Battle",
