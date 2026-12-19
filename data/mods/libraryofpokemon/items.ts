@@ -139,6 +139,13 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 
 	devilssnare: {
 		name: "Devil's Snare",
+
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+        if (move.critRatio === 2 || pokemon.hasAbility('extremeluck') || pokemon.volatiles['focusenergy']) {
+        this.boosts({spe:1})
+		};
+		},
+
 		fling: {
 			basePower: 30,
 		},
@@ -153,6 +160,19 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	tailorsscissors: {
 		name: "Tailor's Scissors",
+
+    onModifyAtk(atk, attacker, defender, move) {
+    if (move.flags['slicing']) {
+    return this.chainModify(1.3);
+	};
+	},
+
+	onModifySpA(atk, attacker, defender, move) {
+    if (move.flags['slicing']) {
+	return this.chainModify(1.3)
+	};
+	},
+
 		fling: {
 			basePower: 30,
 		},
@@ -167,10 +187,25 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	warningnotice: {
 		name: "Warning Notice",
+
+        onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, target, move) {
+        if (attacker.storedStats.spe >= target.storedStats.spe) {
+        return this.chainMody(1.1);
+		};
+		},
+
+		onAfterMoveSecondarySelf(source, target) {
+        if (source.storedStats.spe <= target.storedStats.spe) {
+        this.boost({spe:-1}, target)
+		};
+		},
+
 		fling: {
 			basePower: 30,
+			status: 'par',
 		},
-		shortDesc: "At turn start: Inflict a -1 Speed debuff to any opponent faster than this unit. Deal 10% more damage to enemies slower than this unit.",
+		shortDesc: "On Hit: Inflict a -1 Speed debuff to any opponent faster than this unit. Deal 10% more damage to enemies slower than this unit.",
 	},
 	snakeslough: {
 		name: "Snake Slough",
