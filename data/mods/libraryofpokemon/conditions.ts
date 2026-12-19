@@ -28,7 +28,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	onResidual(pokemon) {
     pokemon.damage(pokemon.volatiles['bleed'].duration);
 	this.effectState.duration /= 2;
-	this.add('-start', pokemon, 'bleed' + duration);
+	this.add('-start', pokemon, 'bleed' + this.effectState.duration);
 	},
     
 	onBeforeSwitchOutPriority: 3,

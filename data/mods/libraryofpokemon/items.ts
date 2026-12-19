@@ -104,11 +104,39 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	fragmentofhellfire: {
 		name: "Fragment of Hellfire",
+    
+	onTryHit(target, source, move) {
+     if (target !== source && move.Type === "Fire") {
+     move.accuracy = true;
+	 if (!target.addVolatile('flashfire')) {
+    this.add('-immune', target, '[from] item: Fragment of Hellfire')
+	this.add('-message', `Their Fragment of Hellfire absorbed the attack!`)
+	 };
+	 return null;
+	 };
+	},
+    
+	onModifyAtkPriority: 5,
+	onModifyAtk(atk, attacker, defender, move ) {
+    if (defender.status === 'brn') {
+    return this.chainModify(1.3);
+	};
+	},
+
+	onModifySpAPirority: 5,
+	onModifySpA(atk, attacker, defender, move) {
+    if (defender.status === 'brn') {
+		return this.chainModify(1.3);
+	};
+	},
+
 		fling: {
 			basePower: 30,
+			status: 'brn',
 		},
 		shortDesc: "The unit holding this item deals 30% more damage to units that are Burned. Immune to Fire type moves and gains the Flash Fire effect instead.",
 	},
+
 	devilssnare: {
 		name: "Devil's Snare",
 		fling: {
