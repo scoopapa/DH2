@@ -59,8 +59,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
         onDamagingHit(damage, source, target, move) {
 		
 	    target.addVolatile('bleed', source);
-		this.add('-start', target, 'bleed5', ['silent']);
-        source.damage(source.baseMaxhp / 10, source, source);
+        this.damage(source.baseMaxhp / 10, source, source);
 		},
 		
 	},
@@ -72,7 +71,15 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onStart(pokemon) {
 			this.add('-ability', pokemon, 'directorofherrolesnamesake');
 		},
-		onDeductPP(source, self) {
+    
+        onBeforeMove(pokemon) {
+			if (pokemon.activeMoveActions >= 1) {
+			const lastusedMove = pokemon.lastMove;
+		};
+			pokemon.deductPP(lastusedMove, -2);
+		},
+
+		onSourceDeductPP(target, source, move) {
 			return 1;
 		},
 
