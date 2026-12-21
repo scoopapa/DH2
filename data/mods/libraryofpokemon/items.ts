@@ -103,11 +103,11 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		shortDesc: "The unit holding this item inflicts 1 Fragile to units it hits with Sound, Pulse, or Wind moves. (The turn after attack.)",
 	},
 	fragmentofhellfire: {
+
 		name: "Fragment of Hellfire",
-    
+    onTryHitPriority: 1,
 	onTryHit(target, source, move) {
-     if (target !== source && move.Type === "Fire") {
-     move.accuracy = true;
+     if (target !== source && move.type === "Fire") {
 	 if (!target.addVolatile('flashfire')) {
     this.add('-immune', target, '[from] item: Fragment of Hellfire')
 	this.add('-message', `Their Fragment of Hellfire absorbed the attack!`)
@@ -140,9 +140,9 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	devilssnare: {
 		name: "Devil's Snare",
 
-		onAfterMoveSecondarySelf(pokemon, target, move) {
-        if (move.critRatio === 2 || pokemon.hasAbility('extremeluck') || pokemon.volatiles['focusenergy']) {
-        this.boosts({spe:1})
+		onSourceDamagingHit(damage, source, target, move) {
+        if (move.critRatio === 2 || source.hasAbility('extremeluck') || source.volatiles['focusenergy']) {
+        this.boosts({spe:1});
 		};
 		},
 
