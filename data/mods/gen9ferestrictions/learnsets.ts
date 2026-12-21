@@ -5168,6 +5168,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			willowisp: ["9L1"],
 			yawn: ["9L1"],
 			zenheadbutt: ["9L1"],
+			slackoff: ["9L1"],
 		},
 	},
 	flutterglass: {
