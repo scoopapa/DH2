@@ -227,11 +227,11 @@ export const FormatsData: import('../../../sim/dex-species').SpeciesFormatsDataT
 		doublesTier: "DOU",
 	},
 	boaretteeternalmegay: {
-		tier: "FERE",
+		tier: "Uber",
 		doublesTier: "DOU",
 	},
 	boaretteeternalmegax: {
-		tier: "FERE",
+		tier: "Uber",
 		doublesTier: "DOU",
 	},
 	boaretteeternal: {
