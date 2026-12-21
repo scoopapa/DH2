@@ -1316,7 +1316,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			dualwingbeat: ["9L1"],
 			ember: ["9L1"],
 			extremespeed: ["9L1"],
-			featherdance: ["9L1"],
+			steelwing: ["9L1"],
 			flipturn: ["9L1"],
 			gust: ["9L1"],
 			helpinghand: ["9L1"],
@@ -1897,7 +1897,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			tackle: ["9L1"],
 			tailwind: ["9L1"],
 			uturn: ["9L1"],
-			featherdance: ["9L1"],
 		},
 	},
 	daruk: {
