@@ -5112,4 +5112,13 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	zeraorablanc: {
 		tier: "OU",
 	},
+	hallowedias: {
+		tier: "OU",
+	},
+	corruptios: {
+		tier: "OU",
+	},
+	heatranforgemaster: {
+		tier: "OU",
+	},
 };
