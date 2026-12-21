@@ -1107,7 +1107,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			bulldoze: ["9L1"],
 			bulletpunch: ["9L1"],
 			psychic: ["9L1"],
-			flash: ["9L1"]
+			flash: ["9L1"],
 			charge: ["9L1"],
 			conversion: ["9L1"],
 			flashcannon: ["9L1"],
