@@ -387,7 +387,8 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	},
 	sephirahtiphereth: {
 		learnset: {
-			auraspheresludgebomb: ["9L1"],
+			aurasphere: ["9L1"],
+			sludgebomb: ["9L1"],
 			bodypress: ["9L1"],
 			calmmind: ["9L1"],
 			curse: ["9L1"],
