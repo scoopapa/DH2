@@ -1,4 +1,4 @@
-export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTable = {
+export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	bokoblin: {
 		learnset: {
 			bite: ["9L1"],
