@@ -21542,47 +21542,21 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 
 	miphasgrace: {
-		name: "Mipha's Grace",
-		type: "Water",
-		category: "Status",
+		num: -1,
+		accuracy: true,
 		basePower: 0,
-		accuracy: 100,
-		pp: 1,
-		noPPBoosts: true,
-		shortDesc: "Sets the 'Graced' effect on the target. Graced: When this pokemon faints, it will be revived in 2 turns, and will be brought back with HP equal to the max HP of the pokemon who graced it / 2. Non-Volatile. If you lose the match before the pokemon is revived, then it will not be revived.",
-		priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
-		onSideResidualOrder: 1,
-		onHit(target, source, move) {
-			if (!target.isAlly(source)) return false;
-			// doesn't work on anything that isn't your ally
-
-			const side = target.side;
-
-			if (!side.getSideCondition('miphasgrace')) {
-				side.addSideCondition('miphasgrace', source, move);
-			}
-			// see conditions.ts for miphasgrace
-
-			const data = side.getSideConditionData('miphasgrace') as any;
-			if (!data.targets) data.targets = [];
-
-			const existing = data.targets.find((entry: any) => entry.pokemon === target);
-
-			if (existing) {
-				existing.reviveHP = Math.floor(source.maxhp / 2);
-				existing.faintTurn = null;
-				existing.turnsPassed = 0;
-				existing.lastCountedTurn = null;
-			} else {
-				data.targets.push({
-					pokemon: target,
-					reviveHP: Math.floor(source.maxhp / 2),
-					faintTurn: null,
-					turnsPassed: 0,
-					lastCountedTurn: null,
-				});
-			}
+		category: "Status",
+		name: "Mipha's Grace",
+		pp: 5,
+		priority: 3,
+		flags: {},
+		secondary: null,
+		target: "adjacentAllyOrSelf",
+		type: "Water",
+		onHit(target) {
+			target.heal(Math.floor(target.maxhp / 4));
+			target.addVolatile('graced');
+		// see conditions.ts for graced
 		},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
@@ -21590,8 +21564,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.add('-anim', pokemon, "Revival Blessing", target);
 			this.add('-anim', pokemon, "Draining Kiss", target);
 		},
-		secondary: null,
-		target: "normal",
 	},
 
 	// enchant complete
