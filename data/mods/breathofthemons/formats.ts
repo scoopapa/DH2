@@ -35,7 +35,7 @@ export const Formats: FormatData[] = [
 		],
 		gameType: 'doubles',
 		mod: 'breathofthemons',
-		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Preview'],
+		ruleset: ['Standard NatDex', 'Terastal Clause', 'Data Mod'],
 		banlist: [
 			'King\'s Rock', 'Razor Fang'
 		],
