@@ -1,6 +1,14 @@
 export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	theblacksilencesgloves: {
 		name: "The Black Silence's Gloves",
+		megaStone: "The Black Silence",
+		megaEvolves: "Roland",
+		itemUser: ["Roland"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
+		
 		fling: {
 			basePower: 30,
 		},
@@ -8,6 +16,13 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	deludedwhailing: {
 		name: "Deluded Whailing",
+		megaStone: "Effloresced E.G.O::GasHarpoon",
+		megaEvolves: "Ahab",
+		itemUser: ["Ahab"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 		fling: {
 			basePower: 30,
 		},
@@ -15,6 +30,13 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	aforgedprescript: {
 		name: "A Forged Prescript",
+		megaStone: "Distorted Yan",
+		megaEvolves: "Yan",
+		itemUser: ["Yan"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 		fling: {
 			basePower: 30,
 		},
@@ -46,7 +68,18 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		fling: {
 			basePower: 30,
 		},
-		shortDesc: "The unit holding this item's attacks have their secondary effect chance increased by 50%",
+
+		onModifyMove(move) {
+			if (move.secondaries) {
+				this.debug('doubling secondary chance');
+				for (const secondary of move.secondaries) {
+					if (secondary.chance) secondary.chance *= 1.5;
+				}
+			}
+			if (move.self?.chance) move.self.chance *= 1.5;
+		},
+		
+		shortDesc: "This unit's secondary effects have a 50% higher chance to activate.",
 	},
 	barbedlasso: {
 		name: "Barbed Lasso",
@@ -70,14 +103,49 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		shortDesc: "The unit holding this item inflicts 1 Fragile to units it hits with Sound, Pulse, or Wind moves. (The turn after attack.)",
 	},
 	fragmentofhellfire: {
+
 		name: "Fragment of Hellfire",
+    onTryHitPriority: 1,
+	onTryHit(target, source, move) {
+     if (target !== source && move.type === "Fire") {
+	 if (!target.addVolatile('flashfire')) {
+    this.add('-immune', target, '[from] item: Fragment of Hellfire')
+	this.add('-message', `Their Fragment of Hellfire absorbed the attack!`)
+	 };
+	 return null;
+	 };
+	},
+    
+	onModifyAtkPriority: 5,
+	onModifyAtk(atk, attacker, defender, move ) {
+    if (defender.status === 'brn') {
+    return this.chainModify(1.3);
+	};
+	},
+
+	onModifySpAPirority: 5,
+	onModifySpA(atk, attacker, defender, move) {
+    if (defender.status === 'brn') {
+		return this.chainModify(1.3);
+	};
+	},
+
 		fling: {
 			basePower: 30,
+			status: 'brn',
 		},
 		shortDesc: "The unit holding this item deals 30% more damage to units that are Burned. Immune to Fire type moves and gains the Flash Fire effect instead.",
 	},
+
 	devilssnare: {
 		name: "Devil's Snare",
+
+		onSourceDamagingHit(damage, source, target, move) {
+        if (move.critRatio === 2 || source.hasAbility('extremeluck') || source.volatiles['focusenergy']) {
+        this.boosts({spe:1});
+		};
+		},
+
 		fling: {
 			basePower: 30,
 		},
@@ -92,6 +160,19 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	tailorsscissors: {
 		name: "Tailor's Scissors",
+
+    onModifyAtk(atk, attacker, defender, move) {
+    if (move.flags['slicing']) {
+    return this.chainModify(1.3);
+	};
+	},
+
+	onModifySpA(atk, attacker, defender, move) {
+    if (move.flags['slicing']) {
+	return this.chainModify(1.3)
+	};
+	},
+
 		fling: {
 			basePower: 30,
 		},
@@ -106,10 +187,25 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	},
 	warningnotice: {
 		name: "Warning Notice",
+
+        onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, target, move) {
+        if (attacker.storedStats.spe >= target.storedStats.spe) {
+        return this.chainMody(1.1);
+		};
+		},
+
+		onAfterMoveSecondarySelf(source, target) {
+        if (source.storedStats.spe <= target.storedStats.spe) {
+        this.boost({spe:-1}, target)
+		};
+		},
+
 		fling: {
 			basePower: 30,
+			status: 'par',
 		},
-		shortDesc: "At turn start: Inflict a -1 Speed debuff to any opponent faster than this unit. Deal 10% more damage to enemies slower than this unit.",
+		shortDesc: "On Hit: Inflict a -1 Speed debuff to any opponent faster than this unit. Deal 10% more damage to enemies slower than this unit.",
 	},
 	snakeslough: {
 		name: "Snake Slough",
