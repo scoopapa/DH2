@@ -12,8 +12,8 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		darkpulse: ["9M"], dazzlinggleam: ["9M"], dig: ["9M"], disarmingvoice: ["9M"], discharge: ["9M"], dive: ["9M"],
 		divemissile: ["9M"], doubleedge: ["9M"], doublehit: ["9M"], dracometeor: ["9M"], dragonclaw: ["9M"], dragonpulse: ["9M"],
 		dragonrush: ["9M"], dragontail: ["9M"], drainingkiss: ["9M"], drainpunch: ["9M"], drillbomb: ["9M"], drillrun: ["9M"],
-		dualwingbeat: ["9M"], dustcrusher: ["9M"], earthpower: ["9M"], earthquake: ["9M"], electroball: ["9M"], electroweb: ["9M"],
-		endeavor: ["9M"], energyball: ["9M"], expandingforce: ["9M"], explosion: ["9M"], extremespeed: ["9M"], facade: ["9M"],
+		dualwingbeat: ["9M"], dustcrusher: ["9M"], earthpower: ["9M"], earthquake: ["9M"], electroball: ["9M"], energyball: ["9M"], electroweb: ["9M"],
+		endeavor: ["9M"], expandingforce: ["9M"], explosion: ["9M"], extremespeed: ["9M"], facade: ["9M"],
 		fairywind: ["9M"], fakeout: ["9M"], falseswipe: ["9M"], fireblast: ["9M"], firefang: ["9M"], firepledge: ["9M"],
 		firepunch: ["9M"], firespin: ["9M"], firestorm: ["9M"], flamecharge: ["9M"], flamethrower: ["9M"], flareblitz: ["9M"],
 		flashcannon: ["9M"], flashstopper: ["9M"], fling: ["9M"], flipturn: ["9M"], fly: ["9M"], focusblast: ["9M"],
@@ -66,13 +66,13 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		superpower: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	iceman: { learnset: {
-		auroraveil: ["9M"], blizzard: ["9M"], chillingwater: ["9M"], chillyreception: ["9M"], cottonguard: ["9M"], encore: ["9M"], faketears: ["9M"],
-		freezedry: ["9M"], glaciate: ["9M"], icepunch: ["9M"], iceslasher: ["9M"], iciclecrash: ["9M"], slackoff: ["9M"],
+		auroraveil: ["9M"], blizzard: ["9M"], chillingwater: ["9M"], chillyreception: ["9M"], cottonguard: ["9M"], encore: ["9M"], defog: ["9M"],
+		freezedry: ["9M"], glaciate: ["9M"], bleakwindstorm: ["9M"], iceslasher: ["9M"], iciclecrash: ["9M"], slackoff: ["9M"],
 		snowscape: ["9M"], taunt: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	bombman: { learnset: {
 		dynamicpunch: ["9M"], explosion: ["9M"], facade: ["9M"], fakeout: ["9M"], fling: ["9M"], hyperbomb: ["9M"],
-		knockoff: ["9M"], blastburn: ["9M"], pollenpuff: ["9M"], seedbomb: ["9M"], shadowball: ["9M"], sludgebomb: ["9M"], syrupbomb: ["9M"], willowisp: ["9M"],
+		knockoff: ["9M"], blastburn: ["9M"], rockblast: ["9M"], seedbomb: ["9M"], shadowball: ["9M"], sludgebomb: ["9M"], syrupbomb: ["9M"], willowisp: ["9M"],
 		workup: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	fireman: { learnset: {
@@ -81,8 +81,8 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		workup: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	elecman: { learnset: {
-		agility: ["9M"], boomburst: ["9M"], electricterrain: ["9M"], energyball: ["9M"], fusionbolt: ["9M"], metalsound: ["9M"],
-		overdrive: ["9M"], paraboliccharge: ["9M"], risingvoltage: ["9M"], taunt: ["9M"], thunder: ["9M"], thunderbeam: ["9M"], thunderbolt: ["9M"], thunderclap: ["9M"],
+		agility: ["9M"], boomburst: ["9M"], electricterrain: ["9M"], discharge: ["9M"], fusionbolt: ["9M"], metalsound: ["9M"],
+		overdrive: ["9M"], paraboliccharge: ["9M"], risingvoltage: ["9M"], screech: ["9M"], thunder: ["9M"], thunderbeam: ["9M"], thunderbolt: ["9M"], thunderclap: ["9M"],
 		voltswitch: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 
@@ -90,18 +90,18 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	// MM2 learnsets.
 	metalman: { learnset: {
 		agility: ["9M"], bulletpunch: ["9M"], gyroball: ["9M"], irondefense: ["9M"], ironhead: ["9M"], metalblade: ["9M"], metalburst: ["9M"],
-		metalsound: ["9M"], nastyplot: ["9M"], knockoff: ["9M"], slash: ["9M"], steelbeam: ["9M"], swordsdance: ["9M"], voltswitch: ["9M"],
+		metalsound: ["9M"], tachyoncutter: ["9M"], nightslash: ["9M"], slash: ["9M"], steelbeam: ["9M"], swordsdance: ["9M"], voltswitch: ["9M"],
 		xscissor: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	airman: { learnset: {
-		aircutter: ["9M"], airshooter: ["9M"], voltswitch: ["9M"], icywind: ["9M"], bleakwindstorm: ["9M"], bodypress: ["9M"], defog: ["9M"], fairywind: ["9M"],
+		aircutter: ["9M"], airshooter: ["9M"], voltswitch: ["9M"], icywind: ["9M"], bleakwindstorm: ["9M"], bodypress: ["9M"], defog: ["9M"], airslash: ["9M"],
 		heatwave: ["9M"], hurricane: ["9M"], sandsearstorm: ["9M"], tailwind: ["9M"], vacuumwave: ["9M"], weatherball: ["9M"],
 		whirlwind: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	bubbleman: { learnset: {
 		aquajet: ["9M"], bounce: ["9M"], bubblelead: ["9M"], clearsmog: ["9M"], curse: ["9M"], dive: ["9M"], entrainment: ["9M"],
-		flipturn: ["9M"], hydropump: ["9M"], lastresort: ["9M"], liquidation: ["9M"], playrough: ["9M"], raindance: ["9M"],
-		scald: ["9M"], slackoff: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		flipturn: ["9M"], hydropump: ["9M"], encore: ["9M"], liquidation: ["9M"], playrough: ["9M"], raindance: ["9M"], babydolleyes: ["9M"],
+		surf: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	quickman: { learnset: {
 		agility: ["9M"], closecombat: ["9M"], doubleedge: ["9M"], electroball: ["9M"], encore: ["9M"], extremespeed: ["9M"],
@@ -115,17 +115,17 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	flashman: { learnset: {
 		confuseray: ["9M"], dazzlinggleam: ["9M"], flashcannon: ["9M"], flashstopper: ["9M"], hypnosis: ["9M"], lightscreen: ["9M"],
-		luminacrash: ["9M"], lusterpurge: ["9M"], disable: ["9M"], psyshock: ["9M"], partingshot: ["9M"], solarbeam: ["9M"], taunt: ["9M"], triattack: ["9M"],
-		zenheadbutt: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		luminacrash: ["9M"], lusterpurge: ["9M"], disable: ["9M"], psyshock: ["9M"], partingshot: ["9M"], photongeyser: ["9M"], taunt: ["9M"], triattack: ["9M"],
+		reflect: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	heatman: { learnset: {
 		armorcannon: ["9M"], atomicfire: ["9M"], bodypress: ["9M"], flamethrower: ["9M"], flareblitz: ["9M"], heatcrash: ["9M"],
-		powergem: ["9M"], scorchingsands: ["9M"], stealthrock: ["9M"], shellsmash: ["9M"], shelter: ["9M"], slackoff: ["9M"], superpower: ["9M"], wildcharge: ["9M"],
+		explosion: ["9M"], scorchingsands: ["9M"], stealthrock: ["9M"], shellsmash: ["9M"], shelter: ["9M"], slackoff: ["9M"], superpower: ["9M"], sunnyday: ["9M"],
 		willowisp: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	woodman: { learnset: {
 		bellydrum: ["9M"], bodypress: ["9M"], drainpunch: ["9M"], grassyglide: ["9M"], hornleech: ["9M"], leafshield: ["9M"],
-		leafstorm: ["9M"], leechseed: ["9M"], knockoff: ["9M"], stealthrock: ["9M"], stoneedge: ["9M"], swordsdance: ["9M"], synthesis: ["9M"],
+		leafstorm: ["9M"], leechseed: ["9M"], earthquake: ["9M"], stealthrock: ["9M"], stoneedge: ["9M"], swordsdance: ["9M"], synthesis: ["9M"],
 		woodhammer: ["9M"], grassyterrain: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 
@@ -168,7 +168,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	shadowman: { learnset: {
 		agility: ["9M"], barbbarrage: ["9M"], closecombat: ["9M"], knockoff: ["9M"], shadowball: ["9M"], shadowblade: ["9M"], shadowforce: ["9M"],
-		shadowsneak: ["9M"], suckerpunch: ["9M"], swordsdance: ["9M"], taunt: ["9M"], toxic: ["9M"], toxicspikes: ["9M"], uturn: ["9M"],
+		shadowsneak: ["9M"], suckerpunch: ["9M"], swordsdance: ["9M"], taunt: ["9M"], spikes: ["9M"], toxicspikes: ["9M"], uturn: ["9M"],
 		watershuriken: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 
@@ -186,12 +186,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	drillman: { learnset: {
 		dig: ["9M"], earthquake: ["9M"], drillbomb: ["9M"], drillrun: ["9M"], gyroball: ["9M"], headsmash: ["9M"], hyperdrill: ["9M"],
-		icespinner: ["9M"], ironhead: ["9M"], knockoff: ["9M"], metalsound: ["9M"], rapidspin: ["9M"], suckerpunch: ["9M"], swordsdance: ["9M"],
-		topsyturvy: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		icespinner: ["9M"], ironhead: ["9M"], bulldoze: ["9M"], metalsound: ["9M"], rapidspin: ["9M"], suckerpunch: ["9M"], swordsdance: ["9M"],
+		rockslide: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	pharaohman: { learnset: {
-		calmmind: ["9M"], curse: ["9M"], glare: ["9M"], hex: ["9M"], infestation: ["9M"], makeitrain: ["9M"], pharaohshot: ["9M"],
-		poltergeist: ["9M"], relicsong: ["9M"], shadowball: ["9M"], strengthsap: ["9M"], sunnyday: ["9M"], toxicspikes: ["9M"], trickroom: ["9M"],
+		calmmind: ["9M"], curse: ["9M"], glare: ["9M"], hex: ["9M"], sandtomb: ["9M"], makeitrain: ["9M"], pharaohshot: ["9M"],
+		poltergeist: ["9M"], relicsong: ["9M"], shadowball: ["9M"], morningsun: ["9M"], sunnyday: ["9M"], toxicspikes: ["9M"], scorchingsands: ["9M"],
 		willowisp: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	ringman: { learnset: {
@@ -225,8 +225,8 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	stoneman: { learnset: {
 		stoneedge: ["9M"], superpower: ["9M"], recover: ["9M"], earthquake: ["9M"], hammerarm: ["9M"],
-		rockpolish: ["9M"], bounce: ["9M"], focuspunch: ["9M"], irondefense: ["9M"], bodypress: ["9M"],
-		weatherball: ["9M"], sandstorm: ["9M"], rockslide: ["9M"], stealthrock: ["9M"], powerstone: ["9M"],
+		rockpolish: ["9M"], heavyslam: ["9M"], focuspunch: ["9M"], irondefense: ["9M"], bodypress: ["9M"],
+		curse: ["9M"], sandstorm: ["9M"], rockslide: ["9M"], stealthrock: ["9M"], powerstone: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	gyroman: { learnset: {
@@ -267,7 +267,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	// Mega Man 6 learnsets.
 	blizzardman: { learnset: {
-		tripleaxel: ["9M"], doubleedge: ["9M"], swordsdance: ["9M"], endeavor: ["9M"], icespinner: ["9M"],
+		tripleaxel: ["9M"], doubleedge: ["9M"], swordsdance: ["9M"], snowscape: ["9M"], icespinner: ["9M"],
 		agility: ["9M"], acrobatics: ["9M"], blizzard: ["9M"], bodypress: ["9M"], uturn: ["9M"],
 		rollout: ["9M"], iceshard: ["9M"], blizzardattack: ["9M"], avalanche: ["9M"], knockoff: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
@@ -291,27 +291,27 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	plantman: { learnset: {
-		chloroblast: ["9M"], powerwhip: ["9M"], synthesis: ["9M"], flowertrick: ["9M"], grassyterrain: ["9M"],
-		pollenpuff: ["9M"], gigadrain: ["9M"], leechseed: ["9M"], taunt: ["9M"], storedpower: ["9M"],
-		calmmind: ["9M"], ingrain: ["9M"], plantbarrier: ["9M"], frenzyplant: ["9M"], sleeppowder: ["9M"],
+		powerwhip: ["9M"], synthesis: ["9M"], sweetscent: ["9M"], grassyterrain: ["9M"], pollenpuff: ["9M"],
+		gigadrain: ["9M"], leechseed: ["9M"], taunt: ["9M"], storedpower: ["9M"], calmmind: ["9M"],
+		ingrain: ["9M"], plantbarrier: ["9M"], frenzyplant: ["9M"], spikes: ["9M"], sleeppowder: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	tomahawkman: { learnset: {
 		closecombat: ["9M"], swordsdance: ["9M"], stoneaxe: ["9M"], triplearrows: ["9M"], featherdance: ["9M"],
-		slash: ["9M"], nightslash: ["9M"], trailblaze: ["9M"], grassyterrain: ["9M"], morningsun: ["9M"],
-		taunt: ["9M"], calmmind: ["9M"], silvertomahawk: ["9M"], crosschop: ["9M"], leafblade: ["9M"],
+		xscissor: ["9M"], nightslash: ["9M"], trailblaze: ["9M"], grassyterrain: ["9M"], morningsun: ["9M"],
+		taunt: ["9M"], bulkup: ["9M"], silvertomahawk: ["9M"], crosschop: ["9M"], leafblade: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	windman: { learnset: {
 		bleakwindstorm: ["9M"], tailwind: ["9M"], hurricane: ["9M"], calmmind: ["9M"], heatwave: ["9M"],
-		bodypress: ["9M"], weatherball: ["9M"], focusenergy: ["9M"], icywind: ["9M"], defog: ["9M"],
-		whirlwind: ["9M"], sandsearstorm: ["9M"], windstorm: ["9M"], airslash: ["9M"], uturn: ["9M"],
+		bodypress: ["9M"], weatherball: ["9M"], bulkup: ["9M"], icywind: ["9M"], defog: ["9M"],
+		whirlwind: ["9M"], sandsearstorm: ["9M"], windstorm: ["9M"], aeroblast: ["9M"], uturn: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	yamatoman: { learnset: {
 		kowtowcleave: ["9M"], closecombat: ["9M"], swordsdance: ["9M"], iciclespear: ["9M"], pinmissile: ["9M"],
 		painsplit: ["9M"], retaliate: ["9M"], drillrun: ["9M"], finalgambit: ["9M"], fellstinger: ["9M"],
-		suckerpunch: ["9M"], smartstrike: ["9M"], yamatospear: ["9M"], armthrust: ["9M"], poisonjab: ["9M"],
+		bulkup: ["9M"], smartstrike: ["9M"], yamatospear: ["9M"], armthrust: ["9M"], poisonjab: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 
@@ -319,9 +319,9 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 
 	// Mega Man 5 Stardroids learnsets.
 	stardroidterra: { learnset: {
-		acidarmor: ["9M"], heatwave: ["9M"], powergem: ["9M"], earthpower: ["9M"], sunnyday: ["9M"],
+		triattack: ["9M"], heatwave: ["9M"], solarbeam: ["9M"], earthpower: ["9M"], sunnyday: ["9M"],
 		weatherball: ["9M"], lusterpurge: ["9M"], seismictoss: ["9M"], teleport: ["9M"], energyball: ["9M"],
-		synthesis: ["9M"], cosmicpower: ["9M"], sparkchaser: ["9M"], taunt: ["9M"], meteorbeam: ["9M"],
+		synthesis: ["9M"], cosmicpower: ["9M"], sparkchaser: ["9M"], recycle: ["9M"], meteorbeam: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	stardroidmercury: { learnset: {
@@ -362,12 +362,12 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	stardroidpluto: { learnset: {
 		burningbulwark: ["9M"], closecombat: ["9M"], flareblitz: ["9M"], swordsdance: ["9M"], direclaw: ["9M"],
-		shadowclaw: ["9M"], honeclaws: ["9M"], slash: ["9M"], playrough: ["9M"], charm: ["9M"],
+		shadowclaw: ["9M"], honeclaws: ["9M"], suckerpunch: ["9M"], playrough: ["9M"], taunt: ["9M"],
 		quickattack: ["9M"], cosmicpower: ["9M"], breakdash: ["9M"], uturn: ["9M"], meteorbeam: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	stardroidneptune: { learnset: {
-		whirlpool: ["9M"], slackoff: ["9M"], wavecrash: ["9M"], dracometeor: ["9M"], flipturn: ["9M"],
+		whirlpool: ["9M"], recover: ["9M"], wavecrash: ["9M"], dracometeor: ["9M"], flipturn: ["9M"],
 		scaleshot: ["9M"], surf: ["9M"], soak: ["9M"], saltcure: ["9M"], clearsmog: ["9M"],
 		liquidation: ["9M"], cosmicpower: ["9M"], saltwater: ["9M"], chillingwater: ["9M"], meteorbeam: ["9M"],
 		endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
@@ -384,7 +384,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	coldman: { learnset: {
 		blizzard: ["9M"], milkdrink: ["9M"], explosion: ["9M"], freezedry: ["9M"], recycle: ["9M"], bodypress: ["9M"],
 		stockpile: ["9M"], spitup: ["9M"], swallow: ["9M"], weatherball: ["9M"], snowscape: ["9M"], chillingwater: ["9M"],
-		icewall: ["9M"], glaciate: ["9M"], avalanche: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		icewall: ["9M"], glaciate: ["9M"], defog: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	groundman: { learnset: {
 		earthquake: ["9M"], hyperdrill: ["9M"], swordsdance: ["9M"], drillrun: ["9M"], ironhead: ["9M"], sandstorm: ["9M"],
@@ -394,7 +394,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	pirateman: { learnset: {
 		partingshot: ["9M"], makeitrain: ["9M"], nastyplot: ["9M"], darkpulse: ["9M"], surf: ["9M"], swordsdance: ["9M"],
 		liquidation: ["9M"], direclaw: ["9M"], honeclaws: ["9M"], nightslash: ["9M"], aquaring: ["9M"], knockoff: ["9M"],
-		remotemine: ["9M"], taunt: ["9M"], painsplit: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		remotemine: ["9M"], taunt: ["9M"], thief: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	burnerman: { learnset: {
 		ragingfury: ["9M"], fierywrath: ["9M"], nastyplot: ["9M"], flamethrower: ["9M"], grassyglide: ["9M"], grassyterrain: ["9M"],
@@ -422,7 +422,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	splashwoman: { learnset: {
 		sparklingaria: ["9M"], alluringvoice: ["9M"], hypervoice: ["9M"], sing: ["9M"], surf: ["9M"], flipturn: ["9M"],
 		charm: ["9M"], hydropump: ["9M"], whirlpool: ["9M"], perishsong: ["9M"], lasertrident: ["9M"], calmmind: ["9M"],
-		attackorder: ["9M"], scaleshot: ["9M"], drainingkiss: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		icebeam: ["9M"], scaleshot: ["9M"], drainingkiss: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	plugman: { learnset: {
 		risingvoltage: ["9M"], electricterrain: ["9M"], paraboliccharge: ["9M"], gigadrain: ["9M"], eerieimpulse: ["9M"], drainpunch: ["9M"],
@@ -436,18 +436,18 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	}},
 	hornetman: { learnset: {
 		megahorn: ["9M"], barbbarrage: ["9M"], roost: ["9M"], fellstinger: ["9M"], attackorder: ["9M"], defendorder: ["9M"],
-		drillrun: ["9M"], pinmissile: ["9M"], focusenergy: ["9M"], infestation: ["9M"], fly: ["9M"], toxic: ["9M"],
+		drillrun: ["9M"], pinmissile: ["9M"], swordsdance: ["9M"], infestation: ["9M"], fly: ["9M"], toxic: ["9M"],
 		hornetchaser: ["9M"], firstimpression: ["9M"], stickyweb: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	magmaman: { learnset: {
 		magmastorm: ["9M"], eruption: ["9M"], recover: ["9M"], earthpower: ["9M"], lavaplume: ["9M"], willowisp: ["9M"],
-		flamecharge: ["9M"], clearsmog: ["9M"], sunnyday: ["9M"], seismictoss: ["9M"], stockpile: ["9M"], spitup: ["9M"],
+		flamecharge: ["9M"], clearsmog: ["9M"], sunnyday: ["9M"], storedpower: ["9M"], stockpile: ["9M"], spitup: ["9M"],
 		magmabazooka: ["9M"], scorchingsands: ["9M"], stealthrock: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 	galaxyman: { learnset: {
 		hyperspacehole: ["9M"], flashcannon: ["9M"], agility: ["9M"], psyshock: ["9M"], uturn: ["9M"], calmmind: ["9M"],
-		fly: ["9M"], storedpower: ["9M"], cosmicpower: ["9M"], moonlight: ["9M"], meteorbeam: ["9M"], darkvoid: ["9M"],
-		blackholebomb: ["9M"], bodypress: ["9M"], zapcannon: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
+		steelbeam: ["9M"], storedpower: ["9M"], cosmicpower: ["9M"], moonlight: ["9M"], meteorbeam: ["9M"], darkvoid: ["9M"],
+		blackholebomb: ["9M"], gravity: ["9M"], zapcannon: ["9M"], endure: ["9M"], protect: ["9M"], rest: ["9M"], sleeptalk: ["9M"], substitute: ["9M"],
 	}},
 
 
