@@ -21337,17 +21337,17 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
         	if (this.field.isWeather('sunnyday', 'desolateland')) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spd: -1}}];
-				this.add('-anim', pokemon, "Heat Wave", target);
+				this.add('-anim', pokemon, "Heat Wave");
         	}
 			else if (this.field.isWeather(['hail', 'snowscape', 'permafrost'])) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {atk: -1}}];
-				this.add('-anim', pokemon, "Icy Wind", target);
+				this.add('-anim', pokemon, "Icy Wind");
         	}
 			 else if (this.field.isTerrain('electricterrain')) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spe: -1}}];
-				this.add('-anim', pokemon, "Discharge", target);
+				this.add('-anim', pokemon, "Discharge");
         	}
     	},
     onPrepareHit(target, pokemon, move) {
@@ -21470,7 +21470,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
     	volatileStatus: 'protect',
 		stallingMove: true,
 		onPrepareHit(pokemon) {
-			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+ 		    const result = !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+    		if (result) {
+        		this.add('-anim', pokemon, "Burning Bulwark");
+    		}
+   			return result;
 		},
 		onHit(pokemon) {
 			pokemon.addVolatile('stall');
@@ -21479,10 +21483,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
     	    volatileStatus: 'daruksmagiccoat',
     	},
 		// see conditions.ts for darkusmagiccoat
-		onPrepareHit(target, pokemon, move) {
-			this.attrLastMove('[still]');
-			this.add('-anim', pokemon, "Burning Bulwark", target);
-		},
     	secondary: null,
     	target: "self",
 	},
@@ -21548,21 +21548,18 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		category: "Status",
 		name: "Mipha's Grace",
 		pp: 5,
+		shortDesc: "heals the target for 1/3 max hp and raises their defenses",
 		priority: 3,
 		flags: {},
 		secondary: null,
 		target: "adjacentAllyOrSelf",
 		type: "Water",
-		onHit(target) {
-			target.heal(Math.floor(target.maxhp / 4));
-			target.addVolatile('graced');
-		// see conditions.ts for graced
-		},
+		heal: [1, 4],
+		boosts: {def: 1, spd: 1},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Life Dew", target);
 			this.add('-anim', pokemon, "Revival Blessing", target);
-			this.add('-anim', pokemon, "Draining Kiss", target);
 		},
 	},
 
@@ -21582,7 +21579,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Lovely Kiss", target);
-			this.add('-anim', pokemon, "Moonblast", target);
+			this.add('-anim', pokemon, "Charm", target);
 		},
 		secondary: null,
 		target: "normal",
@@ -21649,6 +21646,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Bulk Up", target);
 		},
+		zMove: { boost: {spe: 2, evasion: 2} },
 		secondary: null,
 		target: "self",
 	},
@@ -21671,6 +21669,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.add('-anim', pokemon, "Tri-Attack", target);
 			this.add('-anim', pokemon, "Blizzard", target);
 		},
+		zMove: { effect: 'heal' },
 		secondary: null,
 		target: "allAdjacentFoes",
 	},
@@ -21723,6 +21722,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.add('-anim', pokemon, "Tri-Attack", target);
 			this.add('-anim', pokemon, "Fire Blast", target);
 		},
+		zMove: { effect: 'curse' },
 		secondary: null,
 		target: "normal",
 	},
@@ -21759,7 +21759,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Ultrahand",
 		type: "Psychic",
 		category: "Physical",
-		basePower: 40,
+		basePower: 60,
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
@@ -21772,9 +21772,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
-			this.add('-anim', pokemon, "G-Max Gravitas", target);
-			this.add('-anim', pokemon, "Belly Drum", target);
 			this.add('-anim', pokemon, "Quash", target);
+			this.add('-anim', pokemon, "G-Max Gravitas", target);
 		},
 		secondary: null,
 		target: "allAdjacentFoes",
@@ -21870,6 +21869,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.add('-anim', pokemon, "Tri-Attack", target);
 			this.add('-anim', pokemon, "Sacred Sword", target);
 		},
+		
 		secondary: null,
 		target: "normal",
 	},
