@@ -12,7 +12,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     durationCallback(target, source) {
 		if (source?.hasAbility('bloodbath')) {
 			this.add('-activate', source, 'ability: Bloodbath', this.effect);
-			return 20
+			return 21
 		};
 		return 4;
 	},
@@ -22,15 +22,15 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
             this.add('-message', `${target.name} is bleeding!`);
         },
  
-	onRestart() {
+	onRestart(pokemon) {
     this.effectState.duration++;
+	this.add('-start', pokemon, 'bleed' + this.effectState.duration);
 	},
 
 	onResidualOrder: 24,
 	onResidual(pokemon) {
-    pokemon.damage(this.effectState.duration);
+    this.damage(this.effectState.duration, pokemon, pokemon);
 	this.effectState.duration /= 2;
-	this.add('-start', pokemon, 'bleed' + this.effectState.duration);
 	},
 
 	onEnd(target) {
@@ -42,7 +42,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     
 	onBeforeSwitchOutPriority: 3,
 	onBeforeSwitchOut(pokemon) {
-	pokemon.damage(this.effectState.duration);
+	this.damage(this.effectState.duration, pokemon, pokemon);
 	},
 
 },
