@@ -21337,17 +21337,14 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
         	if (this.field.isWeather('sunnyday', 'desolateland')) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spd: -1}}];
-				this.add('-anim', pokemon, "Heat Wave");
         	}
 			else if (this.field.isWeather(['hail', 'snowscape', 'permafrost'])) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {atk: -1}}];
-				this.add('-anim', pokemon, "Icy Wind");
         	}
 			 else if (this.field.isTerrain('electricterrain')) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spe: -1}}];
-				this.add('-anim', pokemon, "Discharge");
         	}
     	},
     onPrepareHit(target, pokemon, move) {
@@ -21520,11 +21517,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 70,
 		pp: 8,
 		noPPBoosts: true,
-		shortDesc: "Hits twice, each hit has a 10% chance to paralyse the target. This move is fully accurate in Sandstorm, or when being used against a steel type.",
+		shortDesc: "Hits twice, each hit has a 15% chance to paralyse the target. This move is fully accurate in Sandstor.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onModifyMove(move) {
-        	if (this.field.isWeather(['sandstorm']) || target.hasType('Steel')) {
+        	if (this.field.isWeather(['sandstorm'])) {
             	move.accuracy = true;
 			}
 		},
@@ -21535,7 +21532,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			this.add('-anim', pokemon, "Thunder", target);
 		},
 		secondary: {
-			chance: 10,
+			chance: 15,
 			status: 'par',
 		},
 		target: "normal",
@@ -21554,7 +21551,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		secondary: null,
 		target: "adjacentAllyOrSelf",
 		type: "Water",
-		heal: [1, 4],
+		heal: [1, 3],
 		boosts: {def: 1, spd: 1},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
@@ -21747,7 +21744,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Flash", target);
-			this.add('-anim', pokemon, "Core Enforcer", target);
+			this.add('-anim', pokemon, "Core Enforcer", pokemon);
 			this.add('-anim', pokemon, "Prismatic Laser", target);
 		},
 		secondary: null,
