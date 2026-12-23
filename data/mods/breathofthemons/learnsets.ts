@@ -1273,7 +1273,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			firefang: ["9L1"],
 			scald: ["9L1"],
 			surf: ["9L1"],
-			stompingtantrum ["9L1"],
+			stompingtantrum: ["9L1"],
 			icefang: ["9L1"],
 			thunderfang: ["9L1"],
 			lurchinggobble: ["9L1"],
