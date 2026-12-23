@@ -1297,7 +1297,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	evermean: {
 		learnset: {
-			astonish: ["9L1"],,
+			astonish: ["9L1"],
 			grassyglide: ["9L1"],
 			growth: ["9L1"],
 			hornleech: ["9L1"],
@@ -1360,7 +1360,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	gloomspawn: {
 		learnset: {
 			agility: ["9L1"],
-			astonish: ["9L1"],
 			darkpulse: ["9L1"],
 			disable: ["9L1"],
 			foulplay: ["9L1"],
@@ -1388,7 +1387,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	phantomganon: {
 		learnset: {
-			astonish: ["9L1"],
 			curse: ["9L1"],
 			knockoff: ["9L1"],
 			lick: ["9L1"],
@@ -1412,7 +1410,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			spiritshackle: ["9L1"],
 			endure: ["9L1"],
 			substitute: ["9L1"],
-			swordsdance: ["9L1"],,
+			swordsdance: ["9L1"],
 			taunt: ["9L1"],
 			throatchop: ["9L1"],
 			willowisp: ["9L1"],
@@ -1541,7 +1539,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	marbledghoma: {
 		learnset: {
-			astonish: ["9L1"],
 			bugbite: ["9L1"],
 			earthquake: ["9L1"],
 			firstimpression: ["9L1"],
