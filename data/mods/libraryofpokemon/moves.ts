@@ -58,6 +58,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 8,
 		noPPBoosts: true,
+    shortdesc: "tbd",
 		desc: "In 2 turns the current target will be forced to use the move they used on the turn this attack was used. If they switch out, force them back in. Cannot be used 2 turns in a row.",
 		priority: -7,
 		flags: {protect: 1, mirror: 1, metronome: 1},
