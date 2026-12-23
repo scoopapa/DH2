@@ -68,7 +68,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortdesc: "Powers up with each consecutive use. Target: -1 Spe. 5th hit: -2 SpDef.",
 		desc: "This attack powers up with each semi-consecutive use (1 turn margin of error). The 5th consecutive hit will harshly lower the target's Special Defense. Every hit lowers the target's speed.",
-		priority: -7,
+		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onTry() {
 			this.field.addPseudoWeather('cascadingclockwork');
