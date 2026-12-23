@@ -34,7 +34,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	bombman: {
 		num: -11005, // DLN-006
 		name: "Bomb Man", types: ["Normal"], gender: "M",
-		baseStats: {hp: 97, atk: 80, def: 86, spa: 105, spd: 85, spe: 87},
+		baseStats: {hp: 97, atk: 95, def: 86, spa: 105, spd: 85, spe: 72},
 		abilities: {0: "Aftermath", H: "Flare Boost"},
 		heightm: 1.9, weightkg: 120, color: "Brown", eggGroups: ["Undiscovered"],
 	},
@@ -72,7 +72,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	bubbleman: {
 		num: -12003, // DWN-011
 		name: "Bubble Man", types: ["Water"], gender: "M",
-		baseStats: {hp: 88, atk: 80, def: 112, spa: 70, spd: 132, spe: 58},
+		baseStats: {hp: 88, atk: 70, def: 98, spa: 70, spd: 152, spe: 62},
 		abilities: {0: "Keen Eye", H: "Water Bubble"},
 		heightm: 1.55, weightkg: 75, color: "Blue", eggGroups: ["Undiscovered"],
 	},
@@ -278,7 +278,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -15006, // DWN-038
 		name: "Napalm Man", types: ["Normal"], gender: "M",
 		baseStats: {hp: 71, atk: 100, def: 95, spa: 100, spd: 95, spe: 79},
-		abilities: {0: "Thermal Exchange", H: "Neuroforce"},
+		abilities: {0: "Download", H: "Neuroforce"},
 		heightm: 2.00, weightkg: 180, color: "Purple",
 		eggGroups: ["Undiscovered"],
 	},
@@ -317,7 +317,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -16003, // MM6-003
 		name: "Flame Man", types: ["Fire"], gender: "M",
 		baseStats: {hp: 104, atk: 75, def: 100, spa: 110, spd: 75, spe: 76},
-		abilities: {0: "Flash Fire", H: "Dry Skin"},
+		abilities: {0: "Thermal Exchange", H: "Dry Skin"},
 		heightm: 1.9, weightkg: 115, color: "Purple", eggGroups: ["Undiscovered"],
 	},
 	knightman: {
@@ -345,7 +345,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -16007, // MM6-007
 		name: "Wind Man", types: ["Flying"], gender: "M",
 		baseStats: {hp: 70, atk: 65, def: 107, spa: 105, spd: 107, spe: 86},
-		abilities: {0: "Harvest", H: "Delta Stream"},
+		abilities: {0: "Rivalry", H: "Delta Stream"},
 		heightm: 2.0, weightkg: 180, color: "Brown", eggGroups: ["Undiscovered"],
 	},
 	yamatoman: {
@@ -473,7 +473,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -19001, // DLN-065
 		name: "Concrete Man", types: ["Rock"], gender: "M",
 		baseStats: {hp: 130, atk: 65, def: 105, spa: 55, spd: 105, spe: 80},
-		abilities: {0: "Water Compaction", H: "Sand Spit"},
+		abilities: {0: "Water Compaction", H: "Sandstream"},
 		heightm: 2.1, weightkg: 200, color: "Gray", eggGroups: ["Undiscovered"],
 	},
 	tornadoman: {
@@ -494,7 +494,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -19004, // DLN-068
 		name: "Plug Man", types: ["Electric"], gender: "M",
 		baseStats: {hp: 80, atk: 95, def: 60, spa: 145, spd: 130, spe: 30},
-		abilities: {0: "Battery", H: "Triage"},
+		abilities: {0: "Static", H: "Triage"},
 		heightm: 1.8, weightkg: 100, color: "Pink", eggGroups: ["Undiscovered"],
 	},
 	jewelman: {

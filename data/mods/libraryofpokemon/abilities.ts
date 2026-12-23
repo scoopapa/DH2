@@ -73,8 +73,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
     
         onResidual(pokemon) {
+			if (pokemon.activeMoveActions >= 2) {
 			const lastusedMove = pokemon.lastMove.id;
-			pokemon.deductPP(lastusedMove, -2);
+			pokemon.deductPP(lastusedMove, -1);
+			};
 		},
 
 		onSourceDeductPP(target, source, move) {

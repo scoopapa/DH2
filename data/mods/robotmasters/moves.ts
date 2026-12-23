@@ -273,7 +273,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	flashstopper: {
 		shortDesc: "Foes' Speed/Evasion instantly set to -3.",
-		desc: "Sets the Speed and Evasion of opposing active Pokémon to -3. At the end of each turn while the effect remains, both stats increase by 1 stage. The effect lasts for three turns after activation.",
+		desc: "Sets the Speed and Evasion of all opposing targets to -3. At the end of each turn while the effect remains, both stats increase by 1 stage. The effect lasts for three turns after activation.",
 		num: -12006, accuracy: true, basePower: 0, category: "Status", name: "Flash Stopper", pp: 10, priority: 0,
 		flags: {metronome: 1},
 		onHitField(target, source) {
@@ -317,7 +317,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	// Mega Man 3 signature moves.
 	needlecannon: {
 		shortDesc: "Sets Sharp Steel on the foe's side.",
-		desc: "After dealing damage, attempts to set Sharp Steel on the target's side. Sharp Steel damages opposing Pokémon when they switch in, with damage based on their Steel-type effectiveness. Heavy-Duty Boots prevent this damage.",
+		desc: "After dealing damage, attempts to set Sharp Steel on the target's side. Sharp Steel damages opposing targets when they switch in, with damage based on their Steel-type effectiveness. Heavy-Duty Boots prevent this damage.",
 		num: -13001, accuracy: 90, basePower: 65, category: "Physical", name: "Needle Cannon", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
 		// Damage resolves first; then Sharp Steel is set on the target's side.
@@ -456,8 +456,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "Has +1 priority and a 20% chance to make the target flinch. King's Rock does not add an additional flinch chance.",
 	},
 	rainflush: {
-		shortDesc: "Sets Rain; badly poisons active Pokémon.",
-		desc: "Sets rain and attempts to badly poison every active Pokémon, including allies. Fails if rain is already active or cannot be set.",
+		shortDesc: "Sets Rain; badly poisons active participants.",
+		desc: "Sets rain and attempts to badly poison every active participant, including allies. Fails if rain is already active or cannot be set.",
 		num: -14002, accuracy: true, basePower: 0, category: "Status", name: "Rain Flush", pp: 10, priority: 0,
 		flags: {metronome: 1},
 		onTryMove(pokemon) {
@@ -538,7 +538,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	skullbarrier: {
 		shortDesc: "Raises defenses; attackers gain Ghost.",
-		desc: "Raises the user's Defense and Special Defense by 1 stage. Until the user's next move, any Pokémon that hits the user with a damaging move gains the Ghost type, unless it is already Ghost-type. The type change is applied until the attacker switches out.",
+		desc: "Raises the user's Defense and Special Defense by 1 stage. Until the user's next move, any target that hits the user with a damaging move gains the Ghost type, unless it is already Ghost-type. The type change is applied until the attacker switches out.",
 		num: -14008, accuracy: true, basePower: 0, category: "Status", name: "Skull Barrier", pp: 10, priority: 0,
 		flags: {metronome: 1},
 		volatileStatus: "skullbarrier",
@@ -564,7 +564,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Priority; fails unless target attacks.",
 		desc: "Has +1 priority. Fails if the target did not select a damaging move for use this turn, or if the target moves before the user.",
 		num: -15005, accuracy: 100, basePower: 70, category: "Physical", name: "Water Wave", pp: 10, priority: 1,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		onTry(source, target) {
 			const action = this.queue.willMove(target);
 			const move = action?.choice === "move" ? action.move : null;
@@ -575,8 +575,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Water",
 	},
 	powerstone: {
-		shortDesc: "130 BP; lowers the user's Attack by 2.",
-		desc: "Has 130 base power and lowers the user's Attack by 2 stages after successfully executing.",
+		shortDesc: "Lowers the user's Attack by 2.",
+		desc: "Lowers the user's Attack by 2 stages after successfully executing.",
 		num: -15001, accuracy: 90, basePower: 130, category: "Physical", name: "Power Stone", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onAfterMove(source) { if (source.moveThisTurnResult) this.boost({atk: -2}, source); },
@@ -647,10 +647,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "normal", type: "Fire",
 	},
 	knightcrusher: {
-		shortDesc: "Fling power; keeps item; +1 crit.",
-		desc: "Uses the held item's Fling base power to determine damage without consuming the item. Fails if the user has no held item or the item cannot be thrown. Has an increased critical-hit ratio and cannot be used twice in a row.",
-		num: -16004, accuracy: 100, basePower: 1, category: "Physical", name: "Knight Crusher", pp: 10, priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1}, critRatio: 2,
+		shortDesc: "Uses held item's Fling power; keeps item.",
+		desc: "Uses the held item's Fling base power to determine damage without consuming the item. Fails if the user has no held item or the item cannot be thrown.",
+		num: -16004, accuracy: 90, basePower: 1, category: "Physical", name: "Knight Crusher", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		onTry(source) { if (!source.item || source.ignoringItem()) return false; },
 		onModifyMove(move, source) {
 			const item = source.getItem();
@@ -673,10 +673,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "self", type: "Grass",
 	},
 	silvertomahawk: {
-		shortDesc: "130 BP; lowers the user's Attack by 2.",
-		desc: "Has 130 base power and lowers the user's Attack by 2 stages after successfully executing. This is a slicing move.",
+		shortDesc: "Lowers the user's Attack by 2.",
+		desc: "Lowers the user's Attack by 2 stages after successfully executing. This is a slicing move.",
 		num: -16006, accuracy: 90, basePower: 130, category: "Physical", name: "Silver Tomahawk", pp: 10, priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		onAfterMove(source) { if (source.moveThisTurnResult) this.boost({atk: -2}, source); },
 		target: "normal", type: "Fighting",
 	},
@@ -693,7 +693,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "+1 priority; hits 2-5 times.",
 		desc: "Has +1 priority and strikes the target 2-5 times in one turn.",
 		num: -16008, accuracy: 100, basePower: 15, category: "Physical", name: "Yamato Spear", pp: 10, priority: 1,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1}, multihit: [2, 5],
+		flags: {protect: 1, mirror: 1, metronome: 1}, multihit: [2, 5],
 		target: "normal", type: "Fighting",
 	},
 
@@ -733,7 +733,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	blackhole: {
 		shortDesc: "Protects; others' Speed -1; +4 priority.",
-		desc: "Has +4 priority. Protects the user from damaging moves for the turn and lowers the Speed of every other active Pokémon, including allies, by 1 stage. Consecutive uses become less reliable.",
+		desc: "Has +4 priority. Protects the user from damaging moves for the turn and lowers the Speed of every other active target, including allies, by 1 stage. Consecutive uses become less reliable.",
 		num: -21006, accuracy: true, basePower: 0, category: "Status", name: "Black Hole", pp: 10, priority: 4,
 		flags: {noassist: 1, failcopycat: 1}, stallingMove: true, volatileStatus: "blackhole", target: "self", type: "Psychic",
 		onPrepareHit(pokemon) {
@@ -766,7 +766,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	crystaleye: {
 		shortDesc: "Protects user; Miracle Eye all targets.",
-		desc: "Has +4 priority. Protects the user from incoming moves for the turn and applies Miracle Eye to all opposing active Pokemon. Consecutive uses become less reliable.",
+		desc: "Has +4 priority. Protects the user from incoming moves for the turn and applies Miracle Eye to all opposing targets. Consecutive uses become less reliable.",
 		num: -15008, accuracy: true, basePower: 0, category: "Status", name: "Crystal Eye", pp: 10, priority: 4,
 		flags: {noassist: 1, failcopycat: 1}, stallingMove: true, volatileStatus: "crystaleye", target: "self", type: "Psychic",
 		onPrepareHit(pokemon) {
@@ -801,7 +801,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	breakdash: {
 		shortDesc: "Def. -1; 1/3 recoil; switches.",
-		desc: "On a successful hit, lowers the target's Defense by 1 stage, then deals recoil damage equal to 1/3 of the damage dealt and switches the user out. The user can select a replacement Pokemon.",
+		desc: "On a successful hit, lowers the target's Defense by 1 stage, then deals recoil damage equal to 1/3 of the damage dealt and switches the user out. The user can select a replacement.",
 		num: -21008, accuracy: 100, basePower: 70, category: "Physical", name: "Break Dash", pp: 10, priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		recoil: [1, 3], selfSwitch: true, target: "normal", type: "Normal",
@@ -917,7 +917,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	tornadoblow: {
 		shortDesc: "Only in Tailwind; removes Tailwind.",
-		desc: "Has 160 base power and removes Tailwind from the user's side after successfully hitting. Fails if the user's side does not have Tailwind.",
+		desc: "Removes Tailwind from the user's side after successfully hitting. Fails if the user's side does not have Tailwind.",
 		num: -19002, accuracy: 100, basePower: 160, category: "Special", name: "Tornado Blow", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, wind: 1}, target: "normal", type: "Flying",
 		onTry(source) { if (!source.side.sideConditions.tailwind) return false; },
@@ -950,9 +950,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		stealsBoosts: true,
 	},
 	magmabazooka: {
-		shortDesc: "70 BP; sets Sea of Fire on a hit.",
+		shortDesc: "Sets Sea of Fire on a hit.",
 		desc: "Deals damage. If it successfully hits, starts Sea of Fire on the target's side.",
-		num: -19007, accuracy: 90, basePower: 70, category: "Special", name: "Magma Bazooka", pp: 10, priority: 0,
+		num: -19007, accuracy: 100, basePower: 70, category: "Special", name: "Magma Bazooka", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1}, target: "normal", type: "Fire",
 		onHit(target, source) {
 			// Reuse the official Fire Pledge side condition (Sea of Fire).
@@ -991,27 +991,37 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	// Robot Masters sleep-move policy: immediate sleep at 30% accuracy.
 	darkvoid: {
 		inherit: true,
+		shortDesc: "30% accurate; puts target to sleep.",
+		desc: "Has 30% accuracy and puts the target to sleep. Removes the usual restriction limiting this move to Darkrai.",
 		accuracy: 30,
 		onTry() {}, // Remove the base-game Darkrai-only restriction.
 	},
 	hypnosis: {
 		inherit: true,
+		shortDesc: "30% accurate; puts target to sleep.",
+		desc: "Has 30% accuracy and puts the target to sleep.",
 		accuracy: 30,
 	},
 	sleeppowder: {
 		inherit: true,
+		shortDesc: "30% accurate; puts target to sleep.",
+		desc: "Has 30% accuracy and puts the target to sleep.",
 		accuracy: 30,
 	},
 	// These moves apply Yawn's drowsy volatile instead of immediate sleep.
 	sing: {
 		inherit: true,
-		accuracy: true,
+		shortDesc: "100% accurate; makes target drowsy.",
+		desc: "Has 100% accuracy. Makes the target drowsy; it falls asleep at the end of the next turn.",
+		accuracy: 100,
 		status: undefined,
 		volatileStatus: 'yawn',
 	},
 	spore: {
 		inherit: true,
-		accuracy: true,
+		shortDesc: "100% accurate; makes target drowsy.",
+		desc: "Has 100% accuracy. Makes the target drowsy; it falls asleep at the end of the next turn.",
+		accuracy: 100,
 		status: undefined,
 		volatileStatus: 'yawn',
 	},
@@ -1343,7 +1353,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 	},
 	gravityhold: {
-		shortDesc: "Sets Gravity; Minimize-flag moves 2xBP.",
+		shortDesc: "Sets Gravity; Minimize-flag moves 2x power.",
 		desc: "Sets Gravity for 5 turns. Minimize-flagged moves deal double damage while this Gravity is active, even if the target has not used Minimize.",
 		num: -15007,
 		accuracy: true,
@@ -1359,21 +1369,29 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 	// Recharge-free 140 BP nukes with Blood Moon's repeat restriction.
 	blastburn: {
+		shortDesc: "No recharge; cannot be used consecutively.",
+		desc: "Has 100% accuracy. Does not require a recharge turn after use, but cannot be used on consecutive turns.",
 		num: 307, accuracy: 100, basePower: 140, category: "Special", name: "Blast Burn", pp: 5, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		secondary: null, target: "normal", type: "Fire",
 	},
 	frenzyplant: {
+		shortDesc: "No recharge; cannot be used consecutively.",
+		desc: "Has 100% accuracy. Does not require a recharge turn after use, but cannot be used on consecutive turns.",
 		num: 338, accuracy: 100, basePower: 140, category: "Special", name: "Frenzy Plant", pp: 5, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		secondary: null, target: "normal", type: "Grass",
 	},
 	hydrocannon: {
+		shortDesc: "No recharge; cannot be used consecutively.",
+		desc: "Has 100% accuracy. Does not require a recharge turn after use, but cannot be used on consecutive turns.",
 		num: 308, accuracy: 100, basePower: 140, category: "Special", name: "Hydro Cannon", pp: 5, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		secondary: null, target: "normal", type: "Water",
 	},
 	rockwrecker: {
+		shortDesc: "No recharge; cannot be used consecutively.",
+		desc: "Has 100% accuracy. Does not require a recharge turn after use, but cannot be used on consecutive turns.",
 		num: 439, accuracy: 100, basePower: 140, category: "Physical", name: "Rock Wrecker", pp: 5, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		secondary: null, target: "normal", type: "Rock",
