@@ -29,9 +29,24 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 12,
 		noPPBoosts: true,
-		shortDesc: "For 4 turns any active unit on the opponents side of the field will take 1/10th of their health in damage. Acts like the Sea of Fire effect.",
+		shortdesc: "Spawns the Sea of Fire effect for 4 turns.",
+		desc: "For 4 turns any active unit on the opponents side of the field will take 1/10th of their health in damage. Acts like the Sea of Fire effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+
+        onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Hydro Pump", target);
+		},
+
+		onHit(target, source, move) {
+        if (!target.side.sideConditions['firepledge']) {
+			target.side.addSideCondition('firepledge');
+			target.side.sideConditions['firepledge'].duration = 4;
+			this.add('-fieldactivate', 'move: Fire Pledge');
+		};
+		},
+
 		secondary: null,
 		target: "normal",
 	},
@@ -43,7 +58,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 8,
 		noPPBoosts: true,
-		shortDesc: "In 2 turns the current target will be forced to use the move they used on the turn this attack was used. If they switch out, force them back in. Cannot be used 2 turns in a row.",
+    shortdesc: "tbd",
+		desc: "In 2 turns the current target will be forced to use the move they used on the turn this attack was used. If they switch out, force them back in. Cannot be used 2 turns in a row.",
 		priority: -7,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		// secondary: { chance: 100, boosts: {atk: 2} },
