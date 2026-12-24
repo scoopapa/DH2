@@ -1,5 +1,5 @@
 
-export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable = {
+export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 
 	bokoblin: {
 		num: 750001,
