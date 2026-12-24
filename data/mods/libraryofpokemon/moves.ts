@@ -70,6 +70,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "This attack powers up with each semi-consecutive use (1 turn margin of error). The 5th consecutive hit will harshly lower the target's Special Defense. Every hit lowers the target's speed.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Hyper Voice", target);
+			this.add('-anim', pokemon, "Psychic", target);
+		},
+
 		onTry() {
 			this.field.addPseudoWeather('cascadingclockwork');
 		},
@@ -105,13 +112,56 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		name: "Seed of Light",
 		type: "Grass",
 		category: "Special",
-		basePower: 85,
+		basePower: 80,
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
 		shortDesc: "Upon use, the target will be marked with the (Light Posession) effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		volatileStatus: 'lightpossession',
+		condition: {
+        noCopy: true,
+		onStart(pokemon) {
+        this.add('-start',pokemon, 'move: Seed of Light')
+		},
+
+		onNegateImmunity(pokemon, type) {
+				if (pokemon.hasType('Dark') && type === 'Psychic') return false;
+		},
+		onNegateImmunity(pokemon, type) {
+				if (pokemon.hasType('Normal') && type === 'Ghost') return false;
+		},
+
+        onEffectivenessPriority: -2,
+        onEffectiveness(typeMod, target, type, move) {
+				if (move.type !== 'Ghost') return;
+				if (!target) return;
+				if (type !== target.getTypes()[0]) return;
+				return typeMod + 1;
+			},
+
+			onEffectivenessPriority: -2,
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type !== 'Psychic') return;
+				if (!target) return;
+				if (type !== target.getTypes()[0]) return;
+				return typeMod + 1;
+			},
+
+			onResidualOrder: 8,
+			onResidual(pokemon) {
+				const target = this.getAtSlot(pokemon.volatiles['lightpossession'].sourceSlot);
+				if (!target || target.fainted || target.hp <= 0) {
+					this.debug('Nothing to leech into');
+					return;
+				};
+				const damage = this.damage(pokemon.baseMaxhp / 11, pokemon, target);
+				if (damage) {
+					this.heal(damage, target, pokemon);
+				};
+		     },
+	},
 		secondary: null,
 		target: "normal",
 	},
