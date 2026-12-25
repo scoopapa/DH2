@@ -29,9 +29,24 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 12,
 		noPPBoosts: true,
-		shortDesc: "For 4 turns any active unit on the opponents side of the field will take 1/10th of their health in damage. Acts like the Sea of Fire effect.",
+		shortdesc: "Spawns the Sea of Fire effect for 4 turns.",
+		desc: "For 4 turns any active unit on the opponents side of the field will take 1/10th of their health in damage. Acts like the Sea of Fire effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
+
+        onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Hydro Pump", target);
+		},
+
+		onHit(target, source, move) {
+        if (!target.side.sideConditions['firepledge']) {
+			target.side.addSideCondition('firepledge');
+			target.side.sideConditions['firepledge'].duration = 4;
+			this.add('-fieldactivate', 'move: Fire Pledge');
+		};
+		},
+
 		secondary: null,
 		target: "normal",
 	},
@@ -39,28 +54,114 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		name: "Cascading Clockwork",
 		type: "Normal",
 		category: "Special",
-		basePower: 90,
+		basePower: 80,
+		basePowerCallback(pokemon, target, move) {
+			let bp = move.basePower;
+			if (this.field.pseudoWeather.cascadingclockwork) {
+				bp = move.basePower * this.field.pseudoWeather.cascadingclockwork.multiplier;
+			}
+			this.debug('BP: ' + move.basePower);
+			return bp;
+		},
 		accuracy: 100,
-		pp: 8,
+		pp: 18,
 		noPPBoosts: true,
-		shortDesc: "In 2 turns the current target will be forced to use the move they used on the turn this attack was used. If they switch out, force them back in. Cannot be used 2 turns in a row.",
-		priority: -7,
+		shortdesc: "Powers up with each consecutive use. Target: -1 Spe. 5th hit: -2 SpDef.",
+		desc: "This attack powers up with each semi-consecutive use (1 turn margin of error). The 5th consecutive hit will harshly lower the target's Special Defense. Every hit lowers the target's speed.",
+		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		// secondary: { chance: 100, boosts: {atk: 2} },
-		secondary: null,
+
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Hyper Voice", target);
+			this.add('-anim', pokemon, "Psychic", target);
+		},
+
+		onTry() {
+			this.field.addPseudoWeather('cascadingclockwork');
+		},
+		condition: {
+			duration: 3,
+			onFieldStart() {
+				this.effectState.multiplier = 1;
+			},
+			onFieldRestart() {
+				if (this.effectState.duration !== 3) {
+					this.effectState.duration = 3;
+					if (this.effectState.multiplier < 5) {
+						this.effectState.multiplier++;
+					}
+				}
+			},
+
+			onHit(target) {
+            if (this.effectState.multipler == 5) {
+            this.boost({spd: -2}, target)
+			};
+			},
+		},
+		secondary: {
+			chance: 100,
+			boosts: {
+            spe: -1,
+			},
+		},
 		target: "normal",
 	},
 	seedoflight: {
 		name: "Seed of Light",
 		type: "Grass",
 		category: "Special",
-		basePower: 85,
+		basePower: 80,
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
 		shortDesc: "Upon use, the target will be marked with the (Light Posession) effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		volatileStatus: 'lightpossession',
+		condition: {
+        noCopy: true,
+		onStart(pokemon) {
+        this.add('-start',pokemon, 'move: Seed of Light')
+		},
+
+		onNegateImmunity(pokemon, type) {
+				if (pokemon.hasType('Dark') && type === 'Psychic') return false;
+		},
+		onNegateImmunity(pokemon, type) {
+				if (pokemon.hasType('Normal') && type === 'Ghost') return false;
+		},
+
+        onEffectivenessPriority: -2,
+        onEffectiveness(typeMod, target, type, move) {
+				if (move.type !== 'Ghost') return;
+				if (!target) return;
+				if (type !== target.getTypes()[0]) return;
+				return typeMod + 1;
+			},
+
+			onEffectivenessPriority: -2,
+			onEffectiveness(typeMod, target, type, move) {
+				if (move.type !== 'Psychic') return;
+				if (!target) return;
+				if (type !== target.getTypes()[0]) return;
+				return typeMod + 1;
+			},
+
+			onResidualOrder: 8,
+			onResidual(pokemon) {
+				const target = this.getAtSlot(pokemon.volatiles['lightpossession'].sourceSlot);
+				if (!target || target.fainted || target.hp <= 0) {
+					this.debug('Nothing to leech into');
+					return;
+				};
+				const damage = this.damage(pokemon.baseMaxhp / 11, pokemon, target);
+				if (damage) {
+					this.heal(damage, target, pokemon);
+				};
+		     },
+	},
 		secondary: null,
 		target: "normal",
 	},
