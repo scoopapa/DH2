@@ -29,7 +29,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 12,
 		noPPBoosts: true,
-		shortdesc: "Spawns the Sea of Fire effect for 4 turns.",
+		shortDesc: "Spawns the Sea of Fire effect for 4 turns.",
 		desc: "For 4 turns any active unit on the opponents side of the field will take 1/10th of their health in damage. Acts like the Sea of Fire effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
@@ -66,7 +66,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 18,
 		noPPBoosts: true,
-		shortdesc: "Powers up with each consecutive use. Target: -1 Spe. 5th hit: -2 SpDef.",
+		shortDesc: "Powers up with each consecutive use. Target: -1 Spe. 5th hit: -2 SpDef.",
 		desc: "This attack powers up with each semi-consecutive use (1 turn margin of error). The 5th consecutive hit will harshly lower the target's Special Defense. Every hit lowers the target's speed.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
@@ -123,7 +123,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
         noCopy: true,
 		onStart(pokemon) {
-        this.add('-start',pokemon, 'move: Seed of Light')
+        this.add('-start',pokemon, 'move: Seed of Light');
+		this.add('-start', pokemon, 'Light Possession');
 		},
 
 		onNegateImmunity(pokemon, type) {
