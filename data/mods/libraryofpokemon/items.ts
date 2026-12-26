@@ -141,8 +141,8 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		name: "Devil's Snare",
 
 		onSourceDamagingHit(damage, source, target, move) {
-        if (move.critRatio === 2 || source?.hasAbility('extremeluck') || source.volatiles['focusenergy']) {
-        this.boost({spe:1});
+        if (move.critRatio === 2 || source.hasAbility('extremeluck') || source.volatiles['focusenergy']) {
+        this.boost({spe:1}, source);
 		};
 		},
 
