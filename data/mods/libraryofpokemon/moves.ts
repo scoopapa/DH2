@@ -128,23 +128,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 
 		onNegateImmunity(pokemon, type) {
-				if (pokemon.hasType('Dark') && type === 'Psychic') return false;
-		},
-		onNegateImmunity(pokemon, type) {
-				if (pokemon.hasType('Normal') && type === 'Ghost') return false;
+				if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
 		},
 
         onEffectivenessPriority: -2,
         onEffectiveness(typeMod, target, type, move) {
-				if (move.type !== 'Ghost') return;
-				if (!target) return;
-				if (type !== target.getTypes()[0]) return;
-				return typeMod + 1;
-			},
-
-			onEffectivenessPriority: -2,
-			onEffectiveness(typeMod, target, type, move) {
-				if (move.type !== 'Psychic') return;
+				if (move.type !== 'Ghost' || move.type !== 'Psychic') return;
 				if (!target) return;
 				if (type !== target.getTypes()[0]) return;
 				return typeMod + 1;
