@@ -152,7 +152,7 @@ import { Formats as KaensDex                    } from '../data/mods/kaensdex/fo
 import { Formats as FakemonKitchen              } from '../data/mods/kitchen/formats';
 //import { Formats as LegendsHoopa                } from '../data/mods/legendshoopa/formats';
 //import { Formats as LetsGo                    } from '../data/mods/letsgo/formats';
-import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemons/formats';
+import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemon/formats';
 import { Formats as LittleColosseum             } from '../data/mods/littlecolosseum/formats';
 //import { Formats as Littleestcup                } from '../data/mods/littleestcup/formats';
 import { Formats as LittlestCup                 } from '../data/mods/littlestcup/formats';
