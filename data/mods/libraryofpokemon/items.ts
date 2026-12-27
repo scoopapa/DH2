@@ -142,7 +142,7 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 
 		onSourceDamagingHit(damage, source, target, move) {
         if (move.critRatio === 2 || source.hasAbility('extremeluck') || source.volatiles['focusenergy']) {
-        this.boosts({spe:1});
+        this.boost({spe:1}, source);
 		};
 		},
 

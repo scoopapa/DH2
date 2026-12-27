@@ -521,7 +521,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		color: "Blue",
 		eggGroups: ["Undiscovered"],
 	},
-	smolder: {
+	smoldermlp: {
 		num: -40,
 		name: "Smolder",
 		types: ["Dragon", "Fire"],
@@ -563,7 +563,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		eggGroups: ["Undiscovered"],
 		changesFrom: "Silverstream",
 	},
-	ocellus: {
+	ocellusmlp: {
 		num: -42,
 		name: "Ocellus",
 		types: ["Bug", "Fairy"],

@@ -295,6 +295,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			topsyturvy: ["9L1"],
 			trick: ["9L1"],
 			trickroom: ["9L1"],
+			rapidspin: ["9L1"],
 			yawn: ["9L1"],
 		},
 	},

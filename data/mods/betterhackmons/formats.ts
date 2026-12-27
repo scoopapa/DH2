@@ -33,5 +33,16 @@ export const Formats: FormatData[] = [
 		unbanlist: ["Skarmory-Mega", "Froslass-Mega",
 					"Spectral Thief", "Core Enforcer", "Heal Order", "Oblivion Wing",
 					"Burn Drive", "Chill Drive", "Douse Drive", "Shock Drive", "Mail"],
+		onValidateTeam(team, format) {
+            let speciesTable = {};
+            let allowedTiers = ['Mythical', 'Restricted', 'Regular', 'NFE', 'LC'];
+            for (const set of team) {
+                let template = this.dex.species.get(set.species);
+                if (!allowedTiers.includes(template.tier)) {
+                    return [(set.species + ' is illegal.'),
+							(set.species + ' does not exist in Gen 9.')];
+                }
+            }
+        },
 	},
 ];
