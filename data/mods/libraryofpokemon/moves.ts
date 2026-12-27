@@ -250,7 +250,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 
 		onBeforeMovePriority: 2,
 		onBeforeMove(pokemon) {
-		if (pokemon.activeMoveActions <= 1) {
+		if (pokemon.activeMoveActions >= 1) {
         const lastusedmove = pokemon.lastmove.id
 		pokemon.deductPP(lastusedmove, -2)
 		}
@@ -269,7 +269,22 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
 		priority: 0,
+		volatileStatus: 'lbw',
+		condition: {
+        duration: 1,
+		onStart(pokemon, target) {
+			this.add('-start', pokemon, "lbw");
+			target.addVolatile('bleed', pokemon);
+		},
+		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+        if (pokemon.activeMoveActions >= 1) {
+			const lastusedmove = pokemon.lastmove.id;
+			pokemon.deductPP(lastusedmove, -3);
+		}
+		},
 		secondary: null,
 		target: "normal",
 	},

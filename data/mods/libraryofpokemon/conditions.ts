@@ -14,6 +14,10 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 			this.add('-activate', source, 'ability: Bloodbath', this.effect);
 			return 20
 		};
+
+		if (source.volatiles['lbw']) {
+			return 80
+		};
 		return 4;
 	},
 
@@ -28,7 +32,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 
 	onResidualOrder: 24,
 	onResidual(pokemon) {
-    this.damage(pokemon.volatiles['bleed'].duration, pokemon, pokemon);
+    this.damage(this.effectState.duration, pokemon, pokemon);
 	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
 	const count = pokemon.volatiles['bleed'].duration;
