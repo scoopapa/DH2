@@ -197,9 +197,34 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"A teardrop fell from the child's dewy eyes, as stars showered from the sky. The world falls into a slumber, trapped in an ecstatic lullaby.\" (Heal 1/6th of your HP and inflict the target with a -1 Defense drop. If user moves before target reduce damage dealt to user by 15% for the turn.)",
 		priority: 0,
+		volatileStatus: 'token',
+		condition: {
+           duration: 1,
+
+		   onStart(pokemon) {
+			this.add('-message', `${pokemon.name} took the Child of the Galaxy's Token!`)
+           this.add('-start', pokemon, 'Token', '[silent]');
+		   },
+
+
+		   onSourceModifyDamage(damage, source, target, move) {
+			if (target.newlySwitched || this.queue.willMove(target)) {
+			return this.chainModify(0.85);
+			};
+		   },
+		},
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		// boosts: {def: -1},
-		secondary: null,
+
+		onTryMove(pokemon) {
+        this.heal(pokemon.baseMaxhp/6)
+		},
+
+		secondary: {
+		chance: 100,
+		boosts: {
+        def: -1
+		},
+	},
 		target: "normal",
 	},
 	shyness: {
@@ -207,12 +232,30 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Psychic",
 		category: "Physical",
 		basePower: 80,
+		onBasePowerCallback(pokemon, target, move) {
+        if (this.target.newlySwitched || this.queue.willMove(target)) {
+		this.hint("Shyness boost!")
+		return move.basePower * 1.25;
+		}
+		this.hint("No shyness boost..")
+		return move.basePower;
+	  },
 		accuracy: 100,
 		pp: 32,
 		noPPBoosts: true,
-		shortDesc: "\"It's a good day! Are you still shy today?\" (Restore 2 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this) Damage is multiplied by 1.25x if the user moves first.)",
+		shortDesc: "Restore 2 PP to last used move. 1.25 power if user moves first.",
+		desc: "\"It's a good day! Are you still shy today?\" Restore 2 PP to your move used last turn. Damage is multiplied by 1.25x if the user moves first.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+		if (pokemon.activeMoveActions <= 1) {
+        const lastusedmove = pokemon.lastmove.id
+		pokemon.deductPP(lastusedmove, -2)
+		}
+	},
+
 		secondary: null,
 		target: "normal",
 	},
