@@ -2,6 +2,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	melmetal: {
 		learnset: {
 			twoguysonthemoon: ["9L1"],
+			anvildrop: ["9L1"],
 			wideguard: ["9L1"],
 			magnitude: ["9L1"],
 			helpinghand: ["9L1"],
@@ -322,6 +323,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	togedemaru: {
 		learnset: {
 			paraboliccharge: ["9L1"],
+			anvildrop: ["9L1"],
 			fishield: ["9L1"],
 			afteryou: ["9L1"],
 			agility: ["9L1"],
@@ -1291,7 +1293,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	celesteela: {
 		learnset: {
-				 
+			anvildrop: ["9L1"],
 			magnitude: ["9L1"],
 			helpinghand: ["9L1"],
 			absorb: ["9L1"],
@@ -1459,6 +1461,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	archeops: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			magnitude: ["9L1"],
 			helpinghand: ["9L1"],
@@ -1576,6 +1579,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	runerigus: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			fishield: ["9L1"],
 			magnitude: ["9L1"],
@@ -2018,6 +2022,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	goomba: {
 		learnset: {
+			anvildrop: ["9L1"],
 			blueshell: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			trans: ["9L1"],
@@ -2187,6 +2192,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	zaciancrowned: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			trans: ["9L1"],
 			clash: ["9L1"],
@@ -3568,6 +3574,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	sentret: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			amnesia: ["9L1"],
 			aquatail: ["9L1"],
@@ -3693,6 +3700,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	drigike: {
 		learnset: {
+			anvildrop: ["9L1"],
 			magnitude: ["9L1"],
 			diamondstorm: ["9L1"],
 			wideguard: ["9L1"],
@@ -4331,6 +4339,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	donmigo: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			ancientpower: ["9L1"],
 			assurance: ["9L1"],
@@ -4583,6 +4592,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	collachet: {
 		learnset: {
+			anvildrop: ["9L1"],
 			magnitude: ["9L1"],
 			diamondhatchet: ["9L1"],
 			wideguard: ["9L1"],
@@ -4998,7 +5008,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	electrode: {
 		learnset: {
-				 
+			anvildrop: ["9L1"],
 			youwantfun: ["9L1"],
 			agility: ["9L1"],
 			bide: ["9L1"],
@@ -5085,6 +5095,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	mariokartwii: {
 		learnset: {
+			anvildrop: ["9L1"],
 			blueshell: ["9L1"],
 			magnitude: ["9L1"],
 			clash: ["9L1"],
@@ -5400,6 +5411,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	palpitoadissocool: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			helpinghand: ["9L1"],
 			walkthedog: ["9L1"],
@@ -6271,6 +6283,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	mario: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			shadowball: ["9L1"],
 			bittermalice: ["9L1"],
@@ -6348,6 +6361,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	whonhef: {
 		learnset: {
+			anvildrop: ["9L1"],
 			aquacutter: ["9L1"],
 			behemothblade: ["9L1"],
 			bitterblade: ["9L1"],
@@ -6415,6 +6429,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	cowboybandido: {
 		learnset: {
+			anvildrop: ["9L1"],
 			amnesia: ["9L1"],
 			assurance: ["9L1"],
 			attract: ["9L1"],
@@ -6683,6 +6698,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	richardpetty: {
 		learnset: {
+			anvildrop: ["9L1"],
 			releasethebees: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			fishield: ["9L1"],
@@ -6871,6 +6887,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	pokestarmt: {
 		learnset: {
+			anvildrop: ["9L1"],
 			helpinghand: ["9L1"],
 			ephemeralprism: ["9L1"],
 			magnitude: ["9L1"],
@@ -8398,6 +8415,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	dracolition: {
 		learnset: {	
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			magnitude: ["9L1"],
 			helpinghand: ["9L1"],
@@ -9487,6 +9505,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	applwirm: {
 		learnset: {
+			anvildrop: ["9L1"],
 			magnitude: ["9L1"],
 			rapidspin: ["9L1"],
 			helpinghand: ["9L1"],
@@ -10203,6 +10222,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	ironboulder: {
 		learnset: {
+			anvildrop: ["9L1"],
 			twoguysonthemoon: ["9L1"],
 			magnitude: ["9L1"],
 			helpinghand: ["9L1"],
@@ -11733,6 +11753,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	fudgesaur: {
 		learnset: {
+			anvildrop: ["9L1"],
 			magnitude: ["9L1"],
 			decoyanvil: ["9L1"],
 			helpinghand: ["9L1"],
@@ -12212,6 +12233,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	nihilego: {
 		learnset: {
+			anvildrop: ["9L1"],
 			sourshot: ["9L1"],
 			youwantfun: ["9L1"],
 			acidrain: ["9L1"],
@@ -12934,7 +12956,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	houndoom: {
 		learnset: {
-				 
+			anvildrop: ["9L1"],	 
 			fishmortar: ["9L1"],
 			youwantfun: ["9L1"],
 			attract: ["9L1"],

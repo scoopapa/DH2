@@ -2637,7 +2637,7 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		tier: "NFE",
 	},
 	floetteeternal: {
-		tier: "Unobtainable",
+		tier: "Regular",
 	},
 	floettemega: {
 		tier: "Unobtainable",

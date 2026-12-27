@@ -44,4 +44,12 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 			}
 		},
 	},
+	slushrush: {
+		inherit: true,
+		onModifySpe(spe, pokemon) {
+			if (this.field.isWeather(['hail', 'snowscape']) || pokemon.hasItem('icyrock')) {
+				return this.chainModify(2);
+			}
+		},
+	},
 };
