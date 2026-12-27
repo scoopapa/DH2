@@ -1188,6 +1188,7 @@ export class RandomTeams {
 		if (species.id === 'cinderace') return 'Shoe';
 		if (species.id === 'crabominable' && role === 'Wallbreaker') return 'Iron Will Ribbon';
 		if (species.id === 'dracolition' && role === 'Wallbreaker') return 'Iron Fist';
+		if (species.id === 'electrodemega') return 'Electrodite';
 		if (species.id === 'flygon' && ability === "i'll get a mega this time i swear") return 'Sablenite';
 		if (species.id === 'goomba') return 'Goomboss Crown';
 		if (species.id === 'ironboulder' && role === 'Setup Sweeper') return 'Booster Energy';
