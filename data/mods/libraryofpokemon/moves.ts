@@ -121,14 +121,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
 		volatileStatus: 'lightpossession',
 		condition: {
-        noCopy: true,
+        
 		onStart(pokemon) {
-        this.add('-start',pokemon, 'move: Seed of Light');
 		this.add('-start', pokemon, 'Light Possession');
 		},
 
 		onNegateImmunity(pokemon, type) {
-				if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
+		if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
 		},
 
         onEffectivenessPriority: -2,
@@ -171,16 +170,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-anim', pokemon, "Aerial Ace", target);
 		},
 
-		onTryHit(source, target, move) {
+		onTryMove(target, source, move) {
         if (target.hp > target.maxhp * 0.75) {
 			this.add('-fail', source);
-			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough...`)
+			this.hint("Bloodbath can only hit if the target is under 20% of their max HP!")
 		}
 		},
 
 		onHit(target, source, move) {
         if (target.hp <= target.maxhp * 0.75) {
 			target.faint();
+			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough..`)
 		} 
 	    },
 

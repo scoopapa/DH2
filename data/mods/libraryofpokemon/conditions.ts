@@ -12,7 +12,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     durationCallback(target, source) {
 		if (source?.hasAbility('bloodbath')) {
 			this.add('-activate', source, 'ability: Bloodbath', this.effect);
-			return 21
+			return 20
 		};
 		return 4;
 	},
@@ -28,11 +28,13 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 
 	onResidualOrder: 24,
 	onResidual(pokemon) {
-	const count = pokemon.volatiles['bleed'].duration;
-    this.damage(this.effectState.duration, pokemon, pokemon);
-	this.add('-message', `${target.name} is continuing to bleed!`)
-	this.add('-start', pokemon, 'bleed' + count)
+    this.damage(pokemon.volatiles['bleed'].duration, pokemon, pokemon);
+	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
+	const count = pokemon.volatiles['bleed'].duration;
+	pokemon.removeVolatile('bleed');
+	this.add('-start', pokemon, 'bleed' + count);
+	this.effectState.duration == this.count;
 	},
 
 	
