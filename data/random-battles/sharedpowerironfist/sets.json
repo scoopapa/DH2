@@ -652,7 +652,7 @@
 			{
 				"role": "Wallbreaker",
 				"movepool": ["Springtide Storm", "Earth Power", "Mystical Fire", "Draining Kiss", "Moonblast"],
-				"abilities": ["Fashion icon"],
+				"abilities": ["Fashion icon", "Gex Server"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -693,6 +693,12 @@
 				"movepool": ["Splash", "Waterfall", "Return", "Substitute"],
 				"abilities": ["Adaptability"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Scald", "Toxic", "Haze", "Mewing"],
+				"abilities": ["Adaptability"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -704,6 +710,18 @@
 				"movepool": ["Fish Processing", "Fishield", "Will-O-Wisp", "Incinerate", "Recover"],
 				"abilities": ["MILF"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Scald", "Sludge Bomb", "Will-O-Wisp", "Incinerate", "Recover"],
+				"abilities": ["Flash Fire"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Scald", "Flash Cannon", "Nasty Plot", "Incinerate", "Recover"],
+				"abilities": ["Flash Fire"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -713,6 +731,12 @@
 			{
 				"role": "Fishing Token Setter",
 				"movepool": ["Advertising", "Twin Beam", "Fishield", "Surf", "Thunder Wave"],
+				"abilities": ["buy fish"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Psychic", "Thunderbolt", "Surf", "Trick"],
 				"abilities": ["buy fish"],
 				"teraTypes": ["Bug"]
 			}
@@ -748,13 +772,13 @@
 				"role": "Bulky Support",
 				"movepool": ["Rock Slide", "Will-O-Wisp", "Morning Sun", "Walk the Dog"],
 				"abilities": ["Intimidate"],
-				"teraTypes": ["Bug"]
+				"teraTypes": ["Bug", "Stellar"]
 			},
 			{
 				"role": "Wallbreaker",
 				"movepool": ["Flare Blitz", "Head Smash", "Extreme Speed", "Walk the Dog"],
 				"abilities": ["Rock Head"],
-				"teraTypes": ["Bug"]
+				"teraTypes": ["Bug", "Stellar"]
 			}
 		]
 	},
@@ -786,6 +810,12 @@
 				"role": "Fast Attacker",
 				"movepool": ["Attack Order", "Bitter Blade", "Earthquake", "Dragon Dance"],
 				"abilities": ["i'll get a mega this time i swear"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Lion Deluge Abuser",
+				"movepool": ["Boomburst", "Fire Blast", "Earth Power", "Quiver Dance"],
+				"abilities": ["Levitate"],
 				"teraTypes": ["Bug"]
 			},
 			{
@@ -989,6 +1019,12 @@
 			{
 				"role": "Setup Sweeper",
 				"movepool": ["Zen Headbutt", "Body Press", "Victory Dance", "Recover"],
+				"abilities": ["Pure Power"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Lion Deluge Abuser",
+				"movepool": ["Meteor Mash", "Psychic Noise", "Victory Dance", "Recover"],
 				"abilities": ["Pure Power"],
 				"teraTypes": ["Bug"]
 			},
@@ -1254,6 +1290,12 @@
 				"teraTypes": ["Bug"]
 			},
 			{
+				"role": "Bulky Attacker",
+				"movepool": ["Triple Axel", "Freak Out", "Home Run", "Slack Off", "Flip Turn"],
+				"abilities": ["Technician"],
+				"teraTypes": ["Bug"]
+			},
+			{
 				"role": "Setup Sweeper",
 				"movepool": ["Triple Axel", "Home Run", "Belly Drum", "Lovely Kiss"],
 				"abilities": ["Technician"],
@@ -1468,13 +1510,13 @@
 			{
 				"role": "Fishing Token Setter",
 				"movepool": ["Lethal Hug", "Fish and Dip", "Slack Off", "Knock Off"],
-				"abilities": ["Bon Appetit"],
+				"abilities": ["Bon Appetit", "Pride Rally", "Cloud Nine"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Support",
 				"movepool": ["Lethal Hug", "Slack Off", "Stanky Leg", "Knock Off", "Walk the Dog"],
-				"abilities": ["Bon Appetit"],
+				"abilities": ["Bon Appetit", "Pride Rally", "Cloud Nine"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1530,6 +1572,12 @@
 				"role": "Trump Card Abuser",
 				"movepool": ["Clangorous Soul", "Balatro Blast", "Giga Drain", "Scald", "Ice Beam"],
 				"abilities": ["Macabre Mourner", "Hoenn Lover"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Lion Deluge Abuser",
+				"movepool": ["Clangorous Soul", "Power Trip", "Lethal Hug", "Synthesis"],
+				"abilities": ["Hoenn Stan", "Hoenn Lover"],
 				"teraTypes": ["Bug"]
 			},
 			{
@@ -1652,7 +1700,19 @@
 			{
 				"role": "Bulky Attacker",
 				"movepool": ["Double Iron Bash", "Thunder Wave", "Thunder Punch", "Superpower"],
-				"abilities": ["What the Sigma"],
+				"abilities": ["What the Sigma", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "AV Pivot",
+				"movepool": ["Double Iron Bash", "Ice Punch", "Thunder Punch", "Earthquake"],
+				"abilities": ["What the Sigma", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Double Iron Bash", "Earthquake", "Toxic", "Protect"],
+				"abilities": ["What the Sigma", "Iron Fist"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1661,9 +1721,21 @@
 		"level": 80,
 		"sets": [
 			{
+				"role": "Bulky Attacker",
+				"movepool": ["Double Iron Bash", "Thunder Wave", "Thunder Punch", "Superpower"],
+				"abilities": ["Gex Server", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
 				"role": "AV Pivot",
 				"movepool": ["Double Iron Bash", "Ice Punch", "Thunder Punch", "Earthquake"],
-				"abilities": ["Gex Server"],
+				"abilities": ["Gex Server", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Double Iron Bash", "Earthquake", "Toxic", "Protect"],
+				"abilities": ["Gex Server", "Iron Fist"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1672,9 +1744,21 @@
 		"level": 80,
 		"sets": [
 			{
+				"role": "Bulky Attacker",
+				"movepool": ["Double Iron Bash", "Thunder Wave", "Thunder Punch", "Superpower"],
+				"abilities": ["What the Sigma", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "AV Pivot",
+				"movepool": ["Double Iron Bash", "Ice Punch", "Thunder Punch", "Earthquake"],
+				"abilities": ["What the Sigma", "Iron Fist"],
+				"teraTypes": ["Bug"]
+			},
+			{
 				"role": "Bulky Support",
 				"movepool": ["Double Iron Bash", "Earthquake", "Toxic", "Protect"],
-				"abilities": ["Iron Fist"],
+				"abilities": ["What the Sigma", "Iron Fist"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1995,7 +2079,7 @@
 			{
 				"role": "Setup Sweeper",
 				"movepool": ["Dragon Dance", "Aerial Ace", "Dragon Claw", "Precipice Blades", "Extreme Speed"],
-				"abilities": ["Air Lock"],
+				"abilities": ["Air Lock", "Bon Appetit"],
 				"teraTypes": ["Stellar"]
 			}
 		]
@@ -2058,6 +2142,12 @@
 				"movepool": ["Fishing Minigame", "Wild Charge", "Play Rough", "Fire Fang", "Volt Switch"],
 				"abilities": ["Fishercat"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Fishing Minigame", "Wild Charge", "Play Rough", "Fire Fang", "Volt Switch"],
+				"abilities": ["Fishercat"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -2073,6 +2163,12 @@
 			{
 				"role": "Bulky Attacker",
 				"movepool": ["Psychic Noise", "Sunsteel Strike", "Photon Geyser", "Flare Blitz", "Clangorous Soul"],
+				"abilities": ["Sigma Surge"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Psychic Noise", "Sunsteel Strike", "Photon Geyser", "Glare"],
 				"abilities": ["Sigma Surge"],
 				"teraTypes": ["Bug"]
 			}
@@ -2541,7 +2637,7 @@
 			{
 				"role": "Wallbreaker",
 				"movepool": ["Giga Drain", "Ancient Power", "Weather Ball", "Growth"],
-				"abilities": ["Chlorophyll"],
+				"abilities": ["Chlorophyll", "Harvest"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -2690,7 +2786,7 @@
 				"role": "Fishing Token Setter",
 				"movepool": ["Play Rough", "Chocolate Kiss", "Clash", "Walk the Dog"],
 				"abilities": ["MILF"],
-				"teraTypes": ["Bug"]
+				"teraTypes": ["Bug", "Stellar"]
 			}
 		]
 	},
@@ -2710,13 +2806,13 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Abomination's Jig", "Stone Edge", "U-turn", "Walk the Dog"],
+				"movepool": ["Abomination's Jig", "Home Run", "Stone Edge", "Walk the Dog"],
 				"abilities": ["Jester's Folly"],
-				"teraTypes": ["Bug"]
+				"teraTypes": ["Bug", "Stellar"]
 			},
 			{
 				"role": "Trump Card Abuser",
-				"movepool": ["Form of the strawberry elephant", "Balatro Blast", "Power Gem", "Taunt"],
+				"movepool": ["Form of the strawberry elephant", "Balatro Blast", "Power Gem", "Focus Blast"],
 				"abilities": ["Jester's Folly"],
 				"teraTypes": ["Bug"]
 			}
@@ -2800,6 +2896,12 @@
 		"sets": [
 			{
 				"role": "Setup Sweeper",
+				"movepool": ["Shell Smash", "Hyper Voice", "Fire Blast", "Stored Power"],
+				"abilities": ["Simple"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Lion Deluge Abuser",
 				"movepool": ["Shell Smash", "Hyper Voice", "Fire Blast", "Stored Power"],
 				"abilities": ["Simple"],
 				"teraTypes": ["Bug"]
@@ -2899,7 +3001,7 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Fast Attacker?",
+				"role": "Fast Attacker",
 				"movepool": ["Fishious Rend", "Bolt Beak", "Citrus Rend", "Psychic Fangs"],
 				"abilities": ["Hustle Jaw"],
 				"teraTypes": ["Bug"]
@@ -2961,9 +3063,15 @@
 				"teraTypes": ["Bug"]
 			},
 			{
+				"role": "Lion Deluge Abuser",
+				"movepool": ["Iron Tail", "Psychic Noise", "Recover", "Bulk Up"],
+				"abilities": ["Intimidate", "Psychic Surge"],
+				"teraTypes": ["Bug"]
+			},
+			{
 				"role": "Bulky Support",
 				"movepool": ["Goomba Stomp", "Earthquake", "Recover", "Chilly Reception"],
-				"abilities": ["Intimidate"],
+				"abilities": ["Intimidate", "Psychic Surge"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -2981,6 +3089,12 @@
 				"role": "Bulky Support",
 				"movepool": ["Stone Axe", "Ceaseless Edge", "Salt Cure", "Mortal Spin", "Nuzzle", "EVIL SCARY U-Turn"],
 				"abilities": ["Stall"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Rage Fist", "Mewing", "Looksmaxx Knuckle", "Bitter Blade"],
+				"abilities": ["Identity Crisis"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -3025,7 +3139,19 @@
 			{
 				"role": "Z-Move user",
 				"movepool": ["Swords Dance", "Triple Arrows", "Spirit Shackle", "Bitter Blade"],
-				"abilities": ["Pride Rally"]
+				"abilities": ["Pride Rally", "Stamina"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Swords Dance", "Triple Arrows", "Bonemerang", "Bitter Blade", "Triple Axel", "Two guys on the moon"],
+				"abilities": ["Pride Rally", "Stamina"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Swords Dance", "Triple Arrows", "Aerial Ace", "Bitter Blade"],
+				"abilities": ["Pride Rally", "Stamina"],
+				"teraTypes": ["Bug"]
 			},
             {
 				"role": "Fishing Token Setter",
@@ -3071,6 +3197,12 @@
 				"movepool": ["Incinerate", "Racism 2", "Lovely Kiss", "Milk Drink", "Parting Shot"],
 				"abilities": ["Reaganomics"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Incinerate", "Space Laser", "Racism 2", "Lovely Kiss", "Milk Drink", "Parting Shot"],
+				"abilities": ["Reaganomics"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -3087,6 +3219,12 @@
 				"role": "Trump Card Setter",
 				"movepool": ["Trump Card", "Stealth Rock", "Roost", "Flip Turn"],
 				"abilities": ["Bathroom Break"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Support",
+				"movepool": ["Dragon Pulse", "Flamethrower", "Haze", "Toxic Spikes", "Stealth Rock", "Roost", "Flip Turn"],
+				"abilities": ["MILF", "Bathroom Break"],
 				"teraTypes": ["Bug"]
 			}
 		]

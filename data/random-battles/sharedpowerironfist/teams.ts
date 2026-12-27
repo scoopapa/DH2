@@ -136,7 +136,7 @@ const PRIORITY_POKEMON = [
 
 /** Pokemon who should never be in the lead slot */
 const NO_LEAD_POKEMON = [
-	'Zacian', 'Zamazenta',
+	'Necrozma-Ultra 2', 'Abomasnow', 'Ronald Reagan'
 ];
 const DOUBLES_NO_LEAD_POKEMON = [
 	'Basculegion', 'Houndstone', 'Iron Bundle', 'Roaring Moon', 'Zacian', 'Zamazenta',
@@ -165,6 +165,14 @@ const TOKEN_ABUSERS = [
 
 const CARD_ABUSERS = [
 	'fudgesaur', 'girafarigmega', 'ludicolo', 'palpitoadissocool', 'tlagh'
+];
+
+const LION_ABUSERS = [
+	'flygon', 'grumpig', 'ludicolo', 'togepi', 'wyrdeer'
+];
+
+const TRANS = [
+	'fat fuck', 'girafarig', 'girafarigmega', 'goomba', 'lickilord', 'samurottsinnoh', 'sylveon', 'traike', 'zaciancrowned'
 ];
 
 function sereneGraceBenefits(move: Move) {
@@ -765,6 +773,14 @@ export class RandomTeams {
 
 		// Add other moves you really want to have, e.g. STAB, recovery, setup.
 
+		//enforce wacky moves
+		for (const moveid of ['multiattack', 'brainrotcudgel']) {
+			if (movePool.includes(moveid)) {
+				counter = this.addMove(moveid, moves, types, abilities, teamDetails, species, isLead, isDoubles,
+					movePool, teraType, role);
+			}
+		}
+
 		// Enforce Facade if Guts is a possible ability
 		if (movePool.includes('facade') && abilities.includes('Guts')) {
 			counter = this.addMove('facade', moves, types, abilities, teamDetails, species, isLead, isDoubles,
@@ -1070,6 +1086,8 @@ export class RandomTeams {
 			return !teamDetails.graveyard;
 		case 'Toxic Wisdom':
 			return !teamDetails.acidrain;
+		case 'Bon Appetit':
+			return !teamDetails.token;
 		case 'Hoenn Lover': case 'Hoenn Stan':
 			return !teamDetails.hoenn;
 		}
@@ -1170,15 +1188,17 @@ export class RandomTeams {
 		if (species.id === 'cinderace') return 'Shoe';
 		if (species.id === 'crabominable' && role === 'Wallbreaker') return 'Iron Will Ribbon';
 		if (species.id === 'dracolition' && role === 'Wallbreaker') return 'Iron Fist';
+		if (species.id === 'flygon' && ability === "i'll get a mega this time i swear") return 'Sablenite';
 		if (species.id === 'goomba') return 'Goomboss Crown';
 		if (species.id === 'ironboulder' && role === 'Setup Sweeper') return 'Booster Energy';
 		if (species.id === 'ironfist') return 'Choice Band';
+		if (species.id === 'necrozmaultra2') return 'Shed Shell';
 		if (species.id === 'pokestarmt' && role === 'Setup Sweeper') return 'Big Button Button';
 		if (species.id === 'raccoon' && role === 'Fishing Token Abuser') return 'Shrine of the Silver Monkey';
 		if (species.id === 'scrubby') return 'Flame Orb';
 		if (species.id === 'sentret') return 'Light Ball';
 		if (species.id === 'syndicant') return 'Focus Sash';
-		if (species.id === 'sigmaricelion' && role === 'Setup Sweeper') return 'Sigma Rice';
+		if (species.id === 'sigmaricelion') return this.sample(['Sigma Rice', 'Lion Gun']);
 		if (species.id === 'thepearlhand') return 'Lustrous Globe';
 		
 		//vanilla
@@ -1323,7 +1343,11 @@ export class RandomTeams {
 		teraType: string,
 		role: RandomTeamsTypes.Role,
 	): string {
-		if (teraType === 'Stellar' && this.randomChance(1, 2)) return 'Eat-me Cookie';
+		// sometimes add eatmecookie if big button
+		if (teraType === 'Stellar' && !['I Love Fishing', 'Racer\'s Spirit'].includes(ability) && this.randomChance(1, 2)) return 'Eat-me Cookie';
+		if (moves.has('homerun') && this.randomChance(1, 3)) return 'Baseball';
+		
+		//vanilla
 		if (
 			species.id !== 'jirachi' && (counter.get('Physical') >= 4) &&
 			['dragontail', 'fakeout', 'firstimpression', 'flamecharge', 'rapidspin'].every(m => !moves.has(m))
@@ -1353,7 +1377,7 @@ export class RandomTeams {
 			!counter.get('Status') &&
 			!['Fast Attacker', 'Wallbreaker'].includes(role)
 		) {
-			return (this.randomChance(1, 2)) ? 'Shellier Bell' : this.sample('Assault Vest', 'Kunai', 'Shuriken');
+			return (this.randomChance(1, 2)) ? 'Shellier Bell' : this.sample(['Assault Vest', 'Kunai', 'Shuriken']);
 		}
 		if (moves.has('substitute')) return 'Leftovers';
 		if (moves.has('stickyweb') && isLead) return 'Focus Sash';
@@ -1465,9 +1489,14 @@ export class RandomTeams {
 				set.role === 'Fast Bulky Setup'
 			) continue;
 			
-			// Prevent abusing sets if the setters haven't been added yet
+			// Prevent setters in the last slot
+			if (teamDetails.pokemon >= (this.maxTeamSize - 1) &&
+			   ['Fishing Token Setter', 'Trump Card Setter'].includes(set.role)) continue;
+			
+			// Prevent abusers if the setters haven't been added yet
 			if (!teamDetails.token && set.role === 'Fishing Token Abuser') continue;
 			if (!teamDetails.card && set.role === 'Trump Card Abuser') continue;
+			if (!teamDetails.lion && set.role === 'Lion Deluge Abuser') continue;
 			possibleSets.push(set);
 		}
 		
@@ -1481,6 +1510,13 @@ export class RandomTeams {
 		} else if (teamDetails.card) {
 			for (const possibleSet of possibleSets) {
 				if (possibleSet.role === 'Trump Card Abuser') set = possibleSet;
+			}
+		} else if (teamDetails.lionabuse === 1) {
+			for (const possibleSet of possibleSets) {
+				if (possibleSet.role === 'Lion Deluge Abuser') {
+					set = possibleSet;
+					teamDetails.lionabuse ++;
+				}
 			}
 		}
 		
@@ -1663,8 +1699,25 @@ export class RandomTeams {
 			let species = this.dex.species.get(this.sample(pokemonPool[baseSpecies]));
 			
 			//if dh triggered, start randomly sampling more dh sometimes
-			if (teamDetails.dh && this.randomChance(1, 3)) {
+			if (teamDetails.dh && this.randomChance(1, 2)) {
 				species = this.dex.species.get(this.sample(DIAMONDHAND));
+			}
+			
+			//if hoenn triggered, start randomly sampling more dh sometimes
+			if (teamDetails.hoenn && this.randomChance(1, 2)) {
+				species = this.dex.species.get(this.sample(HOENN));
+			}
+			
+			//if trans triggered, start randomly sampling trans sometimes
+			if (teamDetails.trans && this.randomChance(1, 2) && !teamDetails.transer) {
+				species = this.dex.species.get(this.sample(TRANS));
+				teamDetails.transer = 1;
+			}
+			
+			//if lion triggered, start randomly sampling lion abusers sometimes
+			if (teamDetails.lion && this.randomChance(1, 2) && !teamDetails.lionabuse) {
+				species = this.dex.species.get(this.sample(LION_ABUSERS));
+				teamDetails.lionabuse = 1;
 			}
 			
 			//if token triggered, start randomly sampling an abuser
@@ -1761,6 +1814,7 @@ export class RandomTeams {
 			// The Pokemon of the Day
 			if (potd?.exists && (pokemon.length === 1 || this.maxTeamSize === 1)) species = potd;
 
+			teamDetails.pokemon = pokemon.length;
 			let set: RandomTeamsTypes.RandomSet;
 
 			if (leadsRemaining) {
@@ -1831,6 +1885,7 @@ export class RandomTeams {
 			}
 			if (set.ability === 'Acidic Drizzle') teamDetails.acidrain = 1;
 			if (set.ability === 'Zombies on Your Lawn') teamDetails.graveyard = 1;
+			if (set.ability === 'Pride Rally') teamDetails.trans = 1;
 			if (set.moves.includes('healbell')) teamDetails.statusCure = 1;
 			if (set.moves.includes('spikes') || set.moves.includes('ceaselessedge')) {
 				teamDetails.spikes = (teamDetails.spikes || 0) + 1;
@@ -1847,6 +1902,8 @@ export class RandomTeams {
 			if (set.role === 'Trump Card Setter') teamDetails.card = 1;
 			if (HOENN.includes(set.id)) teamDetails.hoenn = 1;
 			if (['daiyakuza', 'drliberty', 'princirang', 'princirangmega'].includes(set.id)) teamDetails.dh = 1;
+			if (set.id === 'sigmaricelion') teamDetails.lion = 1;
+			
 		}
 		if (pokemon.length < this.maxTeamSize && pokemon.length < 12) { // large teams sometimes cannot be built
 			throw new Error(`Could not build a random team for ${this.format} (seed=${seed})`);
