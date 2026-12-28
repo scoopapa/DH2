@@ -15,7 +15,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 			return 20
 		};
 
-		if (source.volatiles['lbw']) {
+		if (source.volatiles['leanbloodywings']) {
 			return 80
 		}
 		return 4;
@@ -35,10 +35,10 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     this.damage(this.effectState.duration, pokemon, pokemon);
 	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
-	const count = pokemon.volatiles['bleed'].duration;
-	pokemon.removeVolatile('bleed');
+	const count = this.effectState.duration;
+	pokemon.removeVolatile('bleed' + this.effectState.duration * 2);
 	this.add('-start', pokemon, 'bleed' + count);
-	this.effectState.duration == this.count;
+	this.effectState.duration = this.count;
 	},
 
 	
