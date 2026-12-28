@@ -232,7 +232,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Psychic",
 		category: "Physical",
 		basePower: 80,
-		onBasePowerCallback(pokemon, target, move) {
+		basePowerCallback(pokemon, target, move) {
         if (this.target.newlySwitched || this.queue.willMove(target)) {
 		this.hint("Shyness boost!")
 		return move.basePower * 1.25;
@@ -251,7 +251,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onBeforeMovePriority: 2,
 		onBeforeMove(pokemon) {
 		if (pokemon.activeMoveActions >= 1) {
-        const lastusedmove = pokemon.lastmove.id
+        const lastusedmove = pokemon.lastMove.id
 		pokemon.deductPP(lastusedmove, -2)
 		}
 	},
@@ -281,7 +281,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onBeforeMovePriority: 2,
 		onBeforeMove(pokemon) {
         if (pokemon.activeMoveActions >= 1) {
-			const lastusedmove = pokemon.lastmove.id;
+			const lastusedmove = pokemon.lastMove.id;
 			pokemon.deductPP(lastusedmove, -3);
 		}
 		},
@@ -293,14 +293,39 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Steel",
 		category: "Physical",
 		basePower: 85,
+		basePowerCallback(pokemon, target, move) {
+        if (pokemon.volatiles['affection']) {
+        return move.basePower * 1.2;
+		this.hint("DoA boost!")
+		};
+		this.hint("No DoA boost..")
+		return move.basePower;
+		},
 		accuracy: 100,
 		pp: 32,
 		noPPBoosts: true,
-		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and copy the move used by the target at the end of the turn)",
+		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and infatuate the target.",
 		priority: -1,
+		volatileStatus: 'affection',
+		condition: {
+        duration: 1,
+		onBeforeMove(pokemon) {
+        this.add('-start', pokemon, 'affection');
+		},
+		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 100, boosts: {atk: 1} },
-		secondary: null,
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+        if (pokemon.activeMoveActions >= 1){
+			const lastusedmove = pokemon.lastMove.id
+			pokemon.deductPP(lastusedmove, 2)
+		}
+		},
+
+		secondary: {
+			chance: 100,
+			volatileStatus: 'attract',
+		},
 		target: "normal",
 	},
 	coffin: {

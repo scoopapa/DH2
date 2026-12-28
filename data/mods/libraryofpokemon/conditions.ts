@@ -17,7 +17,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 
 		if (source.volatiles['lbw']) {
 			return 80
-		};
+		}
 		return 4;
 	},
 
