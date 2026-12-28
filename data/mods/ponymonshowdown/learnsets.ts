@@ -1426,7 +1426,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			terablast: ["9M"],
 		},
 	},
-	smolder: {
+	smoldermlp: {
 		learnset: {
 			draconicsoul: ["9L1"],
 			dragondance: ["9L1"],
@@ -1500,7 +1500,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			terablast: ["9M"],
 		},
 	},
-	ocellus: {
+	ocellusmlp: {
 		learnset: {
 			quiverdance: ["9L1"],
 			blessingofthehive: ["9L1"],
