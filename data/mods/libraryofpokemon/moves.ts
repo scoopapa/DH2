@@ -121,14 +121,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
 		volatileStatus: 'lightpossession',
 		condition: {
-        noCopy: true,
+        
 		onStart(pokemon) {
-        this.add('-start',pokemon, 'move: Seed of Light');
 		this.add('-start', pokemon, 'Light Possession');
 		},
 
 		onNegateImmunity(pokemon, type) {
-				if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
+		if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
 		},
 
         onEffectivenessPriority: -2,
@@ -171,16 +170,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-anim', pokemon, "Aerial Ace", target);
 		},
 
-		onTryHit(source, target, move) {
+		onTryMove(target, source, move) {
         if (target.hp > target.maxhp * 0.75) {
 			this.add('-fail', source);
-			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough...`)
+			this.hint("Bloodbath can only hit if the target is under 20% of their max HP!")
 		}
 		},
 
 		onHit(target, source, move) {
         if (target.hp <= target.maxhp * 0.75) {
 			target.faint();
+			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough..`)
 		} 
 	    },
 
@@ -197,9 +197,34 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"A teardrop fell from the child's dewy eyes, as stars showered from the sky. The world falls into a slumber, trapped in an ecstatic lullaby.\" (Heal 1/6th of your HP and inflict the target with a -1 Defense drop. If user moves before target reduce damage dealt to user by 15% for the turn.)",
 		priority: 0,
+		volatileStatus: 'token',
+		condition: {
+           duration: 1,
+
+		   onStart(pokemon) {
+			this.add('-message', `${pokemon.name} took the Child of the Galaxy's Token!`)
+           this.add('-start', pokemon, 'Token', '[silent]');
+		   },
+
+
+		   onSourceModifyDamage(damage, source, target, move) {
+			if (target.newlySwitched || this.queue.willMove(target)) {
+			return this.chainModify(0.85);
+			};
+		   },
+		},
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		// boosts: {def: -1},
-		secondary: null,
+
+		onTryMove(pokemon) {
+        this.heal(pokemon.baseMaxhp/6)
+		},
+
+		secondary: {
+		chance: 100,
+		boosts: {
+        def: -1
+		},
+	},
 		target: "normal",
 	},
 	shyness: {
@@ -207,12 +232,30 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Psychic",
 		category: "Physical",
 		basePower: 80,
+		basePowerCallback(pokemon, target, move) {
+        if (this.target.newlySwitched || this.queue.willMove(target)) {
+		this.hint("Shyness boost!")
+		return move.basePower * 1.25;
+		}
+		this.hint("No shyness boost..")
+		return move.basePower;
+	  },
 		accuracy: 100,
 		pp: 32,
 		noPPBoosts: true,
-		shortDesc: "\"It's a good day! Are you still shy today?\" (Restore 2 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this) Damage is multiplied by 1.25x if the user moves first.)",
+		shortDesc: "Restore 2 PP to last used move. 1.25 power if user moves first.",
+		desc: "\"It's a good day! Are you still shy today?\" Restore 2 PP to your move used last turn. Damage is multiplied by 1.25x if the user moves first.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+		if (pokemon.activeMoveActions >= 1) {
+        const lastusedmove = pokemon.lastMove.id
+		pokemon.deductPP(lastusedmove, -2)
+		}
+	},
+
 		secondary: null,
 		target: "normal",
 	},
@@ -226,7 +269,22 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
 		priority: 0,
+		volatileStatus: 'lbw',
+		condition: {
+        duration: 1,
+		onStart(pokemon, target) {
+			this.add('-start', pokemon, "lbw");
+			target.addVolatile('bleed', pokemon);
+		},
+		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+        if (pokemon.activeMoveActions >= 1) {
+			const lastusedmove = pokemon.lastMove.id;
+			pokemon.deductPP(lastusedmove, -3);
+		}
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -235,14 +293,39 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Steel",
 		category: "Physical",
 		basePower: 85,
+		basePowerCallback(pokemon, target, move) {
+        if (pokemon.volatiles['affection']) {
+        return move.basePower * 1.2;
+		this.hint("DoA boost!")
+		};
+		this.hint("No DoA boost..")
+		return move.basePower;
+		},
 		accuracy: 100,
 		pp: 32,
 		noPPBoosts: true,
-		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and copy the move used by the target at the end of the turn)",
+		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and infatuate the target.",
 		priority: -1,
+		volatileStatus: 'affection',
+		condition: {
+        duration: 1,
+		onBeforeMove(pokemon) {
+        this.add('-start', pokemon, 'affection');
+		},
+		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 100, boosts: {atk: 1} },
-		secondary: null,
+		onBeforeMovePriority: 2,
+		onBeforeMove(pokemon) {
+        if (pokemon.activeMoveActions >= 1){
+			const lastusedmove = pokemon.lastMove.id
+			pokemon.deductPP(lastusedmove, 2)
+		}
+		},
+
+		secondary: {
+			chance: 100,
+			volatileStatus: 'attract',
+		},
 		target: "normal",
 	},
 	coffin: {
