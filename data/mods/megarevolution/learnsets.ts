@@ -2269,7 +2269,7 @@ export const Learnsets: {[k: string]: ModdedLearnsetData} = {
 			zapcannon: ["9L1"],
 		},
 	},
-	floetteange: {
+	angette: {
 		learnset: {
 			afteryou: ["9L1"],
 			allyswitch: ["9L1"],
