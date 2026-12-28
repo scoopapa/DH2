@@ -33,7 +33,7 @@ export const Formats: FormatData[] = [
 		mod: 'sharedpowerironfist',
 		team: 'random',
 		desc: `sharedpowerironfist`,
-		ruleset: ['Data Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause', 'Big Button Rule', 'MILF Rule', 'Ohmyrod Rule', 'Serious Rule', 'I Love Hisui Rule', 'Circall Rule', 'honor student helper'],
+		ruleset: ['Data Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Endless Battle Clause', 'Big Button Rule', 'MILF Rule', 'Ohmyrod Rule', 'I Love Hisui Rule', 'Circall Rule', 'honor student helper'],
 	},
 	{
 		name: "[Gen 9] Iron Fist Doubles",

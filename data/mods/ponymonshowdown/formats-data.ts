@@ -5076,7 +5076,7 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		doublesTier: "DOU",
 		natDexTier: "UU",
 	},
-	smolder: {
+	smoldermlp: {
 		tier: "UU",
 		doublesTier: "DOU",
 		natDexTier: "UU",
@@ -5091,7 +5091,7 @@ export const FormatsData: import('../sim/dex-species').SpeciesFormatsDataTable =
 		doublesTier: "DOU",
 		natDexTier: "UU",
 	},
-	ocellus: {
+	ocellusmlp: {
 		tier: "UU",
 		doublesTier: "DOU",
 		natDexTier: "UU",
