@@ -26,9 +26,15 @@
 				"teraTypes": ["Bug"]
 			},
 			{
-				"role": "Fast Support",
+				"role": "Fast Attacker",
 				"movepool": ["Ice Beam", "Apple Acid", "Snowflake Shuriken", "Earth Power"],
 				"abilities": ["Aboma Care"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Blizzard", "Apple Acid", "Aurora Veil", "Earth Power"],
+				"abilities": ["Snow Warning"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -291,6 +297,12 @@
 				"movepool": ["Close Combat", "Freak Out", "Knock Off", "Home Run", "U-turn"],
 				"abilities": ["Stakeout"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Close Combat", "Freak Out", "Knock Off", "Home Run", "Swords Dance"],
+				"abilities": ["Stakeout", "Sand Rush"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -384,7 +396,7 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Pyro Ball", "High Jump Kick", "Stanky Leg", "Goomba Stomp", "EVIL SCARY U-Turn"],
+				"movepool": ["Pyro Ball", "High Jump Kick", "Stanky Leg", "Court Change", "EVIL SCARY U-Turn"],
 				"abilities": ["Libero"],
 				"teraTypes": ["Bug"]
 			}
@@ -446,6 +458,12 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Absolute Zero", "Earth Power", "Recover", "Fish and Dip"],
+				"abilities": ["Frozen Landscape"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Absolute Zero", "Earth Power", "Recover", "Freeze-Dry", "Focus Blast", "Calm Mind"],
 				"abilities": ["Frozen Landscape"],
 				"teraTypes": ["Bug"]
 			}
