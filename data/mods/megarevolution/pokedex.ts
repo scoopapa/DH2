@@ -1009,7 +1009,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		name: "Mountamel",
 		types: ["Fire", "Ground"],
 		baseStats: {hp: 100, atk: 100, def: 95, spa: 100, spd: 95, spe: 20},
-		abilities: {0: "Magma Armor", 1: "Dry Skin", H: "Anger Point"},
+		abilities: {0: "Magma Armor", 1: "Dry Skin", H: "Sheer Force"},
 		heightm: 2.5,
 		weightkg: 320.5,
 		color: "Red",
