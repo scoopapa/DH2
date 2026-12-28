@@ -373,7 +373,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilitiesData
 			// snow/hail resuming because Cloud Nine/Air Lock ended does not trigger Ice Face
 			if ((sourceEffect as Ability)?.suppressWeather) return;
 			if (!pokemon.hp) return;
-			if (this.field.isWeather(['hail', 'snow', 'permafrost]) && pokemon.species.id === 'eiscuenoice') {
+			if (this.field.isWeather(['hail', 'snow', 'permafrost']) && pokemon.species.id === 'eiscuenoice') {
 				this.add('-activate', pokemon, 'ability: Ice Face');
 				this.effectState.busted = false;
 				pokemon.formeChange('Eiscue', this.effect, true);
@@ -423,7 +423,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilitiesData
 		num: 59,
 	},
 	slushrush: {
-		inherit: true
+		inherit: true,
 		onModifySpe(spe, pokemon) {
 			if (this.field.isWeather(['hail', 'snow', 'permafrost'])) {
 				return this.chainModify(2);
