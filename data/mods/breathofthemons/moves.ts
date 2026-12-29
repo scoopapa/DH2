@@ -22,7 +22,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 
     	onModifyMove(move, pokemon) {
-        	if (this.field.isWeather('sunnyday', 'desolateland')) {
+        	if (this.field.isWeather(['sunnyday', 'desolateland'])) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spd: -1}}];
         	}
@@ -565,13 +565,13 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 
 	// permafrost moves
 	auroraveil: {
-		inherit: true
+		inherit: true,
 		onTry() {
 			return this.field.isWeather(['hail', 'snowscape', 'permafrost'])
 		},
 	},
 	bleakwindstorm: {
-		inherit: true
+		inherit: true,
 		onModifyMove(move, pokemon, target) {
 			if (target && ['raindance', 'primordialsea', 'permafrost'].includes(target.effectiveWeather())) {
 				move.accuracy = true;
@@ -579,13 +579,13 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	blizzard: {
-		inherit: true
+		inherit: true,
 		onModifyMove(move) {
 			if (this.field.isWeather(['hail', 'snowscape', 'permafrost'])) move.accuracy=true;
 		},
 	},
 	moonlight: {
-		inherit: true
+		inherit: true,
 		onHit(pokemon) {
 			let factor = 0.5;
 			switch (pokemon.effectiveWeather(true)) {
@@ -611,7 +611,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	morningsun: {
-		inherit: true
+		inherit: true,
 		onHit(pokemon) {
 			let factor = 0.5;
 			switch (pokemon.effectiveWeather(true)) {
@@ -637,7 +637,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	solarbeam: {
-		inherit: true
+		inherit: true,
 		onBasePower(basePower, pokemon, target) {
 			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape', 'permafrost'];
 			if (weakWeathers.includes(pokemon.effectiveWeather())) {
@@ -647,7 +647,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	solarblade: {
-		inherit: true
+		inherit: true,
 		onBasePower(basePower, pokemon, target) {
 			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape', 'permafrost'];
 			if (weakWeathers.includes(pokemon.effectiveWeather())) {
@@ -657,7 +657,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	synthesis: {
-		inherit: true
+		inherit: true,
 		onHit(pokemon) {
 			let factor = 0.5;
 			switch (pokemon.effectiveWeather(true)) {
@@ -683,7 +683,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	weatherball: {
-		inherit: true
+		inherit: true,
 		onModifyType(move, pokemon) {
 			switch (pokemon.effectiveWeather()) {
 			case 'sunnyday':
