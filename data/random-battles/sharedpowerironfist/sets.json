@@ -399,6 +399,12 @@
 				"movepool": ["Pyro Ball", "High Jump Kick", "Stanky Leg", "Court Change", "EVIL SCARY U-Turn"],
 				"abilities": ["Libero"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Pyro Ball", "High Jump Kick", "Stanky Leg", "Swords Dance", "EVIL SCARY U-Turn"],
+				"abilities": ["Blaze"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -474,7 +480,7 @@
 		"sets": [
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Jaw Lock", "Gunk Shot", "Sucker Punch", "Parting Shot"],
+				"movepool": ["Jaw Lock", "Gunk Shot", "Sucker Punch", "Fire Fang", "Parting Shot"],
 				"abilities": ["Sheer Force"],
 				"teraTypes": ["Bug"]
 			}
@@ -564,7 +570,7 @@
 		"sets": [
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Flush", "Sludge Bomb", "Piss on Grave", "Toxic Spikes"],
+				"movepool": ["Flush", "Sludge Bomb", "Piss on Grave", "Nasty Plot", "Toxic Spikes"],
 				"abilities": ["I Love Sewers"],
 				"teraTypes": ["Bug"]
 			}
@@ -683,6 +689,12 @@
 				"movepool": ["Dragon Hammer", "Close Combat", "Flare Blitz", "Swords Dance"],
 				"abilities": ["Slayer of Beasts"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Zekrom Kick", "Supercell Slam", "Flare Blitz", "Swords Dance"],
+				"abilities": ["Slayer of Beasts"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -692,13 +704,13 @@
 			{
 				"role": "Bulky Setup",
 				"movepool": ["Looksmaxx Knuckle", "Chocolate Kiss", "Knock Off", "Low Kick"],
-				"abilities": ["Bouncy Bastard"],
+				"abilities": ["Bouncy Bastard", "Sap Sipper"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Support",
 				"movepool": ["Scald", "Knock Off", "Toxic", "Fish and Dip"],
-				"abilities": ["Sap Sipper"],
+				"abilities": ["Bouncy Bastard", "Sap Sipper"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -805,7 +817,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Moonblast", "Knock Off", "Will-O-Wisp", "Wish"],
+				"movepool": ["Moonblast", "Knock Off", "Will-O-Wisp", "Wish", "Teleport"],
 				"abilities": ["Skill Issue"],
 				"teraTypes": ["Bug"]
 			}
@@ -816,7 +828,7 @@
 		"sets": [
 			{
 				"role": "Setup Sweeper",
-				"movepool": ["Slash", "Sacred Sword", "Psycho Cut", "Swords Dance"],
+				"movepool": ["Slash", "Sacred Sword", "Psycho Cut", "Aqua Cutter", "Swords Dance"],
 				"abilities": ["Skill Issue"]
 			}
 		]
@@ -850,13 +862,19 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Weather Ball", "Stealth Rock", "Shore Up", "Volt Switch"],
-				"abilities": ["Sand Stream"],
+				"abilities": ["Snow Warning", "Sand Stream"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Trump Card Setter",
 				"movepool": ["Aurora Veil", "Trump Card", "Shore Up", "Stealth Rock"],
 				"abilities": ["Snow Warning"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Freeze-Dry", "Calm Mind", "Shore Up", "Substitute"],
+				"abilities": ["Snow Warning", "Sand Stream"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -893,8 +911,8 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Extreme Speed", "Rapid Spin", "Yoshi's Island", "Liquidation", "Drill Run", "Flip Turn"],
-				"abilities": ["Refrigerate"],
+				"movepool": ["Extreme Speed", "Rapid Spin", "Perfect Freeze", "Yoshi's Island", "Spikes", "Drill Run", "Flip Turn"],
+				"abilities": ["Refrigerate", "Pixilate"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -911,6 +929,12 @@
 			{
 				"role": "Fast Attacker",
 				"movepool": ["Shadow Ball", "Mog Off", "Focus Blast", "Trick"],
+				"abilities": ["Alpha Sigma Rizz"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Support",
+				"movepool": ["Shadow Ball", "Mog Off", "Focus Blast", "Recover"],
 				"abilities": ["Alpha Sigma Rizz"],
 				"teraTypes": ["Bug"]
 			}
@@ -998,13 +1022,13 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Grav Apple", "Body Slam", "Knock Off", "Slack Off"],
-				"abilities": ["Mmmm Green"],
+				"abilities": ["Mmmm Green", "Thick Fat"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Setup",
 				"movepool": ["Grav Apple", "Body Slam", "Knock Off", "Slack Off", "Curse"],
-				"abilities": ["Mmmm Green"],
+				"abilities": ["Mmmm Green", "Thick Fat"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1014,7 +1038,13 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Stanky Leg", "Incinerate", "Earthquake", "Milk Drink"],
+				"movepool": ["Stanky Leg", "Incinerate", "Earthquake", "Milk Drink", "Toxic Spikes"],
+				"abilities": ["Unaware"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Stanky Leg", "Knock Off", "Earthquake", "Milk Drink", "Curse"],
 				"abilities": ["Unaware"],
 				"teraTypes": ["Bug"]
 			}
@@ -1073,6 +1103,12 @@
 				"movepool": ["Low Kick", "Lethal Hug", "Ice Spinner", "Snift Gear"],
 				"abilities": ["Lowkickenuinely"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Attacker",
+				"movepool": ["Tripler Kick", "Triple Axel", "Mach Punch", "Rapid Spin", "EVIL SCARY U-Turn"],
+				"abilities": ["Technician"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -1083,6 +1119,11 @@
 				"role": "Fast Attacker",
 				"movepool": ["Close Combat", "Fake Out", "Rapid Spin", "Lethal Hug", "EVIL SCARY U-Turn"],
 				"abilities": ["Intimidate"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Close Combat", "Snift Gear", "Rapid Spin", "Lethal Hug", "Triple Axel"],
+				"abilities": ["Intimidate"]
 			}
 		]
 	},
@@ -1091,7 +1132,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Sticky Web", "Spikes", "Heal Order", "U-turn"],
+				"movepool": ["Sticky Web", "Spikes", "Heal Order", "Haze", "U-turn"],
 				"abilities": ["Honeyed Web"],
 				"teraTypes": ["Bug"]
 			}
@@ -1120,6 +1161,12 @@
 			{
 				"role": "Wallbreaker",
 				"movepool": ["Piss on Grave", "Draco Meteor", "Earth Power", "Swift Squirt"],
+				"abilities": ["Regenerator"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Piss on Grave", "Fickle Beam", "Nasty Plot", "Swift Squirt"],
 				"abilities": ["Regenerator"],
 				"teraTypes": ["Bug"]
 			}
@@ -1175,6 +1222,12 @@
 			{
 				"role": "Setup Sweeper",
 				"movepool": ["Necromancy", "Flamethrower", "Energy Ball", "Calm Mind"],
+				"abilities": ["Blight of the Fallen"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Necromancy", "Flamethrower", "Energy Ball", "Switcheroo", "EVIL SCARY U-Turn"],
 				"abilities": ["Blight of the Fallen"],
 				"teraTypes": ["Bug"]
 			}
@@ -1304,13 +1357,13 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Triple Axel", "Freak Out", "Lovely Kiss", "Slack Off", "Flip Turn"],
-				"abilities": ["Eternal Rice"],
+				"abilities": ["Eternal Rice", "Technician"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Attacker",
-				"movepool": ["Triple Axel", "Freak Out", "Home Run", "Slack Off", "Flip Turn"],
-				"abilities": ["Technician"],
+				"movepool": ["Triple Axel", "Freak Out", "Home Run", "Slack Off", "Flip Turn", "Bulk Up"],
+				"abilities": ["Eternal Rice", "Technician"],
 				"teraTypes": ["Bug"]
 			},
 			{
@@ -1332,7 +1385,7 @@
 			},
 			{
 				"role": "Fishing Token Setter",
-				"movepool": ["Liquidation", "Fling", "Recover", "Fish and Dip"],
+				"movepool": ["Liquidation", "Fishield", "Fling", "Recover", "Fish and Dip"],
 				"abilities": ["Carcinization"],
 				"teraTypes": ["Bug"]
 			}
@@ -1344,6 +1397,11 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Fish and Dip", "Fishing Minigame", "Body Press", "Knock Off", "Stealth Rock", "Haze", "Recover"],
+				"abilities": ["Carcinization"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Swords Dance", "Fishing Minigame", "Iron Head", "Knock Off", "Ice Hammer", "Hammer Arm", "Recover"],
 				"abilities": ["Carcinization"]
 			}
 		]
@@ -1398,6 +1456,12 @@
 				"teraTypes": ["Bug"]
 			},
 			{
+				"role": "Bulky Setup",
+				"movepool": ["Scald", "Calm Mind", "Rest", "Sleep Talk"],
+				"abilities": ["Drizzle"],
+				"teraTypes": ["Bug"]
+			},
+			{
 				"role": "Bulky Support",
 				"movepool": ["Scald", "Thunder", "Thunder Wave", "Ice Beam"],
 				"abilities": ["Drizzle"],
@@ -1422,6 +1486,12 @@
 			{
 				"role": "Wallbreaker",
 				"movepool": ["First Impression", "U-turn", "Knock Off", "Sucker Punch"],
+				"abilities": ["Tinted Lens"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Leech Life", "Swords Dance", "Knock Off", "Sucker Punch"],
 				"abilities": ["Tinted Lens"],
 				"teraTypes": ["Bug"]
 			}
@@ -1449,7 +1519,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Lemon Acid", "Make Lemonade", "Throw Em' A Mug", "Rapid Spin"],
+				"movepool": ["Lemon Acid", "Make Lemonade", "Throw Em' A Mug", "Rapid Spin", "Toxic"],
 				"abilities": ["Acidic Drizzle"],
 				"teraTypes": ["Bug"]
 			}
@@ -1461,7 +1531,7 @@
 			{
 				"role": "Fast Attacker",
 				"movepool": ["Flip Turn", "Citrus Rend", "Wave Crash", "Knock Off"],
-				"abilities": ["Swift Swim"],
+				"abilities": ["Swift Swim", "Lemonade"],
 				"teraTypes": ["Bug"]
 			},
 			{
@@ -1504,19 +1574,19 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Rock Polish", "Zesty Cutter", "Diamond Storm", "Earthquake"],
+				"movepool": ["Rock Polish", "Lemon Throw", "Rock Blast", "Earthquake"],
 				"abilities": ["Mega Launcher"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Zesty Cutter", "Diamond Storm", "Earthquake", "Ice Shard"],
+				"movepool": ["Citrus Rend", "Diamond Storm", "Earthquake", "Ice Shard"],
 				"abilities": ["Perish Body"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Support",
-				"movepool": ["Juice Wave", "Hex", "Wish", "Protect", "Heart Swap", "Toxic"],
+				"movepool": ["Juice Wave", "Wish", "Protect", "Toxic", "Throw Em' A Mug"],
 				"abilities": ["Perish Body"],
 				"teraTypes": ["Bug"]
 			}
@@ -1528,13 +1598,13 @@
 			{
 				"role": "Fishing Token Setter",
 				"movepool": ["Lethal Hug", "Fish and Dip", "Slack Off", "Knock Off"],
-				"abilities": ["Bon Appetit", "Pride Rally", "Cloud Nine"],
+				"abilities": ["Bon Appetit", "Pride Rally"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Support",
 				"movepool": ["Lethal Hug", "Slack Off", "Stanky Leg", "Knock Off", "Walk the Dog"],
-				"abilities": ["Bon Appetit", "Pride Rally", "Cloud Nine"],
+				"abilities": ["Bon Appetit", "Pride Rally"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1545,7 +1615,7 @@
 			{
 				"role": "Fast Attacker",
 				"movepool": ["Lemon Bash", "Play Rough", "Psychic Fangs", "Throw Em' A Mug"],
-				"abilities": ["Strong Jaw"],
+				"abilities": ["Strong Jaw", "Dazzling"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -1566,7 +1636,7 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Storm Throw", "Frost Breath", "Gear Grind", "Ice Shard"],
+				"movepool": ["Storm Throw", "Mach Punch", "Icicle Spear", "Ice Shard", "Frost Breath", "Gear Grind", "Bullet Punch"],
 				"abilities": ["Justified"]
 			}
 		]
@@ -1789,12 +1859,6 @@
 				"movepool": ["U-turn", "Giga Drain", "Synthesis", "Rapid Spin", "Sleep Powder"],
 				"abilities": ["Grassy Surge"],
 				"teraTypes": ["Bug"]
-			},
-			{
-				"role": "Fast Support",
-				"movepool": ["Seed Bomb", "U-turn", "Rapid Spin", "Sleep Powder", "Roost"],
-				"abilities": ["Grassy Surge"],
-				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -1992,7 +2056,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Circle Throw", "Mortal Spin", "Earthquake", "Recover"],
+				"movepool": ["Circle Throw", "Low Kick", "Mortal Spin", "Earthquake", "Recover"],
 				"abilities": ["Guts"],
 				"teraTypes": ["Bug"]
 			}
@@ -2003,7 +2067,7 @@
 		"sets": [
 			{
 				"role": "Bulky Attacker",
-				"movepool": ["Fishing Minigame", "Body Slam", "Ice Punch", "Thunder Punch"],
+				"movepool": ["Fishing Minigame", "Body Slam", "Ice Punch", "Thunder Punch", "Fire Punch"],
 				"abilities": ["I Love Fishing"],
 				"teraTypes": ["Stellar"]
 			}
@@ -2032,6 +2096,11 @@
 			{
 				"role": "Setup Sweeper",
 				"movepool": ["Calm Mind", "Enchanted Boomerang", "Focus Blast", "Psychic", "Moonlight"],
+				"abilities": ["Honor Student"]
+			},
+			{
+				"role": "Fast Attacker",
+				"movepool": ["Looksmaxx Knuckle", "Tripler Kick", "Knock Off", "Fire Punch", "Moonlight"],
 				"abilities": ["Honor Student"]
 			}
 		]
@@ -2064,7 +2133,7 @@
 			{
 				"role": "Bulky Support",
 				"movepool": ["Earthquake", "Recover", "Stealth Rock", "Spikes", "Toxic", "Poison Jab", "Curse"],
-				"abilities": ["Unaware"],
+				"abilities": ["Unaware", "Water Absorb"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -2088,6 +2157,12 @@
 				"movepool": ["Dragon Rush", "Lethal Hug", "Earthquake", "U-turn"],
 				"abilities": ["Protosynthesis"],
 				"teraTypes": ["Stellar"]
+			},
+			{
+				"role": "Setup Sweeper",
+				"movepool": ["Dragon Rush", "Lethal Hug", "Earthquake", "Dragon Dance"],
+				"abilities": ["Protosynthesis"],
+				"teraTypes": ["Stellar"]
 			}
 		]
 	},
@@ -2099,6 +2174,12 @@
 				"movepool": ["Dragon Dance", "Aerial Ace", "Dragon Claw", "Precipice Blades", "Extreme Speed"],
 				"abilities": ["Air Lock", "Bon Appetit"],
 				"teraTypes": ["Stellar"]
+			},
+			{
+				"role": "Wallbreaker",
+				"movepool": ["Draco Meteor", "Hurricane", "Earth Power", "Fire Blast", "U-Turn"],
+				"abilities": ["Air Lock", "Bon Appetit"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -2107,8 +2188,8 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Earthquake", "Poltergeist", "Body Press", "Will-O-Wisp", "Recover", "Teleport"],
-				"abilities": ["Wandering Spirit"],
+				"movepool": ["Earthquake", "Poltergeist", "Body Press", "Will-O-Wisp", "Recover", "Stealth Rock", "Teleport"],
+				"abilities": ["Neutralizing Gas"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -2643,7 +2724,7 @@
 		"sets": [
 			{
 				"role": "Bulky Support",
-				"movepool": ["Volt Switch", "Lethal Hug", "Heavy Slam", "Protect", "Body Press", "Stealth Rock"],
+				"movepool": ["Volt Switch", "Lethal Hug", "Double Iron Bash", "Protect", "Body Press", "Stealth Rock"],
 				"abilities": ["Iron Nose"],
 				"teraTypes": ["Bug"]
 			}
@@ -2654,7 +2735,7 @@
 		"sets": [
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Giga Drain", "Ancient Power", "Weather Ball", "Growth"],
+				"movepool": ["Giga Drain", "Ancient Power", "Incinerate", "Growth"],
 				"abilities": ["Chlorophyll", "Harvest"],
 				"teraTypes": ["Bug"]
 			}
@@ -2665,7 +2746,7 @@
 		"sets": [
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Growth", "Giga Drain", "Flamethrower", "Ancient Power"],
+				"movepool": ["Growth", "Giga Drain", "Incinerate", "Earth Power", "Ancient Power"],
 				"abilities": ["Drought"],
 				"teraTypes": ["Bug"]
 			}
@@ -2690,6 +2771,12 @@
 				"movepool": ["Release the Bees", "Shadow Ball", "Recover", "Sticky Web"],
 				"abilities": ["Magic Bounce"],
 				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Bulky Setup",
+				"movepool": ["Release the Bees", "Shadow Ball", "Recover", "Calm Mind", "Will-o-Wisp"],
+				"abilities": ["Magic Bounce"],
+				"teraTypes": ["Bug"]
 			}
 		]
 	},
@@ -2702,8 +2789,8 @@
 				"abilities": ["Magic Bounce"]
 			},
 			{
-				"role": "Setup Sweeper",
-				"movepool": ["Calm Mind", "Release the Bees", "Hex", "Recover"],
+				"role": "Bulky Setup",
+				"movepool": ["Calm Mind", "Release the Bees", "Shadow Ball", "Recover"],
 				"abilities": ["Magic Bounce"]
 			}
 		]
@@ -2713,7 +2800,7 @@
 		"sets": [
 			{
 				"role": "Wallbreaker",
-				"movepool": ["Hydro Pump", "Psyshock", "Thunderbolt", "Ice Beam"],
+				"movepool": ["Hydro Pump", "Psyshock", "Fire Blast", "Thunderbolt", "Ice Beam", "Flip Turn"],
 				"abilities": ["Protean"],
 				"teraTypes": ["Bug"]
 			}
@@ -2795,6 +2882,12 @@
 				"teraTypes": ["Stellar"]
 			},
 			{
+				"role": "Fast Attacker",
+				"movepool": ["Play Rough", "Chocolate Kiss", "Clash", "Walk the Dog"],
+				"abilities": ["Pride Rally", "Gex Server"],
+				"teraTypes": ["Stellar"]
+			},
+			{
 				"role": "Trump Card Setter",
 				"movepool": ["Trump Card", "Quick Attack", "Goomba Stomp", "Clash"],
 				"abilities": ["Pixilate"],
@@ -2841,7 +2934,13 @@
 		"sets": [
 			{
 				"role": "Setup Sweeper",
-				"movepool": ["Swords Dance", "Brave Bird", "Flare Blitz", "Steel Wing"],
+				"movepool": ["Swords Dance", "Brave Bird", "Flare Blitz", "Roost"],
+				"abilities": ["WRATH OF THE SMOGONBIRD"],
+				"teraTypes": ["Bug"]
+			},
+			{
+				"role": "Fast Bulky Setup",
+				"movepool": ["Bulk Up", "Winged Blade", "Will-o-Wisp", "Roost"],
 				"abilities": ["WRATH OF THE SMOGONBIRD"],
 				"teraTypes": ["Bug"]
 			},
@@ -2874,9 +2973,9 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Wallbreaker",
-				"movepool": ["Hand of Space", "Draco Meteor", "Fire Blast", "Earth Power"],
-				"abilities": ["The Pearl Hand"],
+				"role": "Fast Attacker",
+				"movepool": ["Hand of Space", "Draco Meteor", "Piss on Grave", "Fire Blast", "Walk the Dog"],
+				"abilities": ["The Pearl Hand", "Sour Sipper"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -2892,7 +2991,7 @@
 			},
 			{
 				"role": "Bulky Support",
-				"movepool": ["Knock Off", "Defog", "Encore", "Roost"],
+				"movepool": ["Beak Blast", "Knock Off", "Defog", "Encore", "Roost", "U-Turn"],
 				"abilities": ["Water Absorb"],
 				"teraTypes": ["Bug"]
 			}
@@ -2902,8 +3001,8 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Bulky Support",
-				"movepool": ["Wish", "Spiky Shield", "Zing Zap", "Encore"],
+				"role": "Fast Support",
+				"movepool": ["Wish", "Spiky Shield", "Zing Zap", "Encore", "Anvil Drop", "Nuzzle", "U-Turn"],
 				"abilities": ["Benevolent Blessing"],
 				"teraTypes": ["Bug"]
 			}
@@ -2930,7 +3029,7 @@
 		"level": 80,
 		"sets": [
 			{
-				"role": "Wallbreaker",
+				"role": "Bulky Attacker",
 				"movepool": ["Stanky Leg", "Fishing Minigame", "Knock Off", "Recover"],
 				"abilities": ["Degenerator"],
 				"teraTypes": ["Bug"]
@@ -2959,7 +3058,7 @@
 		"sets": [
 			{
 				"role": "Bulky Attacker",
-				"movepool": ["Boomburst", "Earth Power", "Wario Picross Puzzle 4G", "Snag Phone"],
+				"movepool": ["Boomburst", "Earth Power", "Fiery Dance", "Snag Phone"],
 				"abilities": ["Fruity Bars"],
 				"teraTypes": ["Bug"]
 			},
@@ -3122,20 +3221,14 @@
 		"sets": [
 			{
 				"role": "Bulky Attacker",
-				"movepool": ["Volt Switch", "Just The Birds: The Sequel", "Toxic", "Roost"],
+				"movepool": ["Volt Switch", "Hurricane", "Heat Wave", "Thunderbolt", "Roost"],
 				"abilities": ["just the birds"],
 				"teraTypes": ["Bug"]
 			},
 			{
 				"role": "Bulky Support",
-				"movepool": ["Just The Birds: The Sequel", "U-turn", "Defog", "Roost"],
-				"abilities": ["just the birds"],
-				"teraTypes": ["Bug"]
-			},
-			{
-				"role": "Setup Sweeper",
-				"movepool": ["Agility", "Metal Sound", "Thunderbolt", "Epic Beam"],
-				"abilities": ["just the birds"],
+				"movepool": ["Discharge", "Heat Wave", "U-turn", "Defog", "Roost"],
+				"abilities": ["just the birds", "Static"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -3145,8 +3238,8 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Freeze-Dry", "Thunderbolt", "Fire Blast", "U-turn"],
-				"abilities": ["just the birds"],
+				"movepool": ["Freeze-Dry", "Thunderbolt", "Volt Switch", "Fire Blast", "Hurricane", "Roost", "U-turn"],
+				"abilities": ["just the birds", "Static", "Flame Body"],
 				"teraTypes": ["Bug"]
 			}
 		]
@@ -3201,7 +3294,7 @@
 		"sets": [
 			{
 				"role": "Fast Attacker",
-				"movepool": ["Tera Blast", "Shadow Ball", "Will-O-Wisp", "Taunt"],
+				"movepool": ["Tera Blast", "Shadow Ball", "Will-O-Wisp", "Taunt", "Moonlight", "U-Turn"],
 				"abilities": ["Illusion", "Monster Mash"],
 				"teraTypes": ["Bug"]
 			}
