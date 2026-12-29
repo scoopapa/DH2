@@ -523,7 +523,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	},
 	smoldermlp: {
 		num: -40,
-		name: "Smolder",
+		name: "Smolder-MLP",
 		types: ["Dragon", "Fire"],
 		gender: "F",
 		baseStats: {hp: 63, atk: 104, def: 73, spa: 104, spd: 64, spe: 92},
@@ -565,7 +565,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	},
 	ocellusmlp: {
 		num: -42,
-		name: "Ocellus",
+		name: "Ocellus-MLP",
 		types: ["Bug", "Fairy"],
 		gender: "F",
 		baseStats: {hp: 68, atk: 59, def: 71, spa: 102, spd: 102, spe: 98},
