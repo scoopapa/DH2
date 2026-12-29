@@ -123,7 +123,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
         
 		onStart(pokemon) {
-		this.add('-start', pokemon, 'Seed of Light');
+		this.add('-start', pokemon, 'move: Seed of Light');
 		},
 
 		onNegateImmunity(pokemon, type) {
@@ -140,7 +140,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 
 			onResidualOrder: 8,
 			onResidual(pokemon) {
-				const target = this.getAtSlot(pokemon.volatiles['lightpossession'].sourceSlot);
+				const target = this.getAtSlot(pokemon.volatiles['seedoflight'].sourceSlot);
 				if (!target || target.fainted || target.hp <= 0) {
 					this.debug('Nothing to leech into');
 					return;
@@ -197,7 +197,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"A teardrop fell from the child's dewy eyes, as stars showered from the sky. The world falls into a slumber, trapped in an ecstatic lullaby.\" (Heal 1/6th of your HP and inflict the target with a -1 Defense drop. If user moves before target reduce damage dealt to user by 15% for the turn.)",
 		priority: 0,
-		volatileStatus: 'tokenoffriendship',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Wish", target);
+		},
+
+		onTry(source) {
+        source.addVolatile('tokenoffriendship')
+		},
 		condition: {
            duration: 1,
 
@@ -247,12 +254,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "\"It's a good day! Are you still shy today?\" Restore 2 PP to your move used last turn. Damage is multiplied by 1.25x if the user moves first.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		onTry(pokemon) {
+		onPrepareHit(target, pokemon, move) {
 		if (pokemon.activeMoveActions >= 1) {
         const lastusedmove = pokemon.lastMove.id
 		pokemon.deductPP(lastusedmove, -2)
-		}
-	},
+		};
+
+		this.attrLastMove('[still]');
+		this.add('-anim', pokemon, "Bitter Malice", target);
+		},
 
 		secondary: null,
 		target: "normal",
@@ -268,7 +278,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Restore 3 PP to last move. Apply 2 Bleed.",
 		desc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
 		priority: 0,
-		volatileStatus: 'leanbloodywings',
+		onTry(pokemon) {
+        pokemon.addVolatile('leanbloodywings')
+		},
 		condition: {
         duration: 1,
 		onStart(source, target) {
@@ -278,12 +290,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		
-		onTry(source) {
-        if (source.activeMoveActions >= 1) {
-			const lastusedmove = source.lastMove.id;
-			source.deductPP(lastusedmove, -3);
-		}
+		onPrepareHit(target, pokemon, move) {
+		if (pokemon.activeMoveActions >= 1) {
+        const lastusedmove = pokemon.lastMove.id
+		pokemon.deductPP(lastusedmove, -3)
+		};
+		this.attrLastMove('[still]');
+		this.add('-anim', pokemon, "Multi-Attack", target);
 		},
+
 		secondary: null,
 		target: "normal",
 	},
@@ -305,7 +320,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and infatuate the target.",
 		priority: 0,
-		volatileStatus: 'displayofaffection',
+		onTry(source) {
+        source.addVolatile('displayofaffection');
+		},
+		
 		condition: {
         duration: 1,
 		onBeforeMove(source) {
@@ -314,11 +332,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		
-		onTry(pokemon) {
-        if (pokemon.activeMoveActions >= 1){
-			const lastusedmove = pokemon.lastMove.id
-			pokemon.deductPP(lastusedmove, 2)
-		}
+		onPrepareHit(target, pokemon, move) {
+		if (pokemon.activeMoveActions >= 1) {
+        const lastusedmove = pokemon.lastMove.id
+		pokemon.deductPP(lastusedmove, 2)
+		};
+		this.attrLastMove('[still]');
+		this.add('-anim', pokemon, "Let's Snuggle Forever", target);
 		},
 
 		secondary: {
