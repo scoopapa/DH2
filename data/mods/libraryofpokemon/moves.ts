@@ -119,11 +119,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Upon use, the target will be marked with the (Light Posession) effect.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		volatileStatus: 'lightpossession',
+		volatileStatus: 'seedoflight',
 		condition: {
         
 		onStart(pokemon) {
-		this.add('-start', pokemon, 'Light Possession');
+		this.add('-start', pokemon, 'Seed of Light');
 		},
 
 		onNegateImmunity(pokemon, type) {
@@ -197,7 +197,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"A teardrop fell from the child's dewy eyes, as stars showered from the sky. The world falls into a slumber, trapped in an ecstatic lullaby.\" (Heal 1/6th of your HP and inflict the target with a -1 Defense drop. If user moves before target reduce damage dealt to user by 15% for the turn.)",
 		priority: 0,
-		volatileStatus: 'token',
+		volatileStatus: 'tokenoffriendship',
 		condition: {
            duration: 1,
 
@@ -233,7 +233,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		category: "Physical",
 		basePower: 80,
 		basePowerCallback(pokemon, target, move) {
-        if (this.target.newlySwitched || this.queue.willMove(target)) {
+        if (target.newlySwitched || this.queue.willMove(target)) {
 		this.hint("Shyness boost!")
 		return move.basePower * 1.25;
 		}
@@ -247,9 +247,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "\"It's a good day! Are you still shy today?\" Restore 2 PP to your move used last turn. Damage is multiplied by 1.25x if the user moves first.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-
-		onBeforeMovePriority: 2,
-		onBeforeMove(pokemon) {
+		onTry(pokemon) {
 		if (pokemon.activeMoveActions >= 1) {
         const lastusedmove = pokemon.lastMove.id
 		pokemon.deductPP(lastusedmove, -2)
@@ -267,22 +265,23 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 16,
 		noPPBoosts: true,
-		shortDesc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
+		shortDesc: "Restore 3 PP to last move. Apply 2 Bleed.",
+		desc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
 		priority: 0,
-		volatileStatus: 'lbw',
+		volatileStatus: 'leanbloodywings',
 		condition: {
         duration: 1,
-		onStart(pokemon, target) {
-			this.add('-start', pokemon, "lbw");
-			target.addVolatile('bleed', pokemon);
+		onStart(source, target) {
+			this.add('-start', source, "Lean Bloody Wings");
+			target.addVolatile('bleed', source);
 		},
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		onBeforeMovePriority: 2,
-		onBeforeMove(pokemon) {
-        if (pokemon.activeMoveActions >= 1) {
-			const lastusedmove = pokemon.lastMove.id;
-			pokemon.deductPP(lastusedmove, -3);
+		
+		onTry(source) {
+        if (source.activeMoveActions >= 1) {
+			const lastusedmove = source.lastMove.id;
+			source.deductPP(lastusedmove, -3);
 		}
 		},
 		secondary: null,
@@ -294,7 +293,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		category: "Physical",
 		basePower: 85,
 		basePowerCallback(pokemon, target, move) {
-        if (pokemon.volatiles['affection']) {
+        if (pokemon.volatiles['displayofaffection']) {
         return move.basePower * 1.2;
 		this.hint("DoA boost!")
 		};
@@ -305,17 +304,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		pp: 32,
 		noPPBoosts: true,
 		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and infatuate the target.",
-		priority: -1,
-		volatileStatus: 'affection',
+		priority: 0,
+		volatileStatus: 'displayofaffection',
 		condition: {
         duration: 1,
-		onBeforeMove(pokemon) {
-        this.add('-start', pokemon, 'affection');
+		onBeforeMove(source) {
+        this.add('-start', source, 'Affection');
 		},
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		onBeforeMovePriority: 2,
-		onBeforeMove(pokemon) {
+		
+		onTry(pokemon) {
         if (pokemon.activeMoveActions >= 1){
 			const lastusedmove = pokemon.lastMove.id
 			pokemon.deductPP(lastusedmove, 2)
