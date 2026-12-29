@@ -277,7 +277,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		onBeforeMovePriority: 2,
+		
 		onTry(source) {
         if (source.activeMoveActions >= 1) {
 			const lastusedmove = source.lastMove.id;
