@@ -569,7 +569,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		onTry() {
 			return this.field.isWeather(['hail', 'snowscape', 'permafrost'])
 		},
-		bleakwindstorm: {
+	},
+	bleakwindstorm: {
 		inherit: true
 		onModifyMove(move, pokemon, target) {
 			if (target && ['raindance', 'primordialsea', 'permafrost'].includes(target.effectiveWeather())) {
