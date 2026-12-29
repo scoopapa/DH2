@@ -9,6 +9,7 @@ export const Formats: FormatData[] = [
 		],
 		mod: 'publicdomain',
 		teambuilderFormat: "National Dex",
+		banlist: ['Baton Pass'],
 		ruleset: ['Standard NatDex', 'OHKO Clause', 'Evasion Moves Clause', 'Species Clause', 'Dynamax Clause', 'Data Mod', 'Sleep Clause Mod', 'Terastal Clause', 'Mega Data Mod', 'Z-Move Clause'],
 		onValidateTeam(team, format) {
 			/**@type {{[k: string]: true}}*/
@@ -20,6 +21,12 @@ export const Formats: FormatData[] = [
 					return [set.species + ' is not legal in Public Domain.'];
 				}
 			}
+		},
+		//set akyuu hp to 1 if wonder guard
+		onModifySpecies(species, target, source, effect) {
+			const pokemon = this.dex.deepClone(species);
+			pokemon.maxHP = (this.dex.abilities.get(target.set.ability).id as string) === 'wonderguard' ? 1 : undefined;
+			return pokemon;
 		},
 	}
 ];

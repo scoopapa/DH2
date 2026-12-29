@@ -498,6 +498,7 @@ exports.lastfmkey = '';
  * @type {'ripgrep' | 'fs'}
  */
 exports.chatlogreader = 'fs';
+
 /**
  * permissions and groups:
  *   Each entry in `grouplist` is a seperate group. Some of the members are "special"
@@ -554,39 +555,16 @@ exports.chatlogreader = 'fs';
  *     - game: make games.
  */
  
-exports.serverid = 'dragonheaven';
-exports.servertoken = 'VEFWkJjd5iYd';
- 
 exports.grouplist = [
 	{
-		symbol: '&',
+		symbol: '~',
 		id: "admin",
 		name: "Administrator",
 		inherit: '@',
 		jurisdiction: 'u',
 		globalonly: true,
 
-		console: true,
-		bypassall: true,
-		lockdown: true,
-		promote: '&u',
-		roomowner: true,
-		roombot: true,
-		roommod: true,
-		roomdriver: true,
-		forcewin: true,
-		declare: true,
-		addhtml: true,
-		rangeban: true,
-		makeroom: true,
-		editroom: true,
-		editprivacy: true,
-		potd: true,
-		disableladder: true,
-		gdeclare: true,
-		gamemanagement: true,
-		exportinputlog: true,
-		tournaments: true,
+		root: true,
 	},
 	{
 		symbol: '#',
@@ -626,18 +604,22 @@ exports.grouplist = [
 		id: "mod",
 		name: "Moderator",
 		inherit: '%',
-		jurisdiction: 'u',
+		jurisdiction: '@u',
 
 		globalban: true,
 		ban: true,
 		modchat: 'a',
+		promote: "@u",
 		roomvoice: true,
 		roomwhitelist: true,
 		forcerename: true,
+		editprivacy: true,
+		editroom: true,
 		ip: true,
 		alts: '@u',
 		game: true,
 		tournaments: true,
+		declare: true,
 	},
 	{
 		symbol: '%',
@@ -665,13 +647,6 @@ exports.grouplist = [
 		modchat: true,
 		hiderank: true,
 		tournaments: true,
-	},
-	{
-		symbol: '\u00a7',
-		id: "sectionleader",
-		name: "Section Leader",
-		inherit: '+',
-		jurisdiction: 'u',
 	},
 	{
 		// Bots are ranked below Driver/Mod so that Global Bots can be kept out
@@ -723,18 +698,19 @@ exports.grouplist = [
 		showmedia: true,
 		exportinputlog: true,
 		importinputlog: true,
+		// dh2 shit
 		tournaments: true,
 		minigame: true,
 		tournaments: true,
 		gamemoderation: true,
 	},
-	{
-		symbol: '^',
-		id: "prizewinner",
-		name: "Prize Winner",
-		roomonly: true,
-	},
-	{
+/*	{
+ *		symbol: '^',
+ *		id: "prizewinner",
+ *		name: "Prize Winner",
+ *		roomonly: true,
+ *	},
+ */	{
 		symbol: 'whitelist',
 		id: "whitelist",
 		name: "Whitelist",

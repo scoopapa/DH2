@@ -24,7 +24,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["Grassy Glide", "Aqua Tail", "Coil", "Grassy Terrain"],
+                "movepool": ["Seed Bomb", "Aqua Tail", "Coil", "Grassy Terrain"],
                 "teraTypes": ["Grass"]
             }
         ]
@@ -294,7 +294,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Assurance", "Psychic", "Quick Attack", "Psych Up"],
+                "movepool": ["Crunch", "Psychic", "Quick Attack", "Psych Up"],
                 "teraTypes": ["Psychic"]
             }
         ]
@@ -474,7 +474,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Dive", "Brine", "Ice Fang", "Snowscape"],
+                "movepool": ["Dive", "Surf", "Ice Fang", "Snowscape"],
                 "teraTypes": ["Poison"]
             }
         ]
@@ -514,7 +514,7 @@
         "sets": [
             {
                 "role": "Fast Support",
-                "movepool": ["Magical Leaf", "Dig", "Spiky Shield", "Leech Seed"],
+                "movepool": ["Grass Knot", "Dig", "Spiky Shield", "Leech Seed"],
                 "teraTypes": ["Ghost"]
             }
         ]
@@ -684,7 +684,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Coil", "Thunder Fang", "Body Press", "Dragon Claw"],
+                "movepool": ["Coil", "Thunder Punch", "Body Press", "Dragon Claw"],
                 "teraTypes": ["Steel"]
             }
         ]
@@ -854,7 +854,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Power Gem", "Leer", "Spite", "Assurance"],
+                "movepool": ["Power Gem", "Endure", "Spite", "Assurance"],
                 "teraTypes": ["Steel"]
             }
         ]
@@ -864,7 +864,7 @@
         "sets": [
             {
                 "role": "Bulky Support",
-                "movepool": ["Shed Tail", "Flash Cannon", "Metal Sound", "Headbutt"],
+                "movepool": ["Shed Tail", "Flash Cannon", "Metal Sound", "Earthquake"],
                 "teraTypes": ["Fire"]
             }
         ]
@@ -984,7 +984,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Smack Down", "Trailblaze", "Double-Edge", "Ice Punch"],
+                "movepool": ["Rock Slide", "Trailblaze", "Double-Edge", "Ice Punch"],
                 "teraTypes": ["Flying"]
             }
         ]
@@ -1034,7 +1034,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Solar Beam", "Acrobatics", "Spark", "Nuzzle"],
+                "movepool": ["Solar Beam", "Acrobatics", "Wild Charge", "Nuzzle"],
                 "teraTypes": ["Poison"]
             }
         ]
@@ -1084,7 +1084,7 @@
         "sets": [
             {
                 "role": "Fast Support",
-                "movepool": ["Ice Punch", "Metal Claw", "Aurora Veil", "Snowscape"],
+                "movepool": ["Ice Punch", "Iron Tail", "Aurora Veil", "Snowscape"],
                 "teraTypes": ["Ice"]
             }
         ]
@@ -1134,7 +1134,7 @@
         "sets": [
             {
                 "role": "AV Pivot",
-                "movepool": ["Payback", "Earth Power", "Night Shade", "Dragon Pulse"],
+                "movepool": ["Payback", "Bulldoze", "Night Shade", "Dragon Pulse"],
                 "teraTypes": ["Dark"]
             }
         ]
@@ -1194,7 +1194,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Psybeam", "Recover", "Snarl", "Synchronoise"],
+                "movepool": ["Extrasensory", "Recover", "Snarl", "Synchronoise"],
                 "teraTypes": ["Poison"]
             }
         ]
@@ -1264,7 +1264,7 @@
         "sets": [
             {
                 "role": "Fast Support",
-                "movepool": ["Night Shade", "Dragon Tail", "Take Down", "Disable"],
+                "movepool": ["Night Shade", "Breaking Swipe", "Surf", "Disable"],
                 "teraTypes": ["Ice"]
             }
         ]
@@ -1274,7 +1274,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Gravity", "Mega Kick", "Stomping Tantrum", "Thunder Punch"],
+                "movepool": ["Gravity", "Mega Kick", "Stomping Tantrum", "Throat Chop"],
                 "teraTypes": ["Ground"]
             }
         ]
@@ -1364,7 +1364,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Mud Sport", "Bubble Beam", "Snarl", "Sludge Bomb"],
+                "movepool": ["Mud Sport", "Bubble Beam", "Dark Pulse", "Sludge Bomb"],
                 "teraTypes": ["Poison"]
             }
         ]
@@ -1604,7 +1604,7 @@
         "sets": [
             {
                 "role": "AV Pivot",
-                "movepool": ["Rage", "Headbutt", "Zen Headbutt", "Iron Head"],
+                "movepool": ["Rage", "Head Charge", "Zen Headbutt", "Iron Head"],
                 "teraTypes": ["Stellar"]
             }
         ]
@@ -1754,7 +1754,7 @@
         "sets": [
             {
                 "role": "Wallbreaker",
-                "movepool": ["Tera Blast", "U-turn", "Poison Fang", "Signal Beam"],
+                "movepool": ["Tera Blast", "U-turn", "Venoshock", "Signal Beam"],
                 "teraTypes": ["Dragon"]
             }
         ]
@@ -1805,7 +1805,7 @@
             {
                 "role": "Bulky Attacker",
                 "movepool": ["Sunny Day", "King's Shield", "Solar Blade", "Shadow Ball"],
-                "teraTypes": ["Ground"]
+                "teraTypes": ["Dragon"]
             }
         ]
     },
@@ -1844,7 +1844,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Memento", "Lunge", "Dragon Pulse", "Water Pulse"],
+                "movepool": ["Memento", "Hyper Beam", "Dragon Pulse", "Muddy Water"],
                 "teraTypes": ["Ground"]
             }
         ]
@@ -1944,7 +1944,7 @@
         "sets": [
             {
                 "role": "Fast Attacker",
-                "movepool": ["Power Trick", "Bulldoze", "Thunder Fang", "Aerial Ace"],
+                "movepool": ["Power Trick", "Bulldoze", "Crabhammer", "Aerial Ace"],
                 "teraTypes": ["Water"]
             }
         ]
@@ -2104,7 +2104,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Swift", "Shock Wave", "Skull Bash", "Recycle"],
+                "movepool": ["Swift", "Discharge", "Skull Bash", "Recycle"],
                 "teraTypes": ["Electric"]
             }
         ]
@@ -2124,7 +2124,7 @@
         "sets": [
             {
                 "role": "Fast Support",
-                "movepool": ["Horn Leech", "Smart Strike", "Baton Pass", "Worry Seed"],
+                "movepool": ["Horn Leech", "Retaliate", "Baton Pass", "Worry Seed"],
                 "teraTypes": ["Water"]
             }
         ]
@@ -2154,7 +2154,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Rock Blast", "Iron Defense", "Shadow Claw", "Rock Climb"],
+                "movepool": ["Rock Blast", "Iron Defense", "Shadow Claw", "Psychic Fangs"],
                 "teraTypes": ["Dragon"]
             }
         ]
@@ -2244,7 +2244,7 @@
         "sets": [
             {
                 "role": "Bulky Attacker",
-                "movepool": ["Anchor Shot", "Grassy Glide", "Brine", "Steel Roller"],
+                "movepool": ["Anchor Shot", "Giga Drain", "Brine", "Steel Roller"],
                 "teraTypes": ["Dragon"]
             }
         ]

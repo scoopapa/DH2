@@ -1,56 +1,168 @@
-export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
+// @ts-expect-error resolved on build
+export const FormatsData: {[speciesid: IDEntry]: ModdedSpeciesFormatsData} = {
 	garchomp: {
-		tier: "Random",
+		tier: "Head",
 	},
 	slitherwing: {
-		tier: "Random",
+		tier: "Head",
 	},
 	slowking: {
-		tier: "Random",
+		tier: "Head",
 	},
 	cobalion: {
-		tier: "Random",
+		tier: "Head",
 	},
 	keldeo: {
-		tier: "Random",
+		tier: "Head",
 	},
 	tsareena: {
-		tier: "Random",
+		tier: "Head",
 	},
 	zapdos: {
-		tier: "Random",
+		tier: "Head",
 	},
 	landorustherian: {
-		tier: "Random",
+		tier: "Head",
 	},
 	ironjugulis: {
-		tier: "Random",
+		tier: "Head",
 	},
 	sinistcha: {
-		tier: "Random",
+		tier: "Head",
 	},
 	azumarill: {
-		tier: "Random",
+		tier: "Head",
 	},
 	revavroom: {
-		tier: "Random",
+		tier: "Head",
 	},
 	heatran: {
-		tier: "Random",
+		tier: "Head",
 	},
 	indeedee: {
-		tier: "Random",
+		tier: "Head",
 	},
 	weavile: {
-		tier: "Random",
+		tier: "Head",
 	},
 	fezandipiti: {
-		tier: "Random",
+		tier: "Head",
 	},
 	skarmory: {
-		tier: "Random",
+		tier: "Head",
 	},
 	clefable: {
-		tier: "Random",
+		tier: "Head",
 	},
+	ogerpon: {
+		tier: "Head",
+	},
+	pecharunt: {
+		tier: "Head",
+	},
+	moltres: {
+		tier: "Head",
+	},
+	arcaninehisui: {
+		tier: "Head",
+	},
+	ironboulder: {
+		tier: "Head",
+	},
+	tinglu: {
+		tier: "Head",
+	},
+	dondozo: {
+		tier: "Head",
+	},
+	hoopaunbound: {
+		tier: "Head",
+	},
+	kingambit: {
+		tier: "Head",
+	},
+	quaquaval: {
+		tier: "Head",
+	},
+	corviknight: {
+		tier: "Head",
+	},
+	brambleghast: {
+		tier: "Head",
+	},
+	hatterene: {
+		tier: "Head",
+	},
+	cyclizar: {
+		tier: "Head",
+	},
+	excadrill: {
+		tier: "Head",
+	},
+	hippowdon: {
+		tier: "Head",
+	},
+	primarina: {
+		tier: "Head",
+	},
+	cinderace: {
+		tier: "Head",
+	},
+	empoleon: {
+		tier: "Head",
+	},
+	dudunsparce: {
+		tier: "Head",
+	},
+	scizor: {
+		tier: "Head",
+	},
+	mew: {
+		tier: "Head",
+	},
+	rhyperior: {
+		tier: "Head",
+	},
+	munkidori: {
+		tier: "Head",
+	},
+	rotommow: {
+		tier: "Head",
+	},
+	latias: {
+		tier: "Head",
+	},
+	pawmot: {
+		tier: "Head",
+	},
+	mabosstiff: {
+		tier: "Head",
+	},
+	toxapex: {
+		tier: "Head",
+	},
+	hydrapple: {
+		tier: "Head",
+	},
+	tentacruel: {
+		tier: "Head",
+	},
+	pelipper: {
+		tier: "Head",
+	},
+	rillaboom: {
+		tier: "Head",
+	},
+	alomomola: {
+		tier: "Head",
+	},
+   reuniclus: {
+      tier: "Head",
+   },
+	lokix: {
+      tier: "Head",
+   },
+	dragapult: {
+      tier: "Head",
+   },
 };

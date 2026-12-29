@@ -16,11 +16,11 @@ export const Formats: FormatData[] = [
 		],
 		mod: 'MOD FOLDER NAME HERE',
 		ruleset: [ Use names (not ids) from data/rulesets.ts and your mod's rulesets.ts files. Additionally, by putting in the name of another format, you can inherit all rules and bans of that format. ],
-		banlist: [ Use names (not ids) to ban Mons, moves, etc. here. Can use 'All Pokemon' or similar to blanket ban. 
+		banlist: [ Use names (not ids) to ban Mons, moves, etc. here. Can use 'All Pokemon' or similar to blanket ban.
 		For a Pokemon with multiple formes, putting just the name bans them all. Use the '-Base' suffix to ban only the base forme. ],
 		unbanlist: [ Specific unbans if using 'All Pokemon', etc., or if unbanning from an inherited ruleset. ],
 		gameType: 'doubles/triples/free-for-all' //Only include this line to choose the type of battle
-		teambuilderFormat: 'Uber/National Dex', //Only include this line to have the teambuilder include Ubers/Nonstandard stuff, respectively 
+		teambuilderFormat: 'Uber/National Dex', //Only include this line to have the teambuilder include Ubers/Nonstandard stuff, respectively
 		team: 'random', //Only include this line to declare a Random Battle format, which has extra steps
 	},
 ];
@@ -31,34 +31,40 @@ After that, find the right section within the formats list that describes your m
 
 // Imports
 import { Formats as Abilitypos                  } from '../data/mods/abilitypos/formats';
-import { Formats as AGoldenExperience           } from '../data/mods/agoldenexperience/formats';
 import { Formats as Alternatium                 } from '../data/mods/alternatium/formats';
 import { Formats as AlternatiumEX               } from '../data/mods/alternatiumex/formats';
+import { Formats as NationalDexExpanded			} from '../data/mods/natdexexpanded/formats';
 import { Formats as BackToSinnoh                } from '../data/mods/backtosinnoh/formats';
 import { Formats as Balls                       } from '../data/mods/balls/formats';
 import { Formats as BanHammersC3                } from '../data/mods/banhammersc3/formats';
 import { Formats as Beaftopia                   } from '../data/mods/beaftopia/formats';
 import { Formats as BearticPhone                } from '../data/mods/bearticphone/formats';
+import { Formats as BetterHackmons              } from '../data/mods/betterhackmons/formats';
 import { Formats as BlackMarket                 } from '../data/mods/blackmarket/formats';
 import { Formats as BlankCanvas                 } from '../data/mods/blankcanvas/formats';
+import { Formats as BoboliefFakemon             } from '../data/mods/bobolieffakemon/formats';
 import { Formats as BookOfEnigmas               } from '../data/mods/bookofenigmas/formats';
+import { Formats as BreathOfTheMons               } from '../data/mods/breathofthemons/formats';
 import { Formats as BreedingVariants            } from '../data/mods/breedingvariants/formats';
 import { Formats as BreedingVariantsNatDex      } from '../data/mods/breedingvariantsnatdex/formats';
 import { Formats as BustAMove                   } from '../data/mods/bustamove/formats';
 import { Formats as CCaPM2022                   } from '../data/mods/ccapm2022/formats';
 import { Formats as CCaPM2024                   } from '../data/mods/ccapm2024/formats';
+import { Formats as CCEX              			} from '../data/mods/ccex/formats';
 import { Formats as ChatBats                    } from '../data/mods/chatbats/formats';
 import { Formats as ClubmonsRequiem             } from '../data/mods/clubmonsrequiem/formats';
 import { Formats as CommunityUsed2              } from '../data/mods/communityused2/formats';
-import { Formats as ConquestDex                 } from '../data/mods/conquestdex/formats';
 import { Formats as CleanSlateMicro2            } from '../data/mods/csm2/formats';
 import { Formats as DeadCells                   } from '../data/mods/deadcells/formats';
+import { Formats as Deltamon					} from '../data/mods/deltamon/formats';
 import { Formats as DenseAF                     } from '../data/mods/denseaf/formats';
 import { Formats as DLCmons                     } from '../data/mods/dlcmons/formats';
 import { Formats as Dollhouse                   } from '../data/mods/dollhouse/formats';
+import { Formats as DontGambleWithGiratina      } from '../data/mods/dontgamblewithgiratina/formats';
 import { Formats as FusionEvolutionDondozo      } from '../data/mods/dondozo/formats';
+import { Formats as Geekssandbox      } from '../data/mods/geekssandbox/formats';
 import { Formats as DoNotUse                    } from '../data/mods/donotuse/formats';
-import { Formats as DoNotUsetPMtM               } from '../data/mods/donotusetmptm/formats';
+// import { Formats as DoNotUsetPMtM               } from '../data/mods/donotusetmptm/formats';
 import { Formats as DoNotUseUU                  } from '../data/mods/donotuseuu/formats';
 import { Formats as DoNotUseVGC                 } from '../data/mods/donotusevgc/formats';
 import { Formats as DoNotUseRandoms             } from '../data/mods/donotuse/formats';
@@ -77,6 +83,7 @@ import { Formats as FusionEvoCorruptCouncil     } from '../data/mods/fecc/format
 import { Formats as ForgottenMons               } from '../data/mods/forgottenmons/formats';
 import { Formats as FurfrOU                     } from '../data/mods/furfrou/formats';
 import { Formats as Blindsided                  } from '../data/mods/g9blindsided/formats';
+import { Formats as GamenightCAP                } from '../data/mods/gamenightcap/formats';
 import { Formats as gen9Duomod                  } from '../data/mods/g9duomod/formats';
 import { Formats as gen1Azure                   } from '../data/mods/gen1azure/formats';
 import { Formats as gen1BacktothePast           } from '../data/mods/gen1backtothepast/formats';
@@ -112,9 +119,9 @@ import { Formats as gen533Valuemons             } from '../data/mods/gen5valuemo
 import { Formats as gen6MegasRevisited          } from '../data/mods/gen6megasrevisited/formats';
 import { Formats as gen6MixAndMegasRevisited    } from '../data/mods/gen6mixandmegasrevisited/formats';
 import { Formats as gen8FusionEvolution         } from '../data/mods/gen8feuu/formats';
-import { Formats as gen8HaxMeters               } from '../data/mods/gen8haxmeters/formats';
 import { Formats as gen8Lucklessplay            } from '../data/mods/gen8lucklessplay/formats';
 import { Formats as gen8MaxMeter                } from '../data/mods/gen8maxmeter/formats';
+import { Formats as gen9CAP2                    } from '../data/mods/cap2/formats';
 import { Formats as gen9CrossoverChaos          } from '../data/mods/gen9crossoverchaos/formats';
 import { Formats as gen9CrossoverChaosC         } from '../data/mods/gen9crossoverchaosc/formats';
 import { Formats as gen9EvolutionProject        } from '../data/mods/gen9evolutionproject/formats';
@@ -123,7 +130,6 @@ import { Formats as gen9FusionEvolutionR        } from '../data/mods/gen9ferestr
 import { Formats as gen9FusionEvolutionVGC      } from '../data/mods/gen9fevgc/formats';
 import { Formats as gen9Multiverse              } from '../data/mods/gen9multiverse/formats';
 //import { Formats as gen9SSB                     } from '../data/mods/gen9ssb/formats';
-import { Formats as gen9Strong                  } from '../data/mods/gen9strong/formats';
 import { Formats as gen9Ubermons                } from '../data/mods/gen9ubermons/formats';
 import { Formats as VaporeMons                  } from '../data/mods/gen9vaporemons/formats';
 import { Formats as gen9VGC20XX                 } from '../data/mods/gen9vgc20xx/formats';
@@ -146,42 +152,51 @@ import { Formats as JolteMons                   } from '../data/mods/joltemons/f
 import { Formats as KaensDex                    } from '../data/mods/kaensdex/formats';
 import { Formats as FakemonKitchen              } from '../data/mods/kitchen/formats';
 //import { Formats as LegendsHoopa                } from '../data/mods/legendshoopa/formats';
-//import { Formats as LetsGo                      } from '../data/mods/letsgo/formats';
+//import { Formats as LetsGo                    } from '../data/mods/letsgo/formats';
+import { Formats as LibraryofPokemon            } from '../data/mods/libraryofpokemon/formats';
 import { Formats as LittleColosseum             } from '../data/mods/littlecolosseum/formats';
 //import { Formats as Littleestcup                } from '../data/mods/littleestcup/formats';
 import { Formats as LittlestCup                 } from '../data/mods/littlestcup/formats';
 import { Formats as Lovelymod                   } from '../data/mods/lovelymod/formats';
 import { Formats as LucklessPlay                } from '../data/mods/lucklessplay/formats';
 //import { Formats as LukeMod                     } from '../data/mods/lukemod/formats';
+import { Formats as MegasForAllChampions          } from '../data/mods/m4achampions/formats';
 import { Formats as gen9MegasForAll             } from '../data/mods/m4ag9/formats';
-import { Formats as MegasForAllKalos            } from '../data/mods/m4akalos/formats';
 import { Formats as MegasForAllPaldea           } from '../data/mods/m4apaldea/formats';
 //import { Formats as MegasForAllSandbox          } from '../data/mods/m4asandbox/formats';
 import { Formats as gen8MegasForAllv6           } from '../data/mods/m4av6/formats';
 import { Formats as Maadowr                     } from '../data/mods/maadowr/formats';
 import { Formats as MaadowrLostZone             } from '../data/mods/maadowrlostzone/formats';
+import { Formats as Macrometa                   } from '../data/mods/macrometa/formats';
 import { Formats as Masquerade                  } from '../data/mods/masquerade/formats';
 import { Formats as MegaMania                   } from '../data/mods/megamania/formats';
+import { Formats as MegaRevolution              } from '../data/mods/megarevolution/formats';
 import { Formats as MetaMons                    } from '../data/mods/metamons/formats';
 import { Formats as MixAndMega                  } from '../data/mods/mixandmega/formats';
 import { Formats as MixAndMegaBalls             } from '../data/mods/mixandmegaballs/formats';
 import { Formats as MixAndMegasForAll           } from '../data/mods/mixandmegasforall/formats';
 import { Formats as MicrometaMafia2             } from '../data/mods/mmm2/formats';
 import { Formats as MicrometaMafia3             } from '../data/mods/mmm3/formats';
+import { Formats as MicrometaMafia4             } from '../data/mods/mmm4/formats';
 import { Formats as ModernGen1                  } from '../data/mods/moderngen1/formats';
 import { Formats as ModernGen2                  } from '../data/mods/moderngen2/formats';
 import { Formats as ModernGen2Birds             } from '../data/mods/moderngen2birds/formats';
 import { Formats as ModernGen3                  } from '../data/mods/moderngen3/formats';
 import { Formats as ModernGen4                  } from '../data/mods/moderngen4/formats';
+import { Formats as MonotypeOrigins             } from '../data/mods/monotypeorigins/formats';
 import { Formats as MonsterHunter               } from '../data/mods/monsterhunter/formats';
+import { Formats as MoonMons                   } from '../data/mods/moonmons/formats';
 import { Formats as PokemonThrone               } from '../data/mods/pokemonthrone/formats';
 import { Formats as MoreBalancedHackmons        } from '../data/mods/morebalancedhackmons/formats';
 import { Formats as NaturalSelection            } from '../data/mods/naturalselection/formats';
 import { Formats as NotMyType                   } from '../data/mods/notmytype/formats';
-import { Formats as NukeButtons                 } from '../data/mods/nukebuttons/formats';
+import { Formats as OneBuffOneChance                } from '../data/mods/onebuffonechance/formats';
+import { Formats as OneStepFurther                } from '../data/mods/onestepfurther/formats';
 import { Formats as OUTheorymons                } from '../data/mods/outheorymons/formats';
+import { Formats as Pacifistmons                  } from '../data/mods/pacifistmons/formats';
 import { Formats as Paleomons                   } from '../data/mods/paleomons/formats';
 import { Formats as Patratdex                   } from '../data/mods/patratdex/formats';
+import { Formats as PledgeDoubles                 } from '../data/mods/pledgemons/formats';
 import { Formats as PLZA                        } from '../data/mods/plza/formats';
 //import { Formats as Pokebilities                } from '../data/mods/pokebilities/formats';
 //import { Formats as PokebilitiesBanhammers      } from '../data/mods/pokebilitiesbanhammers/formats';
@@ -192,6 +207,8 @@ import { Formats as PonymonShowdown             } from '../data/mods/ponymonshow
 import { Formats as PublicDomain                } from '../data/mods/publicdomain/formats';
 import { Formats as RandomTandem                } from '../data/mods/randomtandem/formats';
 import { Formats as ReGeneration                } from '../data/mods/regeneration/formats';
+import { Formats as ResetMons                   } from '../data/mods/resetmons/formats';
+import { Formats as RobotMasters                 } from '../data/mods/robotmasters/formats';
 import { Formats as RegionalEvolutions          } from '../data/mods/regionalevolutions/formats';
 import { Formats as Restrictions                } from '../data/mods/restrictions/formats';
 import { Formats as ReturnToOrreTercera         } from '../data/mods/returntoorretercera/formats';
@@ -199,9 +216,11 @@ import { Formats as RockBottom                  } from '../data/mods/rockbottom/
 import { Formats as Roulettemons                } from '../data/mods/roulettemons/formats';
 import { Formats as Roulettemons2               } from '../data/mods/roulettemons2/formats';
 import { Formats as Roulettemons2Ubers          } from '../data/mods/roulettemons2/formats';
+import { Formats as Rpgmod                      } from '../data/mods/rpgmod/formats';
 import { Formats as Scootopia                   } from '../data/mods/scootopia/formats';
 import { Formats as ScootopiaV4                 } from '../data/mods/scootopiav4/formats';
 import { Formats as SecretSanta                 } from '../data/mods/secretsanta/formats';
+import { Formats as SecretSantav2                 } from '../data/mods/secretsantav2/formats';
 import { Formats as SetInStone                  } from '../data/mods/setinstone/formats';
 //import { Formats as SharedPower                 } from '../data/mods/sharedpower/formats';
 import { Formats as SharedPowerIronFist         } from '../data/mods/sharedpowerironfist/formats';
@@ -217,6 +236,7 @@ import { Formats as SpookyMod                   } from '../data/mods/spookymod/f
 //import { Formats as Stadium                     } from '../data/mods/stadium/formats';
 import { Formats as StadiumYB                   } from '../data/mods/stadiumyb/formats';
 import { Formats as Stereotypes                 } from '../data/mods/stereotypes/formats';
+import { Formats as SU                 			} from '../data/mods/subzeroused/formats';
 import { Formats as SuperSmashOMs               } from '../data/mods/supersmashoms/formats';
 //import { Formats as SuperTypesOU                } from '../data/mods/supertypesou/formats';
 //import { Formats as SylveMonsTest               } from '../data/mods/sylvemonstest/formats';
@@ -225,7 +245,6 @@ import { Formats as TeraForming                 } from '../data/mods/teraforming
 import { Formats as TeraMax                     } from '../data/mods/teramax/formats';
 import { Formats as Terrariamons                } from '../data/mods/terrariamons/formats';
 import { Formats as The331TypeChart             } from '../data/mods/the331typechartg9/formats';
-import { Formats as TheBore                     } from '../data/mods/thebore/formats';
 import { Formats as TierSovereign               } from '../data/mods/tiersovereign/formats';
 import { Formats as Touhou                      } from '../data/mods/toho/formats';
 import { Formats as TPDP                        } from '../data/mods/tpdp/formats';
@@ -233,6 +252,8 @@ import { Formats as TradingPost                 } from '../data/mods/tradingpost
 import { Formats as TrainerSupport              } from '../data/mods/trainersupport/formats';
 import { Formats as TripleThreat                } from '../data/mods/triplethreat/formats';
 import { Formats as TwoStepMonsV3               } from '../data/mods/twostepmonsv3/formats';
+import { Formats as UmbreMons                   } from '../data/mods/umbremons/formats';
+import { Formats as Underdogs                   } from '../data/mods/underdogs/formats';
 import { Formats as UpsideDown                  } from '../data/mods/upsidedown/formats';
 import { Formats as WeatherWar                  } from '../data/mods/weatherwar/formats';
 import { Formats as Weedmons                    } from '../data/mods/weedmons/formats';
@@ -240,8 +261,11 @@ import { Formats as WhiteTusk                   } from '../data/mods/whitetusk/f
 import { Formats as Woomod                      } from '../data/mods/woomod/formats';
 import { Formats as Worldbuilding               } from '../data/mods/worldbuilding/formats';
 //import { Formats as YayaMons                    } from '../data/mods/yayamons/formats';
+import { Formats as Yokaimons                   } from '../data/mods/yokaimons/formats';
+import { Formats as ZAOU						} from '../data/mods/gen9legendsou/formats';
+import { Formats as NatDexZa					} from '../data/mods/natdexza/formats';
 
-export const Formats: FormatList = [
+export const Formats: import('../sim/dex-formats').FormatList = [
 	///////////////////////////////////////////////////////////////
 	///////////////////// Gen 9 Pet Mods //////////////////////////
 	///////////////////////////////////////////////////////////////
@@ -255,6 +279,7 @@ export const Formats: FormatList = [
 	...gen1BacktothePast,
 	...BanHammersC3,
 	...BearticPhone,
+	...BetterHackmons,
 	...BlankCanvas,
 	...Blindsided,
 	...gen1Burgundy,
@@ -263,9 +288,10 @@ export const Formats: FormatList = [
 	...CCaPM2024,
 	...CleanSlateMicro2,
 	...gen9CrossoverChaosC,
+	...CCEX,
 	...DLCmons,
 	...Dollhouse,
-	...DoNotUsetPMtM,
+	//...DoNotUsetPMtM,
 	...EbbAndFlow,
 	...EliminationWar,
 	...Eramons,
@@ -284,7 +310,10 @@ export const Formats: FormatList = [
 	...SharedPowerIronFist,
 	...Ironmons,
 	...LittleColosseum,
+	...Macrometa,
 	...Masquerade,
+	...MegaRevolution,
+	...MegasForAllChampions,
 	...MegasForAllPaldea,
 	...gen9MegasForAll,
 	...gen8MegasForAllv6,
@@ -292,11 +321,13 @@ export const Formats: FormatList = [
 	...MetaMons,
 	...MicrometaMafia2,
 	...MicrometaMafia3,
+	...MicrometaMafia4,
 	...MoreBalancedHackmons,
 	...gen9Multiverse,
 	...NaturalSelection,
 	...GenNext,
 	...NotMyType,
+	...OneBuffOneChance,
 	...OUTheorymons,
 	...Paleomons,
 	...PokeTypos,
@@ -305,9 +336,11 @@ export const Formats: FormatList = [
 	...gen1RBYCAP,
 	...ReGeneration,
 	...RegionalEvolutions,
+	...ResetMons,
 	...ReturnToOrreTercera,
 	...Roulettemons2,
 	...SecretSanta,
+	...SecretSantav2,
 	...SetInStone,
 	...gen3ShadowColosseum,
 	...SixBySix,
@@ -322,10 +355,13 @@ export const Formats: FormatList = [
 	...TripleThreat,
 	...TwoStepMonsV3,
 	...gen9Ubermons,
+	...UmbreMons,
 	...VaporeMons,
 	...Worldbuilding,
 	...gen9VGC20XX,
-	
+	...ZAOU,
+	...NatDexZa,
+
 	///////////////////////////////////////////////////////////////
 	///////////////////// Gen 8 Pet Mods //////////////////////////
 	///////////////////////////////////////////////////////////////
@@ -343,7 +379,6 @@ export const Formats: FormatList = [
 	...gen8FusionEvolution,
 	...gen1FutureProofing,
 	...JolteMons,
-	...MegasForAllKalos,
 	...Restrictions,
 	...SignatureRestrictions,
 	...Stereotypes,
@@ -356,7 +391,6 @@ export const Formats: FormatList = [
 		column: 2,
 	},
 	...gen533Valuemons,
-	...AGoldenExperience,
     //...gen3AdvPlus,
 	...gen3AdvDeluxe,
 	...gen3Tradebacks,
@@ -364,14 +398,16 @@ export const Formats: FormatList = [
 	...Balls,
 	//...BareBones
   ...Beaftopia,
+	...BreathOfTheMons,
 	...gen5BestWishesYoshiblaze,
 	...ChatBats,
 	...ClubmonsRequiem,
 	...CommunityUsed2,
-	...ConquestDex,
 	...gen2CrystalLegacy,
   ...DeadCells,
+	...Deltamon,
 	...DenseAF,
+	...DontGambleWithGiratina,
 	//...DexReversal,
 	...DoNotUse,
 	...DoubleTrouble,
@@ -381,11 +417,13 @@ export const Formats: FormatList = [
 	...ForgottenMons,
 	...FusionEvoCorruptCouncil,
 	...FusionEvolutionDondozo,
+	...Geekssandbox,
+	...GamenightCAP,
 	...gen9FusionEvolutionVGC,
 	//...gen1Glitch,
 	...gen2GSCDoubles,
-	...gen8HaxMeters,
-	//...gen3Hoennification, 
+	...HaxMeters,
+	//...gen3Hoennification,
 	//...iforgor,
 	...gen1JohtoMons,
 	...gen2JohtoExpansionPack,
@@ -393,25 +431,32 @@ export const Formats: FormatList = [
 	...gen1JumpStarted,
 	...KaensDex,
 	...gen1KantoExpansionPack,
+	...BoboliefFakemon,
+	...LibraryofPokemon,
 	...Lovelymod,
 	...LucklessPlay,
 	...Maadowr,
 	...MaadowrLostZone,
-	...MegaMania,
+	//...MegaMania,
 	...gen1Metronome,
-	...NukeButtons,
+	...MoonMons,
+	...NationalDexExpanded,
 	...Solopet,
+	...MonotypeOrigins,
+	...OneStepFurther,
 	...gen1Moonside,
-	...TheBore,
+	...Pacifistmons,
 	...Patratdex,
+	...PledgeDoubles,
 	...PokemoNorthSouthEastWest,
 	...Tamagotchi,
 	...PonymonShowdown,
-	...gen9Strong,
 	...Pokemorty,
 	...gen1Recolored,
+	...RobotMasters,
 	...RockBottom,
 	//...RoulettemonsSolomod,
+	...Rpgmod,
 	...Scootopia,
 	...ScootopiaV4,
 	...Shinymons,
@@ -424,12 +469,14 @@ export const Formats: FormatList = [
 	...The331TypeChart,
 	...Touhou,
 	...gen1TradebacksExpanded,
+	...Underdogs,
 	...UpsideDown,
 	...gen1VioletVersion,
 	...WeatherWar,
 	...Weedmons,
 	...Woomod,
 	//...YayaMons
+	...Yokaimons,
 
 	/*{
 		section: "Randbats",
@@ -450,7 +497,7 @@ export const Formats: FormatList = [
 	//...CrossoverChaos,
 	...gen3UUHoennGaiden,
 	...gen6MixAndMegasRevisited,
-	
+
 	///////////////////////////////////////////////////////////////
 	////////////////// Monster Hunter Solomod /////////////////////
 	///////////////////////////////////////////////////////////////
@@ -469,7 +516,7 @@ export const Formats: FormatList = [
 	...ModernGen2Birds,
 	...ModernGen3,
 	...ModernGen4,
-	
+
 	/*{
 		section: "ROPMM Formats",
 		column: 3,
@@ -487,8 +534,10 @@ export const Formats: FormatList = [
 	...FurfrOU,
 	...LittlestCup,
 	...PLZA,
+	...SU,
 	...TPDP,
 	...WhiteTusk,
+	...gen9CAP2,
 	
 	{
 		section: "Sample Teams Random Battles",

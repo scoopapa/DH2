@@ -344,8 +344,8 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		rating: 3,
 		shortDesc: "Restores 1/3 max HP when at 1/2 max HP or less once, -1 Spe vs. Knock Off.",
 		onUpdate(pokemon) {
-			if (pokemon.hp <= pokemon.maxhp / 3) {
-				if (this.runEvent('TryHeal', pokemon, null, this.effect, pokemon.baseMaxhp / 2) && pokemon.useItem()) {
+			if (pokemon.hp <= pokemon.maxhp / 2) {
+				if (this.runEvent('TryHeal', pokemon, null, this.effect, pokemon.baseMaxhp / 3) && pokemon.useItem()) {
 					this.heal(pokemon.baseMaxhp / 3);
 				}
 			}
@@ -507,11 +507,11 @@ export const Items: { [k: string]: ModdedItemData; } = {
 			if ((source.isAlly(dazzlingHolder) || move.target === 'all') && move.priority > 0.1) {
 				this.attrLastMove('[still]');
 				this.add('cant', dazzlingHolder, 'item: Speeding Ticket', move, '[of] ' + source);
-				target.switchFlag = true;
+				target.forceSwitchFlag = true;
 				if (source.useItem()) {
-					source.switchFlag = false;
+					source.forceSwitchFlag = false;
 				} else {
-					target.switchFlag = false;
+					target.forceSwitchFlag = false;
 				}
 				return false;
 			}
@@ -570,7 +570,6 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		// airborneness implemented in sim/pokemon.js:Pokemon#isGrounded
 		onDamagingHit(damage, target, source, move) {
 			this.add('-enditem', target, 'Air Balloon');
-			this.boost({ spa: 1 });
 			target.item = '';
 			target.itemState = { id: '', target };
 			this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('airballoon'));
@@ -579,20 +578,20 @@ export const Items: { [k: string]: ModdedItemData; } = {
 			this.debug('effect: ' + effect.id);
 			if (effect.effectType === 'Move') {
 				this.add('-enditem', target, 'Air Balloon');
-				this.boost({ spa: 1 });
 				target.item = '';
 				target.itemState = { id: '', target };
 				this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('airballoon'));
 			}
 		},
 		rating: 3,
-		shortDesc: "Holder is immune to Ground-type attacks. Once popped: +1 SpA.",
+		shortDesc: "Holder is immune to Ground-type attacks until popped.",
 	},
 	absorbbulb: {
 		inherit: true,
 		onStart(target) {
 			if (!target.ignoringItem()) {
 				this.add('-item', target, 'Absorb Bulb');
+				this.add('-message', `${target.name} is holding an Absorb Bulb!`);
 			}
 		},
 		onTryHit(target, source, move){
@@ -603,18 +602,19 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.add('-enditem', target, 'Absorb Bulb');
-			this.boost({ spa: 1 });
 			target.item = '';
 			target.itemState = { id: '', target };
+			this.add('-message', `${target.name}'s Absorb Bulb broke!`);
 			this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('absorbbulb'));
+			
 		},
 		onAfterSubDamage(damage, target, source, effect) {
 			this.debug('effect: ' + effect.id);
 			if (effect.effectType === 'Move') {
 				this.add('-enditem', target, 'Absorb Bulb');
-				this.boost({ atk: 1 });
 				target.item = '';
 				target.itemState = { id: '', target };
+				this.add('-message', `${target.name}'s Absorb Bulb broke!`);
 				this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('absorbbulb'));
 			}
 		},
@@ -625,13 +625,14 @@ export const Items: { [k: string]: ModdedItemData; } = {
 //			}
 //		},
 		rating: 3,
-		shortDesc: "Holder is immune to Water-type attacks. Once popped: +1 SpA.",
+		shortDesc: "Holder is immune to Water-type attacks until popped.",
 	},
 	cellbattery: {
 		inherit: true,
 		onStart(target) {
 			if (!target.ignoringItem()) {
 				this.add('-item', target, 'Cell Battery');
+				this.add('-message', `${target.name} is holding a Cell Battery!`);
 			}
 		},
 		onTryHit(target, source, move){
@@ -642,18 +643,18 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.add('-enditem', target, 'Cell Battery');
-			this.boost({ atk: 1 });
 			target.item = '';
 			target.itemState = { id: '', target };
+			this.add('-message', `${target.name}'s Cell Battery broke!`);
 			this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('cellbattery'));
 		},
 		onAfterSubDamage(damage, target, source, effect) {
 			this.debug('effect: ' + effect.id);
 			if (effect.effectType === 'Move') {
 				this.add('-enditem', target, 'Cell Battery');
-				this.boost({ atk: 1 });
 				target.item = '';
 				target.itemState = { id: '', target };
+				this.add('-message', `${target.name}'s Cell Battery broke!`);
 				this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('cellbattery'));
 			}
 		},
@@ -664,13 +665,14 @@ export const Items: { [k: string]: ModdedItemData; } = {
 //			}
 //		},
 		rating: 3,
-		shortDesc: "Holder is immune to Electric-type attacks. Once broken: +1 Atk.",
+		shortDesc: "Holder is immune to Electric-type attacks until popped.",
 	},
 	snowball: {
 		inherit: true,
 		onStart(target) {
 			if (!target.ignoringItem()) {
 				this.add('-item', target, 'Snowball');
+				this.add('-message', `${target.name} is holding a Snowball!`);
 			}
 		},
 		onTryHit(target, source, move){
@@ -681,18 +683,18 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.add('-enditem', target, 'Snowball');
-			this.boost({ atk: 1 });
 			target.item = '';
 			target.itemState = { id: '', target };
+			this.add('-message', `${target.name}'s Snowball broke!`);
 			this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('snowball'));
 		},
 		onAfterSubDamage(damage, target, source, effect) {
 			this.debug('effect: ' + effect.id);
 			if (effect.effectType === 'Move') {
 				this.add('-enditem', target, 'Snowball');
-				this.boost({ atk: 1 });
 				target.item = '';
 				target.itemState = { id: '', target };
+				this.add('-message', `${target.name}'s Snowball broke!`);
 				this.runEvent('AfterUseItem', target, null, null, this.dex.items.get('snowball'));
 			}
 		},
@@ -703,7 +705,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 //			}
 //		},
 		rating: 3,
-		shortDesc: "Holder is immune to Ice-type attacks. Once broken: +1 Atk.",
+		shortDesc: "Holder is immune to Ice-type attacks until popped.",
 	},
 	indecisiveorb: {
 		name: "Indecisive Orb",
@@ -787,7 +789,6 @@ export const Items: { [k: string]: ModdedItemData; } = {
 				volatileStatus: 'mustrecharge',
 			},
 		},
-		onTakeItem: false,
 		// airborneness negation implemented in scripts.ts
 		shortDesc: "Holder is grounded and takes 0.75x damage if hazards are up on holder's side.",
 		rating: 3,
@@ -807,6 +808,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		onModifySpe(spe) {
 			return this.chainModify(0.5);
 		},
+		onFractionalPriority: 0,
 	},
 
 
@@ -986,7 +988,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 				return this.chainModify(2);
 			}
 		},
-		itemUser: ["Pikachu", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner"],
+		itemUser: ["Pikachu", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-World"],
 	},
 	pikashuniumz: {
 		inherit: true,
@@ -1069,7 +1071,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 				return this.chainModify(2);
 			}
 		},
-		itemUser: ["Pikachu", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner"],
+		itemUser: ["Pikachu", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-World"],
 	},
 	friedrice: {
 		name: "Fried Rice",
@@ -1147,6 +1149,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 			pokemon.removeVolatile('gastroacid');
 			this.add('-item', pokemon, 'Parallel Mega Orb');
 			this.add('-message', `${pokemon.name} has kept it's original ability!`);
+			this.singleEvent('Start', pokemon.getAbility(), pokemon.abilityState, pokemon);
 		},
 		//onPreStart(pokemon) {
 		//	pokemon.addVolatile('gastroacid');
@@ -1234,34 +1237,49 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		fling: {
 			basePower: 20,
 		},
-		onEffectiveness(typeMod, target, type, move) {
-			if (!target) return;
-			if (!target.runImmunity(move.type)) return;
-			if (this.dex.getEffectiveness(move, target) === -1) return;
-			return 0;
+		onSourceModifyDamage(damage, source, target, move) {
+			if (target.getMoveHitData(move).typeMod > 0) {
+				this.debug('Neutralizer neutralize');
+				return this.chainModify([2731, 4096]);
+			}
 		},
-		// Implemented in scripts.js
+		onModifyDamage(damage, source, target, move) {
+			if (move && target.getMoveHitData(move).typeMod > 0) {
+				return this.chainModify([2731, 4096]);
+			}
+		},
 		name: "Neutralizer",
-		shortDesc: "User cannot be hit super effectively, and cannot hit for super effective damage.",
+		shortDesc: "User takes 2/3 from super effective damage, and deals 2/3 super effective damage.",
 		num: -19,
 		spritenum: 119,
 		rating: 3,
 	},
-	dreamcatcher: { // WIP, doesn't work currently
-		name: "Dream Catcher",
-		fling: {
-			basePower: 60,
-		},
-		onOverrideAction(pokemon, target, move) {
-			if (pokemon.status === 'slp') {
-				this.add('-activate', pokemon, 'item: Dream Catcher');
-				return this.dex.getActiveMove('sleeptalk');
-			}
-		},
-		num: -20,
-		gen: 9,
-		shortDesc: "Bugged; do not use in PMPL!",
-	},
+	dreamcatcher: { 
+        	name: "Dream Catcher",
+        	fling: {
+            	basePower: 60,
+        	},
+        	onOverrideAction(pokemon, target, move) {
+            		if (pokemon.status !== 'slp' || pokemon.statusState.time <= (pokemon.hasAbility('earlybird') ? 2 : 1)) return;
+           	 	if (!move || move.sleepUsable || !pokemon || !pokemon.hp) return; 
+            		const moves = [];
+            		for (const moveSlot of pokemon.moveSlots) {
+                		const moveid = moveSlot.id;
+               			const move = this.dex.moves.get(moveid);
+                		const cantUse = ['dragontail', 'whirlwind', 'circlethrow', 'roar', 'mountaingale', 'fairywind', 'rockthrow'];
+                		if (move.flags['nosleeptalk'] || move.flags['charge'] || (move.isZ && move.basePower !== 1) || move.isMax 					|| cantUse.includes(moveid)) continue;
+                    		moves.push(moveid);
+            		}
+           	 let randomMove = '';
+           	 if (moves.length) randomMove = this.sample(moves);
+           	 if (!randomMove) return false;
+           	 this.add('-message', `${pokemon.name} used a random move with its Dream Catcher!`);
+           	 this.actions.useMove(randomMove, this.effectState.target);
+        	},
+        	num: -20,
+        	gen: 9,
+        	shortDesc: "Holder uses random known move when asleep, not including phazing.",
+    	}, 
 	greniniumz: {
 		name: "Greninium Z",
 		spritenum: 652,
@@ -1715,7 +1733,7 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		},
 		num: -23,
 		gen: 9,
-		shortDesc: "Holder's moves ignore abilities once.",
+		shortDesc: "Moves that would've had their damage reduced or negated by an ability, item, or move ignore it and deal neutral damage.",
 		rating: 3,
 	},
 	redlicorice: {
@@ -1735,12 +1753,15 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		},
 		onModifyMove(move, pokemon) {
 			if (move.flags['contact'] && pokemon.useItem()) {
-				move.secondaries.push({
-					chance: 100,
-					onHit(target, source, move) {
-						if (source.isActive) target.addVolatile('trapped', source, move, 'trapper');
-					},
-				});
+				if(!move.secondaries){
+					move.secondaries = [];
+				} 
+					move.secondaries.push({
+						chance: 100,
+						onHit(target, source, move) {
+							if (source.isActive) target.addVolatile('trapped', source, move, 'trapper');
+						},
+					});
 			}
 		},
 		num: -24,
@@ -2029,18 +2050,31 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		gen: 9,
 		shortDesc: "All abilities active at once.",
 		onTakeItem: false,
-		onStart(target) {
-			this.add('-item', target, 'Dungeon\'s Looplet');
-			this.add('-message', `${target.name} is holding a Dungeon's Looplet!`);
-			target.m.innates = Object.keys(target.species.abilities)
-					.map(key => this.toID(target.species.abilities[key as "0" | "1" | "H" | "S"]))
-					.filter(ability => ability !== target.ability);
-			if (target.m.innates) {
-				for (const innate of target.m.innates) {
-					if (target.hasAbility(innate)) continue;
-					target.addVolatile("ability:" + innate, target);
+		onSwitchIn(pokemon) {
+			this.add('-item', pokemon, 'Dungeon\'s Looplet');
+			this.add('-message', `${pokemon.name} is holding a Dungeon's Looplet!`);
+			pokemon.addVolatile('dungeonslooplet');
+			pokemon.m.innates = Object.keys(pokemon.species.abilities)
+					.map(key => this.toID(pokemon.species.abilities[key as "0" | "1" | "H" | "S"]))
+					.filter(ability => ability !== pokemon.ability);
+			if (pokemon.m.innates) {
+				for (const innate of pokemon.m.innates) {
+					if (pokemon.hasAbility(innate)) continue;
+					pokemon.addVolatile("ability:" + innate, pokemon);
 				}
 			}
+		},
+		condition: {
+			duration: 6,
+			onEnd(target) {
+				this.add('-start', target, 'perish0');
+				target.faint();
+			},
+			onResidualOrder: 24,
+			onResidual(pokemon) {
+				const duration = pokemon.volatiles['dungeonslooplet'].duration;
+				this.add('-start', pokemon, 'perish' + duration);
+			},
 		},
 		rating: 3,
 	},
@@ -2050,10 +2084,13 @@ export const Items: { [k: string]: ModdedItemData; } = {
 		num: -33,
 		gen: 9,
 		rating: 3,
-		onStart(pokemon) {
-			this.actions.useMove("surprise", pokemon)
-			this.add('-enditem', pokemon, "Surprise Bomb");
-			pokemon.useItem();
+		onResidualOrder: 1,
+		onResidual(pokemon) {
+			if (pokemon.activeTurns) {
+				this.actions.useMove("surprise", pokemon)
+				this.add('-enditem', pokemon, "Surprise Bomb");
+				pokemon.useItem();
+			}
 		},
 		onModifyTypePriority: -1,
 		onModifyType(move, pokemon) {

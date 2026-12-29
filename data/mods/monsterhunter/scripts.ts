@@ -2,9 +2,35 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 	gen: 9,
 	teambuilderConfig: {
 		excludeStandardTiers: true,
-		customTiers: ['MHAG', 'MHOU', 'MHUUBL', 'MHUU', 'MHRUBL', 'MHRU'],
-		customDoublesTiers: ['MHAG', 'MHOU', 'MHUUBL', 'MHUU', 'MHRUBL', 'MHRU'],
+		customTiers: ['MHAG', 'MHOU', 'MHUUBL', 'MHUU', 'MHRUBL', 'MHRU', 'MHNUBL', 'MHNU'],
+		customDoublesTiers: ['MHAG', 'MHOU', 'MHUUBL', 'MHUU', 'MHRUBL', 'MHRU', 'MHNUBL', 'MHNU'],
 	},
+		/** Unlike clearStatus, gives cure message */
+	cureStatus(silent = false) {
+		if (!this.hp || !this.status) return false;
+		this.battle.add('-curestatus', this, this.status, silent ? '[silent]' : '[msg]');
+		if (this.status === 'slp' && this.removeVolatile('nightmare')) {
+			this.battle.add('-end', this, 'Nightmare', '[silent]');
+		}
+		if (this.status === 'dragonblight') {
+			this.battle.add('-end', this, 'dragonblight', '[silent]');
+		}
+		this.setStatus('');
+		return true;
+	},
+
+	clearStatus() {
+		if (!this.hp || !this.status) return false;
+		if (this.status === 'slp' && this.removeVolatile('nightmare')) {
+			this.battle.add('-end', this, 'Nightmare', '[silent]');
+		}
+		if (this.status === 'dragonblight') {
+			this.battle.add('-end', this, 'dragonblight', '[silent]');
+		}
+		this.setStatus('');
+		return true;
+	},
+
 	pokemon: {
 		ignoringItem() {
 		return !!(
@@ -14,8 +40,92 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 			this.volatiles['embargo'] || this.battle.field.pseudoWeather['magicroom']
 			|| this.volatiles['stench']
 		);
+	},
+	
+		effectiveWeather(message?: string | boolean) {
+			const weather = this.battle.field.effectiveWeather();
+			switch (weather) {
+			case 'sunnyday':
+			case 'raindance':
+			case 'desolateland':
+			case 'primordialsea':
+				if (this.hasItem('utilityumbrella')) return '';
+			}
+			// TODO: check interactions of Mega Sol with Utility Umbrella and Desolate Land
+			if (this.hasAbility('megasol') && this.battle.activePokemon === this && weather !== 'sunnyday') {
+				if (message) this.battle.add('-activate', this, 'ability: Mega Sol');
+				return 'sunnyday';
+			}
+			return weather;
+		},
+
+		setStatus(
+		status: string | Condition,
+		source: Pokemon | null = null,
+		sourceEffect: Effect | null = null,
+		ignoreImmunities = false
+	) {
+		if (!this.hp) return false;
+		status = this.battle.dex.conditions.get(status);
+		if (this.battle.event) {
+			if (!source) source = this.battle.event.source;
+			if (!sourceEffect) sourceEffect = this.battle.effect;
+		}
+		if (!source) source = this;
+
+		if (this.status === status.id) {
+			if ((sourceEffect as Move)?.status === this.status) {
+				this.battle.add('-fail', this, this.status);
+			} else if ((sourceEffect as Move)?.status) {
+				this.battle.add('-fail', source);
+				this.battle.attrLastMove('[still]');
+			}
+			return false;
+		}
+
+		if (!ignoreImmunities && status.id &&
+				!((source?.hasAbility('corrosion') || source?.hasAbility('perforating')) && ['tox', 'psn'].includes(status.id))) {
+			// the game currently never ignores immunities
+			if (!this.runStatusImmunity(status.id === 'tox' ? 'psn' : status.id)) {
+				this.battle.debug('immune to status');
+				if ((sourceEffect as Move)?.status) {
+					this.battle.add('-immune', this);
+				}
+				return false;
+			}
+		}
+		const prevStatus = this.status;
+		const prevStatusState = this.statusState;
+		if (status.id) {
+			const result: boolean = this.battle.runEvent('SetStatus', this, source, sourceEffect, status);
+			if (!result) {
+				this.battle.debug('set status [' + status.id + '] interrupted');
+				return result;
+			}
+		}
+
+		this.status = status.id;
+		this.statusState = {id: status.id, target: this};
+		if (source) this.statusState.source = source;
+		if (status.duration) this.statusState.duration = status.duration;
+		if (status.durationCallback) {
+			this.statusState.duration = status.durationCallback.call(this.battle, this, source, sourceEffect);
+		}
+
+		if (status.id && !this.battle.singleEvent('Start', status, this.statusState, this, source, sourceEffect)) {
+			this.battle.debug('status start [' + status.id + '] interrupted');
+			// cancel the setstatus
+			this.status = prevStatus;
+			this.statusState = prevStatusState;
+			return false;
+		}
+		if (status.id && !this.battle.runEvent('AfterSetStatus', this, source, sourceEffect, status)) {
+			return false;
+		}
+		return true;
 	}
 	},
+
 	actions: {
 		modifyDamage(
 		baseDamage: number, pokemon: Pokemon, target: Pokemon, move: ActiveMove, suppressMessages = false
@@ -110,7 +220,8 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 		if (isCrit && !suppressMessages) this.battle.add('-crit', target);
 
 		if (
-			pokemon.status === 'brn' && move.category === 'Physical' && !pokemon.hasAbility('guts') && !pokemon.hasAbility('blackflame')) {
+			pokemon.status === 'brn' && move.category === 'Physical' && !pokemon.hasAbility('guts') && !pokemon.hasAbility('blackflame')
+			&& !pokemon.hasAbility('burnheal')) {
 			if (this.battle.gen < 6 || move.id !== 'facade') {
 				baseDamage = this.battle.modify(baseDamage, 0.5);
 			}

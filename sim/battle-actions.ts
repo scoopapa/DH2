@@ -72,6 +72,7 @@ export class BattleActions {
 		const oldActive = side.active[pos];
 		const unfaintedActive = oldActive?.hp ? oldActive : null;
 		if (unfaintedActive) {
+			pokemon.side.lastSwitchedOut = oldActive;
 			oldActive.beingCalledBack = true;
 			let switchCopyFlag: 'copyvolatile' | 'shedtail' | boolean = false;
 			if (sourceEffect && typeof (sourceEffect as Move).selfSwitch === 'string') {
@@ -1867,6 +1868,9 @@ export class BattleActions {
 		}
 		// a hacked-in Megazard X can mega evolve into Megazard Y, but not into Megazard X
 		if (item.megaEvolves === species.baseSpecies && item.megaStone !== species.name) {
+			return item.megaStone;
+		}
+		if (pokemon.species.name === 'Floette-Eternal') {
 			return item.megaStone;
 		}
 		return null;

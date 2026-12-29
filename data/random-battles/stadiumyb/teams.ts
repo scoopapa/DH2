@@ -1294,7 +1294,8 @@ export class RandomTeams {
 			species.id === 'poochyena' || species.id === 'tynamo' || species.id === 'karrablast' || 
 			species.id === 'toxicroak' || species.id === 'trapinch' || species.id === 'cetoddle' ||
 			species.id === 'venomoth' || species.id === 'pidove' || species.id === 'furfrou' ||
-			species.id === 'pawmi' || species.id === 'breloom' || species.id === 'porygon'
+			species.id === 'pawmi' || species.id === 'breloom' || species.id === 'porygon' ||
+			species.id === 'audino'
 		) return 'Life Orb';
 		if (
 			species.id === 'servine' || species.id === 'riolu' || species.id === 'eevee' || 
@@ -1316,7 +1317,7 @@ export class RandomTeams {
 			species.id === 'virizion' || species.id === 'croagunk' || species.id === 'elekid' ||
 			species.id === 'rockruff'
 		) return 'Expert Belt';
-		if (species.id === 'combusken' || species.id === 'tyranitar'|| species.id === 'electivire') return 'Air Balloon';
+		if (species.id === 'combusken' || species.id === 'electivire') return 'Air Balloon';
 		if (species.id === 'blaziken') return 'Charcoal';
 		if (species.id === 'feraligatr') return 'Mystic Water';
 		if (
@@ -1343,7 +1344,8 @@ export class RandomTeams {
 			species.id === 'dodrio' || species.id === 'glaceon' || species.id === 'gallade' || 
 			species.id === 'arctovish' || species.id === 'mightyena' || species.id === 'eelektrik' ||
 			species.id === 'alomomola' || species.id === 'cramorant' || species.id === 'yamaskgalar' ||
-			species.id === 'cetitan' || species.id === 'cottonee' || species.id === 'indeedee'
+			species.id === 'cetitan' || species.id === 'cottonee' || species.id === 'indeedee' ||
+			species.id === 'aegislash'
 		) return 'Leftovers';
 		if (species.id === 'lucario' || species.id === 'dhelmise') return 'Occa Berry';
 		if (
@@ -1359,7 +1361,7 @@ export class RandomTeams {
 			species.id === 'sandslash' || species.id === 'cofagrigus' || species.id === 'lycanrocmidnight'
 		) return 'Sitrus Berry';
 		if (species.id === 'umbreon') return 'Tanga Berry';
-		if (species.id === 'leafeon' || species.id === 'aegislash') return 'Heat Rock';
+		if (species.id === 'leafeon') return 'Heat Rock';
 		if (species.id === 'sylveon') return 'Fairy Feather';
 		if (species.id === 'kirlia' || species.id === 'pansage') return 'Blunder Policy';
 		if (
@@ -1370,11 +1372,11 @@ export class RandomTeams {
 		if (
 			species.id === 'cranidos' || species.id === 'arctozolt' || species.id === 'yamask' ||
 			species.id === 'ribombee' || species.id === 'veluza' || species.id === 'yanmega' ||
-			species.id === 'araquanid'
+			species.id === 'araquanid' || species.id === 'tyranitar'
 		) return 'Rocky Helmet';
 		if (species.id === 'dracovish' || species.id === 'krokorok') return 'Grip Claw';
 		if (species.id === 'simisage') return 'Wiki Berry';
-		if (species.id === 'simipour' || species.id === 'keldeo' || species.id === 'zangoose') return 'Liechi Berry';
+		if (species.id === 'simipour' || species.id === 'keldeo') return 'Liechi Berry';
 		if (species.id === 'seviper' || species.id === 'gligar') return 'Razor Fang';
 		if (species.id === 'genesect') return 'Metronome';
 		if (species.id === 'terrakion') return 'Figy Berry';
@@ -1411,7 +1413,7 @@ export class RandomTeams {
 		if (species.id === 'kyurem') return 'Haban Berry';
 		if (species.id === 'kyuremblack') return 'TR86';
 		if (species.id === 'kyuremwhite') return 'Safety Goggles';
-		if (species.id === 'audino' || species.id === 'gliscor') return 'Protective Pads';
+		if (species.id === 'gliscor') return 'Protective Pads';
 		if (species.id === 'magmar') return 'Luminous Moss';
 		if (species.id === 'electabuzz' || species.id === 'marshadow') return 'Clear Amulet';
 		if (species.id === 'spiritomb') return 'Odd Incense';
@@ -1430,7 +1432,7 @@ export class RandomTeams {
 		if (species.id === 'espathra') return 'Ring Target';
 		if (species.id === 'bombirdier' || species.id === 'flapple') return 'Starf Berry';
 		if (species.id === 'hydrapple') return 'Rowap Berry';
-		if (species.id === 'dipplin' || species.id === 'klawf') return 'Salac Berry';
+		if (species.id === 'dipplin' || species.id === 'klawf' || species.id === 'zangoose') return 'Salac Berry';
 		if (species.id === 'appletun') return 'Mago Berry';
 		if (species.id === 'honedge') return 'Spell Tag';
 		if (species.id === 'dondozo') return 'Dragon Fang';
@@ -1440,7 +1442,7 @@ export class RandomTeams {
 		if (species.id === 'porygon2') return 'chopleberry';
 		if (species.id === 'lycanroc') return 'Rock Incense';
 		if (species.id === 'shroodle') return 'Black Sludge';
-		if (species.id === 'krookodile') return 'Rare Bone';
+		if (species.id === 'krookodile') return 'TR03';
 		if (species.id === 'dewpider') return 'Mystic Water';
 		if (species.id === 'shroomish') return 'Toxic Orb';
 		if (species.id === 'sandile') return 'Soft Sand';

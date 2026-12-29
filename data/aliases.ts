@@ -91,6 +91,7 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	mayhem: "[Gen 9] Random Battle Mayhem",
 	omotm: "[Gen 9] Pokemoves",
 	lcotm: "[Gen 9] Flipped",
+	dgwg: "[Gen 9] Don't Gamble With Giratina OU",
 
 	// mega evos
 	fabio: "Ampharos-Mega",
@@ -587,13 +588,14 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	furfroumatron: "Furfrou",
 	furfroupharaoh: "Furfrou",
 	furfroustar: "Furfrou",
+	/*
 	miniorred: "Minior",
 	miniororange: "Minior",
 	minioryellow: "Minior",
 	miniorgreen: "Minior",
 	miniorblue: "Minior",
 	miniorindigo: "Minior",
-	miniorviolet: "Minior",
+	miniorviolet: "Minior",*/
 	unownb: "Unown",
 	unownc: "Unown",
 	unownd: "Unown",
@@ -903,7 +905,7 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	fini: "Tapu Fini",
 	florg: "Florges",
 	forry: "Forretress",
-	fug: "Rayquaza",
+	//fug: "Rayquaza",
 	galv: "Galvantula",
 	gambit: "Kingambit",
 	gar: "Gengar",

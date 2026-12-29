@@ -1,14 +1,18 @@
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	init() {
+		this.modData('Abilities', 'dragonize').isNonstandard = null;
+		this.modData('Abilities', 'megasol').isNonstandard = null;
+		this.modData('Abilities', 'piercingdrill').isNonstandard = null;
+		this.modData('Abilities', 'spicyspray').isNonstandard = null;
 		for (const i in this.data.Items) {
 			const item = this.data.Items[i];
 			if (!item.megaStone && !item.onDrive && !(item.onPlate && !item.zMove) && !item.onMemory) continue;
 			this.modData('Items', i).onTakeItem = false;
-			if (item.isNonstandard === "Past") this.modData('Items', i).isNonstandard = null;
-			if (item.megaStone) {
+			// if (item.isNonstandard === "Past") this.modData('Items', i).isNonstandard = null;
+		/*	if (item.megaStone) {
 				this.modData('FormatsData', this.toID(item.megaStone)).isNonstandard = null;
-			}
+			} */
 		}
 	},
 	start() {

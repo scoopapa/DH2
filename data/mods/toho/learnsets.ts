@@ -762,6 +762,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
+			secretpower: ["9L1"],
 		},
 	},
 	alicemargatroid: {
@@ -885,6 +886,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	lunasaprismriver: {
 		learnset: {
+			moonlight: ["9L1"],
 			shadowball: ["9L1"],
 			hex: ["9L1"],
 			nightshade: ["9L1"],
@@ -1103,7 +1105,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			weatherball: ["9L1"],
 			shadowforce: ["9L1"],
 			phantomforce: ["9L1"],
-			psynoise: ["9L1"],
+			psychicnoise: ["9L1"],
 			shadowclaw: ["9L1"],
 			shadowpunch: ["9L1"],
 			shadowsneak: ["9L1"],
@@ -1205,6 +1207,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	yukariyakumo: {
 		learnset: {
+			spacialrend: ["9L1"],
 			futuresight: ["9L1"],
 			hyperspacehole: ["9L1"],
 			extrasensory: ["9L1"],
@@ -1264,10 +1267,13 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
 			acrobatics: ["9L1"],
+			psychicnoise: ["9L1"],
+			infestation: ["9L1"],
 		},
 	},
 	suikaibuki: {
 		learnset: {
+			hiddenpower: ["9L1"],
 			earthpower: ["9L1"],
 			scorchingsands: ["9L1"],
 			mudbomb: ["9L1"],
@@ -1329,6 +1335,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
+			drinkup: ["9L1"],
 		},
 	},
 	wrigglenightbug: {
@@ -1462,6 +1469,8 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	keine: {
 		learnset: {
+			wideguard: ["9L1"],
+			roar: ["9L1"],
 			hypervoice: ["9L1"],
 			steelbeam: ["9L1"],
 			flashcannon: ["9L1"],
@@ -1650,6 +1659,8 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
+			hammerarm: ["9L1"],
+			focuspunch: ["9L1"],
 		},
 	},
 	reiseninaba: {
@@ -1835,7 +1846,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			brickbreak: ["9L1"],
 			stormthrow: ["9L1"],
 			poweruppunch: ["9L1"],
-			//machpunch: ["9L1"],
+			machpunch: ["9L1"],
 			bravebird: ["9L1"],
 			aerialace: ["9L1"],
 			acrobatics: ["9L1"],
@@ -2316,6 +2327,8 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
 			risingvoltage: ["9L1"],
+			bulletpunch: ["9L1"],
+			missile: ["9L1"],
 		},
 	},
 	momijiinubashiri: {
@@ -2827,6 +2840,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
+			partingshot: ["9L1"],
 		},
 	},
 	yuugihoshiguma: {
@@ -2891,6 +2905,8 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
 			surgingstrikes: ["9L1"],
+			drinkup: ["9L1"],
+			machpunch: ["9L1"],
 		},
 	},
 	satorikomeiji: {
@@ -3602,6 +3618,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	sunnymilk: {
 		learnset: {
+			photongeyser: ["9L1"],
 			uturn: ["9L1"],
 			overheat: ["9L1"],
 			fireblast: ["9L1"],
@@ -3654,6 +3671,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	lunachild: {
 		learnset: {
+			lunardance: ["9L1"],
 			nightdaze: ["9L1"],
 			moonblast: ["9L1"],
 			fairywind: ["9L1"],
@@ -3732,7 +3750,6 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			cosmicpower: ["9L1"],
 			skillswap: ["9L1"],
 			speedswap: ["9L1"],
-			trickroom: ["9L1"],
 			trick: ["9L1"],
 			psychicterrain: ["9L1"],
 			teleport: ["9L1"],
@@ -3891,6 +3908,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	soganotojiko: {
 		learnset: {
+			memento: ["9L1"],
 			zapcannon: ["9L1"],
 			thunder: ["9L1"],
 			thunderbolt: ["9L1"],
@@ -3986,7 +4004,6 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			tailwind: ["9L1"],
 			defog: ["9L1"],
 			aromatherapy: ["9L1"],
-			trickroom: ["9L1"],
 			haze: ["9L1"],
 			whirlwind: ["9L1"],
 			acupressure: ["9L1"],
@@ -4587,7 +4604,6 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			spikes: ["9L1"],
 			meditate: ["9L1"],
 			disable: ["9L1"],
-			encore: ["9L1"],
 			wish: ["9L1"],
 			confide: ["9L1"],
 			substitute: ["9L1"],
@@ -4743,6 +4759,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	ringo: {
 		learnset: {
+			stuffcheeks: ["9L1"],
 			energyball: ["9L1"],
 			gigadrain: ["9L1"],
 			megadrain: ["9L1"],
@@ -5194,6 +5211,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	eternitylarva: {
 		learnset: {
+			eternabeam: ["9L1"],
 			bugbuzz: ["9L1"],
 			pollenpuff: ["9L1"],
 			silverwind: ["9L1"],
@@ -5771,6 +5789,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	keikihaniyasushin: {
 		learnset: {
+			hiddenpower: ["9L1"],
 			earthpower: ["9L1"],
 			mudbomb: ["9L1"],
 			mudshot: ["9L1"],
@@ -5801,7 +5820,6 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			electricterrain: ["9L1"],
 			stealthrock: ["9L1"],
 			agility: ["9L1"],
-			trickroom: ["9L1"],
 			cosmicpower: ["9L1"],
 			guardswap: ["9L1"],
 			irondefense: ["9L1"],
@@ -5862,6 +5880,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	yuumatoutetsu: {
 		learnset: {
+			liquidation: ["9L1"],
 			hydropump: ["9L1"],
 			muddywater: ["9L1"],
 			scald: ["9L1"],
@@ -6698,8 +6717,9 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			leafblade: ["9L1"],
 			grassyglide: ["9L1"],
 			razorleaf: ["9L1"],
-			crunch: ["9L1"],
-			knockoff: ["9L1"],
+			//crunch: ["9L1"],
+			//knockoff: ["9L1"],
+			nightslash: ["9L1"],
 			bite: ["9L1"],
 			payback: ["9L1"],
 			shadowclaw: ["9L1"],
@@ -6766,7 +6786,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			facade: ["9L1"],
 			cometpunch: ["9L1"],
 			shoreup: ["9L1"],
-			calmmind: ["9L1"],
+			//calmmind: ["9L1"],
 			barrier: ["9L1"],
 			amnesia: ["9L1"],
 			guardswap: ["9L1"],
@@ -6784,6 +6804,8 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 			rest: ["9L1"],
 			sleeptalk: ["9L1"],
 			protect: ["9L1"],
+			mysticalpower: ["9L1"],
+			powergem: ["9L1"],
 		},
 	},
 	yuimanasama: {
@@ -6893,6 +6915,7 @@ export const Learnsets: {[speciesid: string]: ModdedLearnsetData} = {
 	},
 	watatsukinoyorihime: {
 		learnset: {
+			leafblade: ["9L1"],
 			focusblast: ["9L1"],
 			secretsword: ["9L1"],
 			aurasphere: ["9L1"],

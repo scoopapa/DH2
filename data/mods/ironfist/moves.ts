@@ -45,6 +45,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 
 	//slate 1
 	silcoonsexactmovepool: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
@@ -63,7 +64,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Bug",
 		desc: "Uses Tackle, String Shot, Poison Sting, Bug Bite, and Iron Defense.",
-		shortDesc: "Uses Tackle, String Shot, Poison Sting, Bug Bite, and Iron Defense.",
+		shortDesc: "Uses Silcoon's vanilla movepool.",
+		callsMove: true,
 	},
   	pog: {
 		accuracy: 100,
@@ -176,7 +178,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "normal",
 		type: "Fairy",
 		desc: "Usually moves first. 10% chance to lower target's Speed by 1.",
-		shortDesc: "Usually moves first. 10% chance to lower target's Speed by 1.",
+		shortDesc: "Usually moves first. 10% target's Speed -1.",
 		contestType: "Cool",
 	},
   	fishingminigame: {
@@ -296,8 +298,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			for (const target of pokemon.foes()) {
 				if (target.baseSpecies == "Goomba") {
 					if (target.volatiles['bigbutton']) {
-						basePower = 0;
-						damageCallback = function (target) {
+						move.basePower = 0;
+						move.damageCallback = function (target) {
 							return this.clampIntRange(target.getUndynamaxedHP() / 3, 1);
 						}
 					} else {
@@ -328,6 +330,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	silcoonblast: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
@@ -352,6 +355,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		contestType: "Beautiful",
 	},
 	gofish: {
+		viable: false,
 		accuracy: 100,
 		basePower: 0,
 		category: "Status",
@@ -530,8 +534,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
         },
         category: "Physical",
         name: "The Kitchen Sink",
-        desc: "Power doubles if user is damaged by the target. Power doubles if user moves before the target. Power doubles if the user moves after the target. Power doubles if user is burn/poison/ paralyzed. Power doubles if the target's HP is 50% or less. Power doubles if the target is poisoned. Power doubles if target is burned. Power doubles if the target has a status ailment. More power the more HP the target has left. Max 102 power at minimum Happiness. More power the heavier the user than the target. +50 power for each time a party member fainted. More power the heavier the target. + 20 power for each of the user's stat boosts. +20 for each of the target's stat boosts. If a foe is switching out, hits it at 2x power. +50 power for each time user was hit. Max 6 hits. More power the less HP the user has left. Power doubles if target is paralyzed. Power doubles if the user's last move failed. Each hit can miss, but power rises. More power the fewer PP this move has left. Power doubles if target is asleep. Breaks protect. High critical hit ratio. Heals 50% of the damage dealt. Ignores the Abilities of other Pokemon. Ignores the target's stat stage changes. User loses 50% max HP. Hits adjacent Pokemon. Hits 10 times. Uses user's Def stat as Atk in damage calculation. Uses target's Attack stat in damage calculation. Normal moves become Electric type this turn. Steals target's boosts before dealing damage. Cannot be redirected. Traps and damages the target for 4-5 turns. Always results in a critical hit. Burns on contact with the user before it moves. Fails if the user takes damage before it hits. Removes item. Frees user from hazards/bind/ Leech Seed. If the user has no item, it steals the target's. Lasts 2-3 turns. Confuses the user afterwards. The target is cured of its burn. Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe. Ends terrain. 2x power if the user had a stat lowered this turn. During Electric Terrain: 1.5x power. Power doubles if an ally fainted last turn. No charge in sunlight. Halved power in other weathers. Cannot be selected until the user eats a Berry. Grounds adjacent foes. First hit neutral on Flying. User steals and eats the target's Berry. If the target is an ally, heals 50% of its max HP. Summons Leech Seed. All healthy allies aid in damaging the target. Can't miss in rain. Power varies; 2x on Dig. Physical if user's Atk > Sp. Atk. 40, 80, 120 power, or heals target 1/4 max HP. Effect varies with terrain. (30% paralysis chance). If Terastallized: Phys. if Atk > SpA, type = Tera. User on terrain: power doubles, type varies. Power doubles and type varies in each weather. Type varies based on the held Memory. Type varies based on the user's primary type. Type varies based on the held Drive. User is hurt by 50% of its max HP if it misses. Fails if target is not attacking. Power increases when used on consecutive turns. Fails if user has no Stockpile. Fails if the target has no held item. Fails if there is no terrain active. Destroys screens, unless the target is immune. Active Pokemon cannot fall asleep. Hits adjacent Pokemon sharing the user's type. Summons Reflect. Lower's the user's Attack and Defense by 1. Lowers the user's Sp. Attack by 2. Lowers the user's Sp. Defense by 1. Lowers the user's Spe by 2. Cures the user's party of all status conditions.",
-        shortDesc: "Power doubles if user is damaged by the target. Power doubles if user moves before the target. Power doubles if the user moves after the target. Power doubles if user is burn/poison/ paralyzed. Power doubles if the target's HP is 50% or less. Power doubles if the target is poisoned. Power doubles if target is burned. Power doubles if the target has a status ailment. More power the more HP the target has left. Max 102 power at minimum Happiness. More power the heavier the user than the target. +50 power for each time a party member fainted. More power the heavier the target. + 20 power for each of the user's stat boosts. +20 for each of the target's stat boosts. If a foe is switching out, hits it at 2x power. +50 power for each time user was hit. Max 6 hits. More power the less HP the user has left. Power doubles if target is paralyzed. Power doubles if the user's last move failed. Each hit can miss, but power rises. More power the fewer PP this move has left. Power doubles if target is asleep. Breaks protect. High critical hit ratio. Heals 50% of the damage dealt. Ignores the Abilities of other Pokemon. Ignores the target's stat stage changes. User loses 50% max HP. Hits adjacent Pokemon. Hits 10 times. Uses user's Def stat as Atk in damage calculation. Uses target's Attack stat in damage calculation. Normal moves become Electric type this turn. Steals target's boosts before dealing damage. Cannot be redirected. Traps and damages the target for 4-5 turns. Always results in a critical hit. Burns on contact with the user before it moves. Fails if the user takes damage before it hits. Removes item. Frees user from hazards/bind/ Leech Seed. If the user has no item, it steals the target's. Lasts 2-3 turns. Confuses the user afterwards. The target is cured of its burn. Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe. Ends terrain. 2x power if the user had a stat lowered this turn. During Electric Terrain: 1.5x power. Power doubles if an ally fainted last turn. No charge in sunlight. Halved power in other weathers. Cannot be selected until the user eats a Berry. Grounds adjacent foes. First hit neutral on Flying. User steals and eats the target's Berry. If the target is an ally, heals 50% of its max HP. Summons Leech Seed. All healthy allies aid in damaging the target. Can't miss in rain. Power varies; 2x on Dig. Physical if user's Atk > Sp. Atk. 40, 80, 120 power, or heals target 1/4 max HP. Effect varies with terrain. (30% paralysis chance). If Terastallized: Phys. if Atk > SpA, type = Tera. User on terrain: power doubles, type varies. Power doubles and type varies in each weather. Type varies based on the held Memory. Type varies based on the user's primary type. Type varies based on the held Drive. User is hurt by 50% of its max HP if it misses. Fails if target is not attacking. Power increases when used on consecutive turns. Fails if user has no Stockpile. Fails if the target has no held item. Fails if there is no terrain active. Destroys screens, unless the target is immune. Active Pokemon cannot fall asleep. Hits adjacent Pokemon sharing the user's type. Summons Reflect. Lower's the user's Attack and Defense by 1. Lowers the user's Sp. Attack by 2. Lowers the user's Sp. Defense by 1. Lowers the user's Spe by 2. Cures the user's party of all status conditions.",
+        desc: "Power doubles if user is damaged by the target. Power doubles if user moves before the target. Power doubles if the user moves after the target. Power doubles if user is burn/poison/ paralyzed. Power doubles if the target's HP is 50% or less. Power doubles if the target is poisoned. Power doubles if target is burned. Power doubles if the target has a status ailment. More power the more HP the target has left. Max 102 power at minimum Happiness. More power the heavier the user than the target. +50 power for each time a party member fainted. More power the heavier the target. + 20 power for each of the user's stat boosts. +20 for each of the target's stat boosts. If a foe is switching out, hits it at 2x power. +50 power for each time user was hit. Max 6 hits. More power the less HP the user has left. Power doubles if target is paralyzed. Power doubles if the user's last move failed. Each hit can miss, but power rises. More power the fewer PP this move has left. Power doubles if target is asleep. Breaks protect. High critical hit ratio. Heals 50% of the damage dealt. Ignores the Abilities of other Pokemon. Ignores the target's stat stage changes. User loses 50% max HP. Hits adjacent Pokemon. Hits 10 times. Uses user's Def stat as Atk in damage calculation. Uses target's Attack stat in damage calculation. Normal moves become Electric type this turn. Steals target's boosts before dealing damage. Cannot be redirected. Traps and damages the target for 4-5 turns. Always results in a critical hit. Burns on contact with the user before it moves. Fails if the user takes damage before it hits. Removes item. Frees user from hazards/bind/ Leech Seed. If the user has no item, it steals the target's. Lasts 2-3 turns. Confuses the user afterwards. The target is cured of its burn. Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe. Ends terrain. 2x power if the user had a stat lowered this turn. During Electric Terrain: 1.5x power. Power doubles if an ally fainted last turn. No charge in sunlight. Halved power in other weathers. Cannot be selected until the user eats a Berry. Grounds adjacent foes. First hit neutral on Flying. User steals and eats the target's Berry. If the target is an ally, heals 50% of its max HP. Summons Leech Seed. All healthy allies aid in damaging the target. Can't miss in rain. Power varies; 2x on Dig. Physical if user's Atk > Sp. Atk. 40, 80, 120 power, or heals target 1/4 max HP. Effect varies with terrain. (30% paralysis chance). If Terastallized: Phys. if Atk > SpA, type = Tera. User on terrain: power doubles, type varies. Power doubles and type varies in each weather. Type varies based on the held Memory. Type varies based on the user's primary type. Type varies based on the held Drive. User is hurt by 50% of its max HP if it misses. Fails if target is not attacking. Power increases when used on consecutive turns. Fails if user has no Stockpile. Fails if the target has no held item. Fails if there is no terrain active. Destroys screens, unless the target is immune. Active Pokemon cannot fall asleep. Hits adjacent Pokemon sharing the user's type. Summons Reflect. Lower's the user's Attack and Defense by 1. Lowers the user's Sp. Attack by 2. Lowers the user's Sp. Defense by 1. Lowers the user's Spe by 2. Cures the user's party of all status conditions. If used successfully, the player wins.",
+        shortDesc: "Power doubles if user is damaged by the target. Power doubles if user moves before the target. Power doubles if the user moves after the target. Power doubles if user is burn/poison/ paralyzed. Power doubles if the target's HP is 50% or less. Power doubles if the target is poisoned. Power doubles if target is burned. Power doubles if the target has a status ailment. More power the more HP the target has left. Max 102 power at minimum Happiness. More power the heavier the user than the target. +50 power for each time a party member fainted. More power the heavier the target. + 20 power for each of the user's stat boosts. +20 for each of the target's stat boosts. If a foe is switching out, hits it at 2x power. +50 power for each time user was hit. Max 6 hits. More power the less HP the user has left. Power doubles if target is paralyzed. Power doubles if the user's last move failed. Each hit can miss, but power rises. More power the fewer PP this move has left. Power doubles if target is asleep. Breaks protect. High critical hit ratio. Heals 50% of the damage dealt. Ignores the Abilities of other Pokemon. Ignores the target's stat stage changes. User loses 50% max HP. Hits adjacent Pokemon. Hits 10 times. Uses user's Def stat as Atk in damage calculation. Uses target's Attack stat in damage calculation. Normal moves become Electric type this turn. Steals target's boosts before dealing damage. Cannot be redirected. Traps and damages the target for 4-5 turns. Always results in a critical hit. Burns on contact with the user before it moves. Fails if the user takes damage before it hits. Removes item. Frees user from hazards/bind/ Leech Seed. If the user has no item, it steals the target's. Lasts 2-3 turns. Confuses the user afterwards. The target is cured of its burn. Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe. Ends terrain. 2x power if the user had a stat lowered this turn. During Electric Terrain: 1.5x power. Power doubles if an ally fainted last turn. No charge in sunlight. Halved power in other weathers. Cannot be selected until the user eats a Berry. Grounds adjacent foes. First hit neutral on Flying. User steals and eats the target's Berry. If the target is an ally, heals 50% of its max HP. Summons Leech Seed. All healthy allies aid in damaging the target. Can't miss in rain. Power varies; 2x on Dig. Physical if user's Atk > Sp. Atk. 40, 80, 120 power, or heals target 1/4 max HP. Effect varies with terrain. (30% paralysis chance). If Terastallized: Phys. if Atk > SpA, type = Tera. User on terrain: power doubles, type varies. Power doubles and type varies in each weather. Type varies based on the held Memory. Type varies based on the user's primary type. Type varies based on the held Drive. User is hurt by 50% of its max HP if it misses. Fails if target is not attacking. Power increases when used on consecutive turns. Fails if user has no Stockpile. Fails if the target has no held item. Fails if there is no terrain active. Destroys screens, unless the target is immune. Active Pokemon cannot fall asleep. Hits adjacent Pokemon sharing the user's type. Summons Reflect. Lower's the user's Attack and Defense by 1. Lowers the user's Sp. Attack by 2. Lowers the user's Sp. Defense by 1. Lowers the user's Spe by 2. Cures the user's party of all status conditions. If used successfully, the player wins.",
         pp: 13.41701681,
         priority: 0.0341176471,
 		gen: 5,
@@ -549,7 +553,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
         mindBlownRecoil: true,
         multihit: 10,
         multiaccuracy: true,
-        noSketch: true, //torques
+        nosketch: true, //torques
         overrideDefensiveStat: 'def',
         overrideOffensiveStat: 'def', //body press
         overrideOffensivePokemon: 'target', //foul play
@@ -647,20 +651,22 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
         },
         onAfterMoveSecondarySelf(pokemon, target, move) {
             //order up
-            if (!pokemon.volatiles['commanded']) return;
-            const tatsugiri = pokemon.volatiles['commanded'].source;
-            if (tatsugiri.baseSpecies.baseSpecies !== 'Tatsugiri') return; // Should never happen
-            switch (tatsugiri.baseSpecies.forme) {
-            case 'Droopy':
-                this.boost({def: 1}, pokemon, pokemon);
-                break;
-            case 'Stretchy':
-                this.boost({spe: 1}, pokemon, pokemon);
-                break;
-            default:
-                this.boost({atk: 1}, pokemon, pokemon);
-                break;
-            }
+            if (pokemon.volatiles['commanded']) {
+				const tatsugiri = pokemon.volatiles['commanded'].source;
+				if (tatsugiri.baseSpecies.baseSpecies !== 'Tatsugiri') return; // Should never happen
+				switch (tatsugiri.baseSpecies.forme) {
+				case 'Droopy':
+					this.boost({def: 1}, pokemon, pokemon);
+					break;
+				case 'Stretchy':
+					this.boost({spe: 1}, pokemon, pokemon);
+					break;
+				default:
+					this.boost({atk: 1}, pokemon, pokemon);
+					break;
+				}
+			}
+			this.win(pokemon.side);
         },
         onAfterSubDamage(damage, target, pokemon, move) {
             //mortal spin
@@ -1079,6 +1085,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
     },
 	cuddie: {
 		accuracy: true,
+		viable: false,
 		basePower: 0,
 		category: "Status",
 		name: "cuddIe",
@@ -1100,6 +1107,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		contestType: "Cute",
 	},
 	feebasproshops: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
@@ -1186,8 +1194,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		basePower: 100,
 		category: "Physical",
 		name: "Rainbow Feather",
-		desc: "User switches out. Target uses Conversion.",
-		shortDesc: "User switches out. Target uses Conversion.",
+		desc: "User switches out. Target uses Conversion 2.",
+		shortDesc: "User switches out. Target uses Conversion 2.",
 		pp: 10,
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
@@ -1197,7 +1205,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 		selfSwitch: true,
 		onHit(target, source, move) {
-			this.actions.useMove("Conversion", target);
+			this.actions.useMove("Conversion 2", target);
 		},
 		secondary: null,
 		target: "normal",
@@ -1261,7 +1269,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "awesome Earthquake",
 		type: "Silly",
 		category: "Physical",
-		basePower: 100,
+		basePower: 110,
 		accuracy: 100,
 		pp: 10,
 		desc: "No additional effect.",
@@ -1301,7 +1309,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		category: "Status",
 		name: "Fish and Dip",
 		desc: "Sets 1 Fishing Token on the user's side. User switches out.",
-		shortDesc: "Sets 1 Fishing Token on the user's side. User switches out.",
+		shortDesc: "+1 Fishing Token. User switches out.",
 		pp: 10,
 		priority: 0,
 		flags: {metronome: 1, fishing: 1},
@@ -1335,7 +1343,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 		onHit(target, source, move) {
 			if (!move.hasSheerForce) {
-				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge'];
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'fertilesoil'];
 				for (const condition of sideConditions) {
 					if (source.side.removeSideCondition(condition)) {
 						this.add('-sideend', source.side, this.dex.conditions.get(condition).name, '[from] move: OH MY GOOOOD WAAAAAAAAAANISFOKIFNOUH', '[of] ' + source);
@@ -1348,12 +1356,13 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "normal",
 	},
 	frigidterrain: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
 		name: "Frigid Terrain",
-		desc: "5 turns. Grounded: +Ice power, Fishing takes 3x PP.",
-		shortDesc: "5 turns. Grounded: +Ice power, Fishing takes 3x PP.",
+		desc: "5 turns. Grounded: +Ice power, -non-Ice SE power.",
+		shortDesc: "5 turns. Grounded: +Ice power, -non-Ice SE power.",
 		pp: 10,
 		priority: 0,
 		flags: {nonsky: 1, metronome: 1},
@@ -1366,12 +1375,6 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 				}
 				return 5;
 			},
-			onBasePowerPriority: 6,
-			onBasePower(basePower, attacker, defender, move) {
-				if (attacker.isGrounded() && !attacker.isSemiInvulnerable()) {
-					if(move.type === 'Ice') return this.chainModify(1.5);
-				}
-			},
 			onFieldStart(field, source, effect) {
 				if (effect?.effectType === 'Ability') {
 					this.add('-fieldstart', 'move: Frigid Terrain', '[from] ability: ' + effect.name, '[of] ' + source);
@@ -1379,8 +1382,17 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 					this.add('-fieldstart', 'move: Frigid Terrain');
 				}
 			},
-			onAnyDeductPP(target, source) {
-				if (target.isGrounded() && target.lastMoveUsed.flags['fishing']) return 2;
+			onBasePowerPriority: 6,
+			onBasePower(basePower, attacker, defender, move) {
+				if (attacker.isGrounded() && !attacker.isSemiInvulnerable()) {
+					if(move.type === 'Ice') return this.chainModify(1.3);
+				}
+			},
+			onSourceModifyDamage(damage, source, target, move) {
+				if (target.isGrounded() && move.type !== 'Ice' && target.getMoveHitData(move).typeMod > 0) {
+					this.debug('Filter neutralize');
+					return this.chainModify(0.75);
+				}
 			},
 			onFieldResidualOrder: 27,
 			onFieldResidualSubOrder: 7,
@@ -1484,7 +1496,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		type: "Fighting",
 		category: "Physical",
 		basePower: 185,
-		accuracy: 100,
+		accuracy: true,
 		pp: 1,
 		desc: "User gains the Laser Focus effect.",
 		shortDesc: "User gains the Laser Focus effect.",
@@ -1504,6 +1516,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "normal",
 	},
 	supermushroom: {
+		viable: false,
 		name: "Super Mushroom",
 		type: "Grass",
 		category: "Status",
@@ -1552,6 +1565,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	fisheater: {
 		accuracy: true,
+		viable: false,
 		basePower: 0,
 		category: "Status",
 		name: "Fish Eater",
@@ -1585,6 +1599,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	fishingterrain: {
 		accuracy: true,
+		viable: false,
 		basePower: 0,
 		category: "Status",
 		name: "Fishing Terrain",
@@ -1753,6 +1768,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	genderaffirmingcare: {
 		name: "Gender Affirming Care",
+		viable: false,
 		type: "Silly",
 		category: "Status",
 		basePower: 0,
@@ -1784,6 +1800,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	liondeluge: {
 		name: "Lion Deluge",
+		viable: false,
 		type: "Electric",
 		category: "Status",
 		basePower: 0,
@@ -1921,6 +1938,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	blindingsquirter: {
 		name: "Blinding Squirter",
+		viable: false,
 		type: "Lemon",
 		category: "Status",
 		basePower: 0,
@@ -1955,7 +1973,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		accuracy: true,
 		pp: 10,
 		desc: "User switches out. Incoming Diamond Hand: 30% heal.",
-		shortDesc: "User switches out. Incoming Diamond Hand: 30% heal.",
+		shortDesc: "User switches. Incoming Diamond Hand: 30% heal.",
 		priority: -2,
 		flags: {metronome: 1},
 		onTry(source) {
@@ -2046,7 +2064,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		accuracy: 100,
 		pp: 10,
 		desc: "50% chance to lower target's Def by 1 stage, 100% if target healed.​",
-		shortDesc: "50% chance to lower target's Def by 1 stage, 100% if target healed.​",
+		shortDesc: "50% chance for -1 Def, 100% if target healed.​​",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, pokemon, move) {
@@ -2068,6 +2086,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	corrosivegus: {
 		name: "Corrosive Gus",
+		viable: false,
 		type: "Normal",
 		category: "Status",
 		basePower: 0,
@@ -2173,10 +2192,10 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		basePower: 0,
 		accuracy: true,
 		pp: 5,
-		desc: "Raises Attack, Sp. Attack, Speed, accuracy by 1. User loses 1/8 HP.",
-		shortDesc: "Raises Attack, Sp. Attack, Speed, accuracy by 1. User loses 1/8 HP.",
+		desc: "Raises Atk/SpA/Spe/acc by 1. User loses 1/8 HP.",
+		shortDesc: "Raises the user's Attack, Sp. Attack, Speed, accuracy by 1, but user takes 1/8 HP in damage.",
 		priority: 0,
-		flags: {snatch: 1, metronome: 1, contact: 1},
+		flags: {snatch: 1, metronome: 1},
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Bulk Up", target);
@@ -2257,11 +2276,11 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 				delete targetSideConditions[id];
 				success = true;
 			}
-			if (target.side.fishingTokens > 0 || source.side.fishingTokens > 0) {
-				const tempT = target.side.fishingTokens;
-				const tempS = source.side.fishingTokens;
-				target.side.removeFishingTokens(tempT);
-				target.side.addFishingTokens(tempS);
+			if (source.side.foe.fishingTokens > 0 || source.side.fishingTokens > 0) {
+				const tempT = source.side.foe.fishingTokens || 0;
+				const tempS = source.side.fishingTokens || 0;
+				source.side.foe.removeFishingTokens(tempT);
+				source.side.foe.addFishingTokens(tempS);
 				source.side.removeFishingTokens(tempS);
 				source.side.addFishingTokens(tempT);
 			}
@@ -2292,7 +2311,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.add('-anim', pokemon, "Body Slam", target);
 		},
 		onAfterMoveSecondarySelf(pokemon, target, move) {
-			if (!target || target.fainted || target.hp <= 0) this.heal(pokemon.maxhp / 6, pokemon, target, move);
+			if (!target || target.fainted || target.hp <= 0) this.heal(pokemon.maxhp / 8, pokemon, target, move);
 		},
 		secondary: null,
 		target: "normal",
@@ -2301,7 +2320,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		name: "Brainrot Cudgel",
 		type: "Silly",
 		category: "Physical",
-		basePower: 50,
+		basePower: 70,
 		accuracy: 100,
 		pp: 10,
 		desc: "Always results in a critical hit.",
@@ -2372,6 +2391,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			if (!pokemon.side.trumpcard) pokemon.side.trumpcard = 0;
 			const bp = move.basePower + 20 * pokemon.side.trumpcard;
 			this.debug('BP: ' + bp);
+			this.add('-message', `${move.name} has ${bp} BP!`);
 			return bp;
 		},
 		accuracy: 100,
@@ -2576,6 +2596,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "normal",
 	},
 	fertilesoil: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
@@ -2608,6 +2629,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	epicbeam: {
 		name: "Epic Beam",
+		viable: false,
 		type: "Ice",
 		category: "Status",
 		basePower: 0,
@@ -2667,6 +2689,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	chaospotion: {
 		name: "Chaos Potion",
+		viable: false,
 		type: "Psychic",
 		category: "Status",
 		basePower: 0,
@@ -2717,6 +2740,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	graveyard: {
 		name: "Graveyard",
+		viable: false,
 		type: "Ghost",
 		category: "Status",
 		basePower: 0,
@@ -2766,6 +2790,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 	},
 	citrusbomb: {
+		viable: false,
 		accuracy: 85,
 		basePower: 60,
 		category: "Special",
@@ -3120,6 +3145,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	energytank: {
 		name: "Energy Tank",
+		viable: false,
 		type: "Steel",
 		category: "Status",
 		basePower: 0,
@@ -3169,8 +3195,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		basePower: 100,
 		category: "Physical",
 		name: "Baking Blast",
-		desc: "+2 SpD on contact with user before it moves.",
-		shortDesc: "+2 SpD on contact with user before it moves.",
+		desc: "+2 Def/+1 Acc on contact with user before it moves.",
+		shortDesc: "+2 Def/+1 Acc on contact with user before it moves.",
 		pp: 15,
 		priority: -3,
 		flags: {protect: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1, bullet: 1},
@@ -3236,7 +3262,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	//slate 9
 	trumpcard: {
 		inherit: true,
-		desc: "More power the fewer PP this move has left. Now has 40/60/90/120/250 base power, respectively.",
+		desc: "More power the fewer PP this move has left. Now has 40/60/90/120/250 base power, respectively. This move becomes a physical attack if the user's Attack is greater than its Special Attack, including stat stage changes.",
+		shortDesc: "Phys if Atk > SpA, 40/60/90/150/250 BP per -PP.",
 		basePowerCallback(source, target, move) {
 			const callerMoveId = move.sourceEffect || move.id;
 			const moveSlot = callerMoveId === 'instruct' ? source.getMoveData(move.id) : source.getMoveData(callerMoveId);
@@ -3249,7 +3276,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 					bp = 250;
 					break;
 				case 1:
-					bp = 120;
+					bp = 150;
 					break;
 				case 2:
 					bp = 90;
@@ -3267,15 +3294,17 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			return bp;
 		},
 		onPrepareHit(target, source, move) {
+			if (move.multihit) return;
 			if (!source.side.trumpcard) source.side.trumpcard = 0;
 			source.side.trumpcard ++;
-			console.log(source.name + " " + source.side.trumpcard);
 		},
 		onTryHit(target, source, move) {
 			if (!move.multihit) return;
 			if (!source.side.trumpcard) source.side.trumpcard = 0;
 			source.side.trumpcard ++;
-			console.log(source.name + " " + source.side.trumpcard);
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)) move.category = 'Physical';
 		},
 	},
 	racism2: {
@@ -3360,8 +3389,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		category: "Physical",
 		basePower: 0,
 		damageCallback(pokemon, target) {
-			const nonVanilla = ["Anarlvet",  "Kingler-Mega",  "microwave",  "Lytlegai",  "Ohmyrod",  "Big Crammer",  "Samurott-Sinnoh",  "Goomba",  "Fridgile",  "Melmetal 2",  "Pidown",  "Kurayami",  "Zelda",  "Drigike",  "Phish",  "Smelmetal",  "Bondra",  "Tangette-Eternal",  "Donmigo",  "Dragoone",  "Collachet",  "Guiltrism",  "Swooliobat",  "Electrode-Mega",  "Mario Kart Wii",  "Impalpitoad",  "Scrubby",  "Ogerpon-Cornerstone",  "palpitoad is so cool",  "Moltres-Mega",  "Jirachitwo",  "Shinx-Fishing",  "Conquescape",  "Daiyakuza",  "Pokestar Fisherman",  "Magnegiri",  "mario",  "Contamicow",  "Whonhef",  "Fish Factory",  "cowboy_bandido",  "Pokestar Giant",  "Richard Petty",  "Impidimp-Mega",  "Lemon",  "Fishing Zombie",  "Pokestar MT",  "Margaret Thatcher",  "Flesh Valiant",  "Flesh Valiant-Mega",  "Ronald Reagan",  "Lime Lips",  "Lemotic",  "Zestii",  "Rawring Moon",  "Boogerpon-CLOWNerstone",  "Keisberg-IF",  "Apple's Newest Emoji",  "Lemon Fish",  "Goddease",  "Jableye",  "Kyrum",  "Raccoon",  "Lucario-Calm",  "Nedontrol",  "Princirang",  "Iron Clown",  "The Pearl Hand",  "McFish",  "Applwirm",  "minun and plusle :D", "Traike", "Dr. Liberty", "Sunflora-Grave", "Hydralemon", "Hiveweb", "Syndican\'t", "Fish Marketing 3", "Lemonganium", "Carnivine-IF", "Grumpig", "Impromancer", "Pander Dragoon", "Soruarc", "Skibidragon", "Hitmontop-Mega", "Porygon-Z-Mega", "Furumo", "mega man", "Fudgesaur", "Fudgesaur-Mega", "darkpoison", "Sigma Rice Lion", "Lickilord", "Citrus Jams", "Everhál", "Grimace", "Pyroaring", "Tyler the Creator"];
-			return nonVanilla.includes(target.baseSpecies.name) ? 200 : 150;
+			return !this.dex.mod('gen9').species.get(target.baseSpecies.id).exists ? 200 : 150;
 		},
 		accuracy: 90,
 		pp: 5,
@@ -3419,7 +3447,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		accuracy: 100,
 		pp: 5,
 		desc: "Hits all adjacent Pokemon. User faints and gains 3 Fishing Tokens.",
-		shortDesc: "Hits all adjacent Pokemon. User faints and gains 3 Fishing Tokens.",
+		shortDesc: "User faints and gains 3 Fishing Tokens.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		selfdestruct: "always",
@@ -3434,7 +3462,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			source.side.addFishingTokens(3);
 		},
 		secondary: null,
-		target: "normal",
+		target: "allAdjacent",
 	},
 	fuckaroundandfindout: {
 		name: "Fuck Around and Find Out",
@@ -3513,7 +3541,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		category: "Physical",
 		basePower: 20,
 		accuracy: 100,
-		pp: 20,
+		pp: 10,
 		desc: "Steals the target's item if user is not holding one. User switches out.",
 		shortDesc: "Steals the target's item if user is not holding one. User switches out.",
 		priority: 0,
@@ -3525,19 +3553,21 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 		onAfterHit(target, source, move) {
 			if (source.item || source.volatiles['gem']) {
-				return;
+				const item = target.takeItem();
+				this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
+			} else {
+				const yourItem = target.takeItem(source);
+				if (!yourItem) {
+					return;
+				}
+				if (!this.singleEvent('TakeItem', yourItem, target.itemState, source, target, move, yourItem) ||
+					!source.setItem(yourItem)) {
+					target.item = yourItem.id; // bypass setItem so we don't break choicelock or anything
+					return;
+				}
+				this.add('-enditem', target, yourItem, '[silent]', '[from] move: Snag Phone', '[of] ' + source);
+				this.add('-item', source, yourItem, '[from] move: Snag Phone', '[of] ' + target);
 			}
-			const yourItem = target.takeItem(source);
-			if (!yourItem) {
-				return;
-			}
-			if (!this.singleEvent('TakeItem', yourItem, target.itemState, source, target, move, yourItem) ||
-				!source.setItem(yourItem)) {
-				target.item = yourItem.id; // bypass setItem so we don't break choicelock or anything
-				return;
-			}
-			this.add('-enditem', target, yourItem, '[silent]', '[from] move: Snag Phone', '[of] ' + source);
-			this.add('-item', source, yourItem, '[from] move: Snag Phone', '[of] ' + target);
 		},
 		secondary: null,
 		target: "normal",
@@ -3559,6 +3589,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Rock Blast", target);
 		},
+		multihit: [2, 5],
 		secondary: null,
 		target: "normal",
 	},
@@ -3774,8 +3805,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		target: "self",
 		type: "Water",
 	},
-	floatsamhook: {
-		name: "Floatsam Hook",
+	flotsamhook: {
+		name: "Flotsam Hook",
 		type: "Water",
 		category: "Physical",
 		basePower: 85,
@@ -3790,7 +3821,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.add('-anim', pokemon, "Liquidation", target);
 		},
 		onModifyMove(move, pokemon) {
-			move.critRatio = pokemon.side.fishingTokens;
+			move.critRatio += pokemon.side.fishingTokens;
 		},
 		secondary: null,
 		target: "normal",
@@ -3837,6 +3868,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	catchysong: {
 		name: "Catchy Song",
+		viable: false,
 		type: "Silly",
 		category: "Status",
 		basePower: 0,
@@ -3882,8 +3914,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		basePower: 0,
 		category: "Status",
 		name: "Bloom Desire",
-		desc: "2 turns: 2/3 of user's max HP is restored, cure status.",
-		shortDesc: "2 turns: 2/3 of user's max HP is restored, cure status.",
+		desc: "2 turns: 2/3 user's max HP is restored, cure status.",
+		shortDesc: "2 turns: 2/3 user's max HP is restored, cure status.",
 		pp: 5,
 		priority: 0,
 		flags: { snatch: 1, heal: 1, metronome: 1 },
@@ -3893,14 +3925,9 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.add('-anim', pokemon, "Wish", target);
 		},
 		condition: {
+			duration: 2,
 			onStart(pokemon, source) {
 				this.effectState.hp = source.maxhp * 2/3;
-				this.effectState.turns = 2;
-			},
-			onResidualOrder: 4,
-			onResidual(side) {
-				if (this.effectState.turns === 0) side.removeSlotCondition(this.getAtSlot(this.effectState.sourceSlot), 'bloomdesire');
-				else this.effectState.turns --;
 			},
 			onEnd(target) {
 				if (target && !target.fainted) {
@@ -3920,6 +3947,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	acidrain: {
 		name: "Acid Rain",
+		viable: false,
 		type: "Lemon",
 		category: "Status",
 		basePower: 0,
@@ -4005,7 +4033,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		shortDesc: "Hits two turns after being used.",
 		pp: 10,
 		priority: 0,
-		flags: { allyanim: 1, metronome: 1, futuremove: 1 },
+		flags: { allyanim: 1, metronome: 1, futuremove: 1, fishing: 1},
 		ignoreImmunity: true,
 		onTry(source, target) {
 			if (!target.side.addSlotCondition(target, 'futuremove')) return false;
@@ -4019,7 +4047,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 					basePower: 120,
 					category: "Special",
 					priority: 0,
-					flags: { allyanim: 1, metronome: 1, futuremove: 1 },
+					flags: { allyanim: 1, metronome: 1, futuremove: 1, fishing: 1},
 					ignoreImmunity: false,
 					effectType: 'Move',
 					type: 'Water',
@@ -4034,6 +4062,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		contestType: "Clever",
 	},
 	stealthanvils: {
+		viable: false,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
@@ -4079,7 +4108,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		},
 		multihit: [2, 5],
 		onModifyMove(move, pokemon) {
-			if (pokemon.flurry >= 5) move.multihit = 5;
+			if (pokemon.flurry >= 4) move.multihit = 5;
 		},
 		onAfterMove(pokemon) {
 			if (!pokemon.flurry) pokemon.flurry = 0;
@@ -4095,8 +4124,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		basePower: 95,
 		accuracy: true,
 		pp: 10,
-		desc: "1.2x power in weather or terrain. Physical if Atk > SpA.",
-		shortDesc: "1.2x power in weather or terrain. Physical if Atk > SpA.",
+		desc: "1.2x power in weather/terrain. Physical if Atk > SpA.",
+		shortDesc: "1.2x power in weather/terrain. Physical if Atk > SpA.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, pokemon, move) {
@@ -4153,7 +4182,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		pp: 69,
 		noPPBoosts: true,
 		desc: "Changes the targets's primary type to Flying and adds the Bird volatile.",
-		shortDesc: "Changes the targets's primary type to Flying and adds Bird.",
+		shortDesc: "Targets's primary type = Flying, adds Bird.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1, disaster: 1, wind: 1},
 		onPrepareHit(target, pokemon, move) {
@@ -4175,6 +4204,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 	},
 	greatestachievement: {
 		name: "Greatest Achievement",
+		viable: false,
 		type: "Silly",
 		category: "Status",
 		basePower: 0,
@@ -4293,7 +4323,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		desc: "Rolls a d20. Damage is the result of the roll’s square root cubed which is then multiplied by 2; for example, a roll of 10 would result in a base power of 63.24. Rolls above 10 add an additional 10 BP. Rolling a 1 lowers the user's Speed by 1. Rolling a 20 always results in a critical hit.",
 		shortDesc: "Rolls a d20 for damage.",
 		onModifyMove(move, pokemon) {
-			const i = this.random(1, 20);
+			const i = this.random(1, 21);
 			const a = (i == 8 || i == 18) ? 'an' : 'a';
 			this.add('-message', `${pokemon.name} rolled ${a} ${i}!`);
 			
@@ -4305,6 +4335,522 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			if (i === 20) move.willCrit = true;
 		},
 		onUseMoveMessage: null,
+	},
+	
+	//slate 12
+	lightningstrike: {
+		name: "Lightning Strike",
+		type: "Electric",
+		category: "Physical",
+		basePower: 90,
+		basePowerCallback(pokemon, target, move) {
+			if (target.newlySwitched || this.queue.willMove(target)) {
+				this.debug('Payback NOT boosted');
+				return move.basePower;
+			}
+			this.debug('Payback damage boost');
+			return 120;
+		},
+		accuracy: 100,
+		pp: 10,
+		desc: "120 BP if the user moves after the target.",
+		shortDesc: "120 BP if the user moves after the target.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Volt Tackle", target);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	ephemeralprism: {
+		name: "Ephemeral Prism",
+		type: "Stellar",
+		category: "Special",
+		basePower: 105,
+		accuracy: true,
+		pp: 15,
+		desc: "This move's typing matches the type of the move the user used previously.",
+		shortDesc: "Type changes to the user's last move.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Tera Starstorm", target);
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.previousMove) move.type = pokemon.previousMove.type;
+		},
+		secondary: null,
+		target: "normal",
+	},
+	twoguysonthemoon: {
+		name: "Two guys on the moon",
+		type: "Rock",
+		category: "Physical",
+		basePower: 85,
+		accuracy: 100,
+		pp: 15,
+		desc: "If this move KOs a Pokemon, kill that Pokemon instead (killing a Pokemon adds 'dead' to its name). This move has the Gen 1 1/256 miss chance. If this move misses, a blurb plays.",
+		shortDesc: "On KO: adds 'dead' to the target's name. 1/256 miss.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Rock Wrecker", target);
+		},
+		onTry(source, target) {
+			if (this.randomChance(255, 256)) return;
+			this.add('-miss', target, source);
+			this.hint("In Gen 1, moves with 100% accuracy can still miss 1/256 of the time.");
+			return null;
+		},
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (!target || target.fainted || target.hp <= 0) {
+				if (!target.set.name.endsWith(" (dead)")) {
+					target.set.name += " (dead)";
+				}
+			}
+		},
+		secondary: null,
+		target: "normal",
+	},
+	releasethebees: {
+		name: "Release the Bees",
+		type: "Bug",
+		category: "Special",
+		basePower: 90,
+		accuracy: 100,
+		pp: 10,
+		desc: "On hit, chooses the following effect to occur, determined by the result of calculating Turn Count % 5:\n1. Bug type is added to target's types\n2. Target gets poisoned\n3. User follows up with using Infestation on the target\n4. Target gets forced out at end of turn\n0. Target hits itself with Echoed Voice.",
+		shortDesc: "Effect depends on turn count.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Attack Order", target);
+		},
+		onAfterHit(target, source, move) {
+			switch (this.turn % 5) {
+				case 1:
+					if (target.hasType('Bug')) return;
+					if (!target.addType('Bug')) return;
+					this.add('-start', target, 'typeadd', 'Bug', '[from] move: Release the Bees');
+					break;
+				case 2:
+					target.trySetStatus('psn', source);
+					break;
+				case 3:
+					this.actions.useMove('infestation', source);
+					break;
+				case 4:
+					target.addVolatile('releasethebees');
+					break;
+				default:
+					this.actions.useMove('echoedvoice', target, target);
+					break;
+			}
+		},
+		condition: {
+			duration: 1,
+			onEnd(pokemon) {
+				pokemon.forceSwitchFlag = true;
+			},
+		},
+		secondary: null,
+		target: "normal",
+	},
+	blueshell: {
+		name: "Blue Shell",
+		type: "Silly",
+		category: "Physical",
+		basePower: 150,
+		accuracy: 100,
+		pp: 5,
+		desc: "Can only be used if your opponent is winning (they have less mons fainted than you). This move cannot be used twice in a row.",
+		shortDesc: "User must have more fainted mons. Can't use twice.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1,},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Fling", target);
+			this.add('-anim', target, "Explosion", target);
+		},
+		onTry(source) {
+			if (source.side.totalFainted > source.side.foe.totalFainted) {
+				return;
+			}
+			this.attrLastMove('[still]');
+			this.add('-fail', source, 'move: Blue Shell');
+			this.hint("This move can only be used if you have more fainted mons than the opponent.");
+			return null;
+		},
+		secondary: null,
+		target: "normal",
+	},
+	krowzone: {
+		name: "Krow Zone",
+		type: "Dark",
+		category: "Status",
+		basePower: 0,
+		accuracy: true,
+		pp: 5,
+		desc: "Uses up all Fishing Tokens on the user's side of the field. For every Fishing Token above 3 on the user's side of the field, sets up Krow Zone on the opponent's side of the field for one turn (Sea of Fire clone but immune to Court Change and hits Fire-types too). If there's less than 3 Fishing Tokens on the user's side of the field, does nothing.",
+		shortDesc: "Sets Krow Zone for (token - 3) turns.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, snatch: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Rain Dance", target);
+		},
+		onTry(source, target, move) {
+			if (source.side.fishingTokens < 3) return false;
+			(move as any).krowZoneDuration = source.side.fishingTokens - 3;
+			source.side.removeFishingTokens(source.side.fishingTokens);
+		},
+		sideCondition: 'krowzone',
+		condition: {
+			durationCallback(targetSide, source, effect) {
+				return (effect as any)?.krowZoneDuration ?? 1;
+			},
+			onSideStart(targetSide) {
+				this.add('-sidestart', targetSide, 'Krow Zone');
+			},
+			onResidualOrder: 5,
+			onResidualSubOrder: 1,
+			onResidual(pokemon) {
+				this.damage(pokemon.baseMaxhp / 8, pokemon);
+			},
+			onSideResidualOrder: 26,
+			onSideResidualSubOrder: 8,
+			onSideEnd(targetSide) {
+				this.add('-sideend', targetSide, 'Krow Zone');
+			},
+		},
+		secondary: null,
+		target: "foeSide",
+	},
+	paraboliccharge: {
+		inherit: true,
+		basePower: 75,
+	},
+	bigbuckler: {
+		name: "Big Buckler",
+		type: "Fairy",
+		category: "Physical",
+		basePower: 85,
+		accuracy: 100,
+		pp: 10,
+		desc: "Lowers the target's Defense by 1 stage if they are Big, lower their Attack by 1 stage if not.",
+		shortDesc: "Target's Def -1 if Big, Atk -1 if not.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Spirit Break", target);
+		},
+		onAfterHit(target, source, move) {
+			if (target.volatiles['bigbutton']) this.boost({ def: -1 }, target, source, move);
+			else this.boost({ atk: -1 }, target, source, move);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	sourshot: {
+		name: "Sour Shot",
+		type: "Lemon",
+		category: "Physical",
+		basePower: 85,
+		accuracy: 90,
+		pp: 15,
+		desc: "If Acid Rain is active, this move never misses and always crits.",
+		shortDesc: "Acid Rain: never misses, always crits.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Snipe Shot", target);
+		},
+		onModifyMove(move, pokemon, target) {
+			if (pokemon?.effectiveWeather() === 'acidrain') {
+				move.accuracy = true;
+				move.willCrit = true;
+			}
+		},
+		secondary: null,
+		target: "normal",
+	},
+	ohmyroooodwaaaaaaaaaanisfokifnouh: {
+		name: "OH MY ROOOOD WAAAAAAAAAANISFOKIFNOUH",
+		type: "Water",
+		category: "Physical",
+		basePower: 150,
+		accuracy: 100,
+		pp: 1,
+		desc: "User faints. Removes hazards from the user's side.",
+		shortDesc: "User faints. Removes hazards from the user's side.",
+		priority: 1,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		selfdestruct: 'always',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Wave Crash", target);
+		},
+		onHit(target, source, move) {
+			if (!move.hasSheerForce) {
+				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'fertilesoil'];
+				for (const condition of sideConditions) {
+					if (source.side.removeSideCondition(condition)) {
+						this.add('-sideend', source.side, this.dex.conditions.get(condition).name, '[from] move: OH MY ROOOOD WAAAAAAAAAANISFOKIFNOUH', '[of] ' + source);
+					}
+				}
+			}
+		},
+		secondary: null,
+		target: "normal",
+	},
+	miniorshower: {
+		name: "Minior Shower",
+		type: "Stellar",
+		category: "Special",
+		basePower: 110,
+		accuracy: 100,
+		pp: 10,
+		desc: "If used by Meteor form Minior, it transforms into its Core form and the move's type matches its current color's secondary type. Stellar Type if the user doesn't have a valid Core form for whatever reason. Phys if Atk > SpA.",
+		shortDesc: "Minior: changes to Core, type of user's secondary type. Phys if Atk > SpA.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Meteor Beam", target);
+		},
+		onTry(source) {
+			if (source.species.baseSpecies === 'Minior-Meteor') {
+				return;
+			}
+			this.attrLastMove('[still]');
+			this.add('-fail', source, 'move: Minior Shower');
+			this.hint("Only a Pokemon whose base form is Minior can use this move.");
+			return null;
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)) move.category = 'Physical';
+		},
+		onModifyType(move, pokemon) {
+			if (pokemon.species.baseSpecies !== 'Minior-Meteor' || pokemon.transformed) return;
+			switch (pokemon.set.teraType) {
+				case 'Fire':
+					pokemon.formeChange('Minior');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Ground':
+					pokemon.formeChange('Minior-Orange');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Lemon':
+					pokemon.formeChange('Minior-Yellow');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Silly':
+					pokemon.formeChange('Minior-Green');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Flying':
+					pokemon.formeChange('Minior-Blue');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Water':
+					pokemon.formeChange('Minior-Indigo');
+					move.type = pokemon.set.teraType;
+					break;
+				case 'Ghost':
+					pokemon.formeChange('Minior-Violet');
+					move.type = pokemon.set.teraType;
+					break;
+				default:
+					move.type = 'Stellar';
+			}
+		},
+		secondary: null,
+		target: "normal",
+	},
+	drippyblade: {
+		name: "Drippy Blade",
+		type: "Water",
+		category: "Special",
+		overrideDefensiveStat: 'def',
+		basePower: 120,
+		accuracy: 100,
+		pp: 5,
+		desc: "Consumes 2 fishing tokens to use, fails if you don't have enough tokens. No cost if the user is Kanon-Blue-Sea. Hits the target's Defense instead of Special Defense.",
+		shortDesc: "Costs 2 tokens unless Kanon-Blue-Sea. Hits Def.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1, contact: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Aqua Cutter", target);
+		},
+		onTry(source) {
+			return source.species.name === 'Kanon-Blue-Sea' || source.side.removeFishingTokens(2);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	ashflick: {
+		name: "Ash Flick",
+		type: "Fire",
+		category: "Physical",
+		basePower: 65,
+		accuracy: 100,
+		pp: 10,
+		desc: "50% chance to burn the target.",
+		shortDesc: "50% chance to burn the target.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, defrost: 1, bullet: 1, reflectable: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Lava Plume", target);
+		},
+		secondary: {
+			chance: 50,
+			status: 'brn',
+		},
+		target: "normal",
+	},
+	flush: {
+		name: "Flush",
+		type: "Water",
+		category: "Special",
+		basePower: 90,
+		accuracy: true,
+		pp: 10,
+		desc: "Opponent takes hazard damage as if it had just switched into the field.",
+		shortDesc: "Target is affected by hazards.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Whirlpool", target);
+		},
+		onAfterHit(target, source) {
+			const targetSide = source.side.foe;
+			if (targetSide.getSideCondition('stealthrock')) {
+				if (target.hasItem('heavydutyboots') || target.hasAbility('divininghorn')) return;
+				const typeMod = this.clampIntRange(target.runEffectiveness(this.dex.getActiveMove('stealthrock')), -6, 6);
+				this.damage(target.maxhp * Math.pow(2, typeMod) / 8);
+				this.add('-message', `Pointed stones dug into ${target.name}!`);
+			}
+			if (targetSide.getSideCondition('spikes')) {
+				if (!target.isGrounded() || target.hasAbility('divininghorn')) return;
+				if (target.hasItem('heavydutyboots')) return;
+				const damageAmounts = [0, 3, 4, 6];
+				this.damage(damageAmounts[this.effectState.layers] * target.maxhp / 24);
+				this.add('-message', `${target.name} was hurt by the spikes!`);
+			}
+			if (targetSide.getSideCondition('toxicspikes')) {
+				if (!target.isGrounded() || target.hasAbility('divininghorn')) return;
+				if (target.hasType('Poison')) {
+					this.add('-sideend', target.side, 'move: Toxic Spikes', `[of] ${target}`);
+					target.side.removeSideCondition('toxicspikes');
+				} else if (target.hasType('Steel') || target.hasItem('heavydutyboots')) {
+					// do nothing
+				} else if (this.effectState.layers >= 2) {
+					target.trySetStatus('tox', source);
+				} else {
+					target.trySetStatus('psn', source);
+				}
+			}
+			if (targetSide.getSideCondition('stickyweb')) {
+				if (!target.isGrounded() || target.hasItem('heavydutyboots') || target.hasAbility('divininghorn')) return;
+				this.add('-activate', target, 'move: Sticky Web');
+				this.boost({ spe: -1 }, target, source, this.dex.getActiveMove('stickyweb'));
+			}
+			if (targetSide.getSideCondition('fertilesoil')) {
+				if (target.hasType('Grass') || target.hasItem('heavydutyboots') || target.hasAbility('divininghorn')) return;
+				if (target.adjacentFoes().length === 0) return;
+				const seedSource = this.sample(target.adjacentFoes());
+				target.addVolatile('leechseed', seedSource);
+				target.side.removeSideCondition('fertilesoil');
+				this.add('-sideend', target.side, 'move: Fertile Soil', '[of] ' + target);
+			}
+		},
+		secondary: null,
+		target: "normal",
+	},
+	advertising: {
+		name: "Advertising",
+		type: "Electric",
+		category: "Special",
+		basePower: 25,
+		accuracy: 100,
+		pp: 10,
+		desc: "Hits 3-5 times. If there's 5 or more Fishing Tokens on the user's side, hits 3 times.",
+		shortDesc: "Hits 3-5 times. 5+ tokens: 3 times.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		multihit: [3, 5],
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Electro Ball", target);
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.side.fishingTokens >= 5) move.multihit = 3;
+		},
+		secondary: null,
+		target: "normal",
+	},
+	killtoken: {
+		name: "Kill Token",
+		type: "Dark",
+		category: "Physical",
+		basePower: 25,
+		basePowerCallback(pokemon, target, move) {
+			return Math.min(250, 25 + 25 * pokemon.side.fishingTokens);
+		},
+		accuracy: 100,
+		pp: 5,
+		desc: "Requires 3 Fishing Tokens to use. +25 BP per token. Consumes 3 Fishing Tokens after moving. (Caps at 250).",
+		shortDesc: "Spends 3 tokens. +25 BP per token, max 250 BP.",
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Malicious Moonsault", target);
+		},
+		onTry(source) {
+			return source.side.fishingTokens >= 3;
+		},
+		onAfterHit(target, source) {
+			source.side.removeFishingTokens(3);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	yggdrasiljusticestrike: {
+		name: "Yggdrasil Justice Strike",
+		type: "Dragon",
+		category: "Physical",
+		basePower: 150,
+		accuracy: true,
+		pp: 1,
+		desc: "User heals 100% HP if 6 Diamond Hand members.",
+		shortDesc: "User heals 100% HP if 6 Diamond Hand members.",
+		priority: 0,
+		flags: {},
+		isZ: "everhliumz",
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Clangorous Soulblaze", target);
+		},
+		self: {
+			onHit(source) {
+				const diamondHand = source.side.pokemon.filter(p => p !== source && p.baseSpecies.diamondHand);
+				if (diamondHand.length === 5) this.heal(source.baseMaxhp);
+			},
+		},
+		secondary: null,
+		target: "normal",
 	},
 	
 	//silly shit
@@ -4625,10 +5171,8 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			onEntryHazard(pokemon) {
 				if (pokemon.baseSpecies.diamondHand) {
 					if (pokemon.hasAbility('stillwater')) pokemon.side.addFishingTokens(3);
-					else {
-						const bestStat = pokemon.getBestStat(true, true);
-						this.boost({[bestStat]: 1}, pokemon);
-					}
+					const bestStat = pokemon.getBestStat(true, true);
+					this.boost({[bestStat]: 1}, pokemon);
 					pokemon.side.removeSideCondition('madnesscounter');
 					this.add('-sideend', pokemon.side, 'move: Madness Counter', '[of] ' + pokemon);
 				}
@@ -4768,7 +5312,51 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 			this.add('-anim', pokemon, "", target);
 		},
 		secondary: null,
-		target: "Flying",
+		target: "normal",
+	},
+	honk: {
+		name: "Honk",
+		type: "Silly",
+		category: "Special",
+		basePower: 60,
+		accuracy: 100,
+		pp: 1,
+		shortDesc: "No additional effect.",
+		viable: false,
+		priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, sound: 1, nosketch: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Bug Buzz", target);
+		},
+		secondary: null,
+		target: "normal",
+	},
+	transspikes: {
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Trans Spikes",
+		pp: 20,
+		priority: 0,
+		flags: {reflectable: 1, nonsky: 1, metronome: 1, mustpressure: 1, nosketch: 1},
+		sideCondition: 'abomacarespikes',
+		condition: {
+			// this is a side condition
+			onSideStart(side) {
+				this.add('-sidestart', side, 'Trans Spikes', '[silent]');
+			},
+			onEntryHazard(pokemon) {
+				if (pokemon.species.trans) this.boost({ spe: 1 }, pokemon, pokemon);
+				pokemon.side.removeSideCondition('transspikes');
+				this.add('-sideend', pokemon.side, 'move: Trans Spikes', '[of] ' + pokemon, '[silent]');
+			},
+		},
+		secondary: null,
+		target: "allySide",
+		type: "Fairy",
+		zMove: {boost: {def: 1}},
+		contestType: "Clever",
 	},
 
 	//vanilla moves

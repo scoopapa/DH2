@@ -40,10 +40,16 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 		name: "Big Button Rule",
 		effectType: "Rule",
 		desc: `Pok&eacute;mon who have turned Big will remain Big when switched out.`,
+		onBegin() {
+			this.add('rule', 'Big Button Rule: Pokemon who have turned Big will remain Big when switched out');
+		},
 		onSwitchIn(pokemon) {
 			if (pokemon.big) {
 				pokemon.addVolatile('bigbutton');
 			}
+		},
+		onAfterMove(pokemon, target, move) {
+			pokemon.previousMove = move;
 		},
 	},
 	milfrule: {
@@ -51,9 +57,10 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 		effectType: "Rule",
 		desc: `Pok&eacute;mon with the ability MILF will add 2 Fishing Tokens at the beginning of the battle.`,
 		onBegin() {
+			this.add('rule', 'MILF Rule: Pokemon with the ability MILF will add 2 Fishing Tokens at the beginning of the battle');
 			for (const side of this.sides) {
 				for (const pokemon of side.pokemon) {
-					if (pokemon.set.ability === 'M I L F') side.addFishingTokens(2);
+					if (pokemon.set.ability === 'MILF') side.addFishingTokens(2);
 				}
 			}
 		},
@@ -62,6 +69,9 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 		name: "Ohmyrod Rule",
 		effectType: "Rule",
 		desc: `Ohmyrod gets a special message when switching in.`,
+		onBegin() {
+			this.add('rule', 'Ohmyrod Rule: Ohmyrod gets a special message when switching in');
+		},
 		onSwitchIn(pokemon) {
 			if (pokemon.baseSpecies.baseSpecies === 'Ohmyrod') {
 				this.add('-message', 'it is ohmyrod time :D');
@@ -110,13 +120,16 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 		effectType: "Rule",
 		desc: `Spooky Secret Clause`,
 		onAfterMove(pokemon, target, move) {
-			if(pokemon.metronome >= 26) pokemon.side.win();
+			if(pokemon.metronome >= 26) this.win(pokemon.side);
 		},
 	},
 	ilovehisuirule: {
 		effectType: 'Rule',
 		name: 'I Love Hisui Rule',
 		desc: "Zorua-Hisui can't put Nasty Plot on its moveset. Adds Nasty Plot to Zorua-Hisui's moveset.",
+		onBegin() {
+			this.add('rule', 'I Love Hisui Rule: Adds Nasty Plot to Zorua-Hisui\'s moveset');
+		},
 		onValidateTeam(team, format) {
 			for (const set of team) {
 				if (set.species === 'Zorua-Hisui' && set.moves.some(m => m === 'Nasty Plot')) {
@@ -148,6 +161,9 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 		name: "Circall Rule",
 		effectType: "Rule",
 		desc: `Circall with a special moveset transforms.`,
+		onBegin() {
+			this.add('rule', 'Circall Rule: Circall with a special moveset transforms');
+		},
 		onSwitchIn(pokemon) {
 			if (pokemon.species.id === 'circall' && 
 				pokemon.baseMoves.indexOf('stankyleg') >= 0 &&
@@ -156,6 +172,16 @@ export const Rulesets: {[k: string]: ModdedFormatData} = {
 				pokemon.baseMoves.indexOf('ohmygoooodwaaaaaaaaaanisfokifnouh') >= 0 &&
 				pokemon.hasAbility('bloodlinegreatestachievement')) {
 				pokemon.formeChange('Wario-Forbidden-One', null, true);
+			}
+		},
+	},
+	honorstudenthelper: {
+		effectType: 'Rule',
+		name: 'honor student helper',
+		desc: `helper function to properly trigger honor student`,
+		onSwitchOut(pokemon) {
+			if ((pokemon.baseSpecies as any).diamondHand) {
+				pokemon.side.addSlotCondition(pokemon, 'diamondhand');
 			}
 		},
 	},

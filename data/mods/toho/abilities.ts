@@ -441,28 +441,11 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		shortDesc: "Consuming a berry increases Atk. by one stage.",
 	},
 	lunatictorch: {
-		onModifyDamage(damage, source, target, move) {
-			if (!this.field.isTerrain('psychicterrain') || source.hasItem('utilityumbrella')) return;
-			if (move.type === 'Fire') {
-				return this.chainModify(1.5);
-			}
-			if (move.type === 'Water') {
-				return this.chainModify(0.5);
-			}
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (!this.field.isTerrain('psychicterrain') || target.hasItem('utilityumbrella')) return;
-			if (move.type === 'Fire' && !source.hasAbility('lunatictorch')) {
-				return this.chainModify(1.5);
-			}
-			if (move.type === 'Water' && !source.hasAbility('lunatictorch')) {
-				return this.chainModify(0.5);
-			}
-		},
-		onImmunity(type, pokemon) {
-			if (!this.field.isTerrain('psychicterrain') || pokemon.hasItem('utilityumbrella')) return;
-			if (type === 'frz') return false;
-		},
+		onWeatherModifyDamage(damage, attacker, defender, move) {
+            		if (this.field.weather !== 'sunnyday' && this.field.isTerrain('psychicterrain')) {
+                	(this.dex.conditions.getByID('sunnyday' as ID) as any).onWeatherModifyDamage.call(this, damage, attacker, defender, move);
+            		}
+        	},
 		flags: {},
 		name: "Lunatic Torch",
 		shortDesc: "Gain the effects of Sun while in Psychic Terrain.",
@@ -491,7 +474,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 	},
 	winterhearth: {
 		onBasePower(basePower, attacker, defender, move) {
-			if (['snowscape'].includes(pokemon.effectiveWeather())) {
+			if (this.field.isWeather(['hail', 'snow']) && move.type === 'Fire') {
 				return this.chainModify(2);
 			}
 		},
@@ -691,7 +674,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		shortDesc: "Grassy Terrain active or Booster Energy used: highest stat is 1.3x, or 1.5x if Speed.",
 	},
 	corruptdata: {
-		onDamagingHit(damage, target, source, move) {
+		onDamagingHit(damage, target, source, move, pokemon) {
 			if (this.checkMoveMakesContact(move, source, target)) {
 				source.setType("???");
 				this.add('-start', source, 'typechange', "???", '[from] ability: Corrupt Data');
@@ -709,6 +692,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		},
 		flags: {breakable: 1},
 		name: "Immovable",
+		shortDesc: "This Pokémon can't be forced to switch out. ",
 	},
 	truthoverload: {
 		onDamagingHit(damage, target, source, move) {
@@ -720,5 +704,23 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		},
 		flags: {},
 		name: "Truth Overload",
+		shortDesc: "When hit by a contact move, 30% chance to inflict confusion on the attacker.",
 	},
+	libero: {
+		inherit: true,
+		onPrepareHit(source, target, move) {
+			if (this.effectState.libero && !source.hasItem('maskofhope')) return;
+			if (move.hasBounced || move.flags['futuremove'] || move.sourceEffect === 'snatch' || move.callsMove) return;
+			const type = move.type;
+			if (type && type !== '???' && source.getTypes().join() !== type) {
+				if (!source.setType(type)) return;
+				this.effectState.libero = true;
+				this.add('-start', source, 'typechange', type, '[from] ability: Libero');
+			}
+		},
+	},
+	//spiritlink: {
+	//	name: "Spirit Link",
+	//	shortDesc: "If this Pokémon has been revived by Revival Blessing, the next time it enters the field it gets +1 to all stats (Attack, Defense, Spatk, Spdef, Speed)",
+	//},
 };

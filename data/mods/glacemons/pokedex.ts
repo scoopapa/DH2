@@ -1251,7 +1251,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	//slate 5
 	pecharunt: {
 		inherit: true,
-		abilities: {0: "Poison Puppeteer", 1: "Stench", H: "Merciless"},
+		abilities: {0: "Poison Puppeteer", H: "Merciless"},
 	},
 	mantine: {
 		inherit: true,
@@ -1384,7 +1384,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	},
 	hippowdon: {
 		inherit: true,
-		abilities: {0: "Sand Stream", 1: "Moody", H: "Sand Force"},
+		abilities: {0: "Sand Stream", 1: "Moody", H: "Thick Fat"},
 	},
 	gastly: {
 		inherit: true,
@@ -1560,7 +1560,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	},
 	sharpedomega: {
 		inherit: true,
-		abilities: {0: "Strong Jaw", H: "Speed Boost"},
+		abilities: {0: "Speed Boost", H: "Strong Jaw"},
 		// requiredItem: null,
 		// requiredItems: ["Sharpedonite", "Parallel Mega Orb"],
 	},
@@ -2144,7 +2144,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	},
 	tapufini: {
 		inherit: true,
-		abilities: {0: "Misty Surge", 1: "Shell Armor", H: "Comatose"},
+		abilities: {0: "Misty Surge", 1: "Shell Armor", H: "Natural Cure"},
 	},
 	zarude: {
 		inherit: true,
@@ -2246,7 +2246,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	// Slate 10
 	garchomp: {
 		inherit: true,
-		abilities: {0: "Skill Link", 1: "Levitate", H: "Rough Skin"},
+		abilities: {0: "Skill Link", 1: "Sand Force", H: "Rough Skin"},
 	},
 	garchompmega: {
 		inherit: true,
@@ -2453,7 +2453,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	},
 	braviaryhisui: {
 		inherit: true,
-		abilities: {0: "Wind Power", 1: "Gale Wings", H: "Tinted Lens"},
+		abilities: {0: "Wind Power", 1: "Sheer Force", H: "Tinted Lens"},
 	},
 	hoothoot: {
 		inherit: true,

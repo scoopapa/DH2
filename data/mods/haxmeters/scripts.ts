@@ -2,9 +2,47 @@ export function roundNum(n: number): number {
 	return Math.round((n + Number.EPSILON) * 1000) / 1000;
 }
 
+export function randomMultipleOf5(): number {
+	return 5 * Math.floor(10 * Math.random()) + 25;
+}
+
+export function randomMultipleOf10(): number {
+	return 10 * Math.floor(6 * Math.random()) + 20;
+}
+
+export function randomMultipleOf12Point5(): number {
+	return 12.5 * Math.floor(6 * Math.random()) + 12.5;
+}
+
+export function mainlineParalysisPoints(): number {
+	return 25;
+}
+
+export function mainlineSleepPoints(pokemon: Pokemon): number {
+	let sleepMeterIncreases;
+	if (pokemon.hasAbility('earlybird')) {
+		sleepMeterIncreases = [200 / 3, 0];
+	}
+	else {
+		sleepMeterIncreases = [100, 200 / 3, 50, 0];
+	}
+	return sleepMeterIncreases[pokemon.sleepTurns];
+}
+
+export function mainlineFreezePoints(pokemon: Pokemon): number {
+	return 80;
+}
+
 import {Dex} from '../../../sim/dex';
 export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
-	gen: 9,
+	missMeterInitialValue: randomMultipleOf10,
+	effectMeterInitialValue: randomMultipleOf10,
+	critMeterInitialValue: randomMultipleOf12Point5,
+	statusMeterInitialValue: randomMultipleOf5,	
+	//paralysisPoints: 25,
+	paralysisPoints: mainlineParalysisPoints,
+	sleepPoints: mainlineSleepPoints,
+	freezePoints: mainlineFreezePoints,
 	side: {
 		addMiss(amount) {
 			if (amount <= 0) return;
@@ -44,10 +82,18 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 		},
 		addRemainingMissPoints(accuracy: number, targetHits: number, hit: number): number {
 			const accuracyChance = accuracy / 100;
-			const remainingMissPoints = (100 - accuracy) * ((accuracyChance)**hit - (accuracyChance)**targetHits) / (1 - accuracyChance);
+			const remainingMissPoints = (100 - accuracy) * (accuracyChance**hit - accuracyChance**targetHits) / (1 - accuracyChance);
 			if (remainingMissPoints > 0) {
 				this.battle.add('-message', `(Remaining miss points: ${roundNum(remainingMissPoints)})`);
 				this.addMiss(remainingMissPoints);
+			}
+		},
+		addRemainingEffectPoints(pokemon: Pokemon, effectPercentChance: number, targetHits: number, hit: number): number {
+			const multiplier = 1 - effectPercentChance / 100;
+			const remainingEffectPoints = effectPercentChance * (multiplier**hit - multiplier**targetHits) / (1 - multiplier);
+			if (remainingEffectPoints > 0) {
+				this.battle.add('-message', `(Remaining effect points for ${pokemon.name}'s Ability: ${roundNum(remainingEffectPoints)})`);
+				this.addEffect(remainingEffectPoints);
 			}
 		},
 		noChange() {
@@ -390,12 +436,15 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 					}
 					if (secondary.volatileStatus && target.volatiles[secondary.volatileStatus]) continue; //volatile on mon already having volatile
 					if (secondary.volatileStatus === 'flinch' && (!this.battle.queue.willMove(target) || target.newlySwitched)) continue; //flinch on target who switched or already moved
+					if (this.battle.field.isTerrain('mistyterrain') && target.isGrounded() && (secondary.status || secondary.volatileStatus === 'confusion')) continue; //Misty Terrain blocking status or confusion
 					if (typeof secondary.chance === 'undefined' || secondary.chance >= 100) {
 						this.moveHit(target, source, move, secondary, true, isSelf);
 					}
 					else {
 						if (secondary.volatileStatus === 'flinch') {
-							target.flinchChance += (1 - target.flinchChance / 100) * secondary.chance;
+							if (!target.volatiles['dynamax']) {
+								target.flinchChance += (1 - target.flinchChance / 100) * secondary.chance;
+							}
 						}
 						else {
 							source.side.addEffect(secondary.chance);

@@ -3,16 +3,52 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHRU",
 	},
 	agnaktorex: {
+		tier: "MHUU",
+	},
+	scorchian: {
+		tier: "MHUU",
+	},
+	greatapypos: {
+		tier: "MHRU",
+	},
+	eogarudia: {
+		tier: "MHUU",
+	},
+	baelidae: {
+		tier: "MHNU",
+	},
+	dreadlidae: {
+		tier: "MHRU",
+	},
+	garubadaora: {
 		tier: "MHOU",
 	},
-	ahtalka: {
+	guanzorumu: {
 		tier: "MHOU",
+	},
+	invadogaron: {
+		tier: "MHOU",
+	},
+	jielung: {
+		tier: "MHOU",
+	},
+	viperkadachi: {
+		tier: "MHNU",
+	},
+	tidarala: {
+		tier: "MHRU",
+	},
+	monksnail: {
+		tier: "MHNU",
+	},
+	ahtalka: {
+		tier: "MHUU",
 	},
 	akantor: {
 		tier: "MHOU",
 	},
 	aknosom: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	alatreon: {
 		tier: "MHOU",
@@ -21,19 +57,19 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	magmadron: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	amatsu: {
 		tier: "MHOU",
 	},
 	anjanath: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	fuljanath: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	arzuros: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	astalos: {
 		tier: "MHUU",
@@ -42,58 +78,58 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHRU",
 	},
 	barioth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	barroth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	basarios: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	bazelgeuse: {
 		tier: "MHUU",
 	},
 	beotodus: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	bishaten: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	orangaten: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	blangonga: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	brachydios: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	bulldrome: {
 		tier: "MHUU",
 	},
 	ceadeus: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	cephadrome: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	chameleos: {
 		tier: "MHOU",
 	},
 	congalala: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	dahrenmohran: {
-		tier: "MHUUBL",
+		tier: "MHUU",
 	},
 	daimyohermitaur: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	dalamadur: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	deviljho: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	diablos: {
 		tier: "MHOU",
@@ -102,46 +138,46 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	dodogama: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	duramboros: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	eruzerion: {
 		tier: "MHOU",
 	},
 	espinas: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	flaminas: {
 		tier: "MHOU",
 	},
 	fatalis: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	gaismagorm: {
 		tier: "MHUU",
 	},
 	gammoth: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	garangolm: {
 		tier: "MHUU",
 	},
 	gendrome: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	giadrome: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	gigginox: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	glavenus: {
-		tier: "MHUUBL",
+		tier: "MHOU",
 	},
 	gobul: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	gogmazios: {
 		tier: "MHOU",
@@ -150,19 +186,19 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	chaoticgore: {
-		tier: "MHUU",
-	},
-	gossharag: {
 		tier: "MHOU",
 	},
-	gravios: {
+	gossharag: {
 		tier: "MHUU",
 	},
-	greatbaggi: {
+	gravios: {
 		tier: "MHRU",
 	},
+	greatbaggi: {
+		tier: "MHNU",
+	},
 	greatgirros: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	greatizuchi: {
 		tier: "MHUU",
@@ -171,52 +207,52 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHRU",
 	},
 	greatjagras: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	greatmaccao: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	greatwroggi: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	gureadomosu: {
 		tier: "MHUU",
 	},
 	gypceros: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	harudomerugu: {
-		tier: "MHOU",
+		tier: "MHRU",
 	},
 	hypnocatrice: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	ibushi: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	iodrome: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	jhenmohran: {
 		tier: "MHOU",
 	},
 	jyuratodus: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	kechawacha: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	khezu: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	kingshakalaka: {
 		tier: "MHRU",
 	},
 	kirin: {
-		tier: "MHOU",
+		tier: "MHUUBL",
 	},
 	kuluyaku: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	kulvetaroth: {
 		tier: "MHOU",
@@ -225,43 +261,43 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	rushaladaora: {
-		tier: "MHOU",
-	},
-	lagiacrus: {
-		tier: "MHOU",
-	},
-	ivogiacrus: {
 		tier: "MHUU",
 	},
-	lagombi: {
+	lagiacrus: {
+		tier: "MHUUBL",
+	},
+	ivogiacrus: {
 		tier: "MHRU",
+	},
+	lagombi: {
+		tier: "MHNU",
 	},
 	laoshanlung: {
 		tier: "MHUU",
 	},
 	lavasioth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	legiana: {
 		tier: "MHUU",
 	},
 	lunagaron: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	lunastra: {
-		tier: "MHRU",
+		tier: "MHUU",
 	},
 	magnamalo: {
-		tier: "MHUU",
-	},
-	malfestio: {
 		tier: "MHRU",
 	},
+	malfestio: {
+		tier: "MHNU",
+	},
 	malzeno: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	mizutsune: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	vizutsune: {
 		tier: "MHUU",
@@ -282,19 +318,19 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	lucacuga: {
-		tier: "MHOU",
+		tier: "MHRU",
 	},
 	narwa: {
 		tier: "MHOU",
 	},
 	nergigante: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	nefgarmat: {
 		tier: "MHUU",
 	},
 	nerscylla: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	nibelsnarf: {
 		tier: "MHRU",
@@ -303,43 +339,43 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHRU",
 	},
 	paolumu: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	plesioth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	pukeipukei: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	qurupeco: {
 		tier: "MHUU",
 	},
 	radobaan: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	rajang: {
-		tier: "MHUUBL",
+		tier: "MHRU",
 	},
 	raknakadaki: {
-		tier: "MHUUBL",
+		tier: "MHUU",
 	},
 	pyrekadaki: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	rathalos: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	rathian: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	royalludroth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	safijiiva: {
 		tier: "MHUU",
 	},
 	seltas: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	seltasqueen: {
 		tier: "MHUU",
@@ -351,13 +387,13 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	shantien: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	sharaishvalda: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	shengaoren: {
-		tier: "MHOU",
+		tier: "MHRU",
 	},
 	shogunceanataur: {
 		tier: "MHUU",
@@ -366,34 +402,34 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	auroracanth: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	spiribird: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	spiribirdred: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	spiribirdyellow: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	spiribirdorange: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	teostra: {
-		tier: "MHUU",
+		tier: "MHUUBL",
 	},
 	tetranadon: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	tetsucabra: {
 		tier: "MHRU",
 	},
 	tigrex: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	tobikadachi: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	tzitziyaku: {
 		tier: "MHUU",
@@ -402,7 +438,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	uragaan: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	vaalhazak: {
 		tier: "MHUU",
@@ -414,64 +450,64 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	velkhana: {
-		tier: "MHUUBL",
+		tier: "MHUU",
 	},
 	velocidrome: {
 		tier: "MHRU",
 	},
 	vespoidqueen: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	volvidon: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	xenojiiva: {
-		tier: "MHOU",
+		tier: "MHRUBL",
 	},
 	yamatsukami: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	yiangaruga: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	yiankutku: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	bluekutku: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	zamtrios: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	zamtriosiced: {
-		tier: "MHUU",
+		tier: "MHOU",
 	},
 	zamtriospuffed: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	zinogre: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	zorahmagdaros: {
-		tier: "MHUU",
+		tier: "MHNU",
 	},
 	lalabarina: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	balahara: {
 		tier: "MHUU",
 	},
 	doshaguma: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	rompopolo: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	palico: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	palamute: {
-		tier: "MHRUBL",
+		tier: "MHRU",
 	},
 	disufiroa: {
 		tier: "MHUU",
@@ -489,16 +525,16 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHRU",
 	},
 	acidinus: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	molgrex: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	blackblos: {
-		tier: "MHUU",
+		tier: "MHRUBL",
 	},
 	sandrioth: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	uthduna: {
 		tier: "MHOU",
@@ -507,76 +543,76 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	silverlos: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	goldian: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	pinkian: {
 		tier: "MHRU",
 	},
 	goldeus: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	azurelos: {
 		tier: "MHUU",
 	},
 	stygiogre: {
-		tier: "MHRU",
+		tier: "MHNUBL",
 	},
 	jindahaad: {
 		tier: "MHOU",
 	},
 	greencuga: {
-		tier: "MHUU",
+		tier: "MHOU",
 	},
 	narwaallmother: {
-		tier: "MHUUBL",
+		tier: "MHOU",
 	},
 	malfestionightcloak: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	astalosboltreaver: {
-		tier: "MHOU",
+		tier: "MHUUBL",
 	},
 	diablosmassacre: {
 		tier: "MHOU",
 	},
 	primozeno: {
-		tier: "MHOU",
+		tier: "MHRUBL",
 	},
 	arkveld: {
 		tier: "MHOU",
 	},
 	chatacabra: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	quematrice: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	pokaradon: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	inagami: {
 		tier: "MHUU",
 	},
 	shroudcylla: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	estrellian: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	estrellianarmored: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	estrellianwinged: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	doomtrellian: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	doomtrelliancharged: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	arbitrellian: {
 		tier: "MHUU",
@@ -585,61 +621,61 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	olturalarval: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	oltura: {
 		tier: "MHOU",
 	},
 	duremudira: {
-		tier: "MHOU",
-	},
-	akuravashimu: {
-		tier: "MHOU",
-	},
-	ebogaron: {
 		tier: "MHUU",
 	},
-	purpleludroth: {
+	akuravashimu: {
+		tier: "MHUU",
+	},
+	ebogaron: {
 		tier: "MHRU",
 	},
+	purpleludroth: {
+		tier: "MHNU",
+	},
 	ahtalneset: {
-		tier: "MHOU",
+		tier: "MHUUBL",
 	},
 	xuwu: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	oroshirin: {
 		tier: "MHUU",
 	},
 	terrataur: {
-		tier: "MHUU",
+		tier: "MHOU",
 	},
 	coralpukei: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	rustramboros: {
 		tier: "MHUU",
 	},
 	ajarakan: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	emgalala: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	tartaronis: {
 		tier: "MHOU",
 	},
 	inferonis: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	hallowedmohran: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	unknown: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	yamakurai: {
-		tier: "MHRU",
+		tier: "MHRUBL",
 	},
 	balenox: {
 		tier: "MHRU",
@@ -654,31 +690,31 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	blackvios: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	crysarios: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	glaciaktor: {
-		tier: "MHUU",
-	},
-	greensioth: {
 		tier: "MHRU",
 	},
+	greensioth: {
+		tier: "MHNU",
+	},
 	howlinogre: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	pearlinas: {
 		tier: "MHOU",
 	},
 	redzu: {
-		tier: "MHRU",
+		tier: "MHNU",
 	},
 	sandarios: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	shahmadur: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	starvinjho: {
 		tier: "MHOU",
@@ -693,13 +729,13 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	daimyohermitaurstonefist: {
-		tier: "MHOU",
+		tier: "MHUUBL",
 	},
 	kirinemperor: {
 		tier: "MHOU",
 	},
 	bariothfrostfang: {
-		tier: "MHRUBL",
+		tier: "MHRU",
 	},
 	arzurosredhelm: {
 		tier: "MHRU",
@@ -717,13 +753,13 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	mizutsunesoulseer: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	rajangfurious: {
-		tier: "MHUUBL",
+		tier: "MHRU",
 	},
 	rathiandreadqueen: {
-		tier: "MHUU",
+		tier: "MHRU",
 	},
 	rathalosdreadking: {
 		tier: "MHUU",
@@ -732,7 +768,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHUU",
 	},
 	brachydiosraging: {
-		tier: "MHOU",
+		tier: "MHUU",
 	},
 	lagiacrusabyssal: {
 		tier: "MHUUBL",
@@ -753,7 +789,7 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	teostrarisen: {
-		tier: "MHUU",
+		tier: "MHUUBL",
 	},
 	kushaladaorarisen: {
 		tier: "MHOU",
@@ -768,9 +804,39 @@ export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
 		tier: "MHOU",
 	},
 	gammothelderfrost: {
-		tier: "MHUUBL",
+		tier: "MHUU",
 	},
 	tigrexgrimclaw: {
 		tier: "MHUU",
-	}
+	},
+	redsioth: {
+		tier: "MHNU",
+	},
+	rukodiora: {
+		tier: "MHUU",
+	},
+	rebidiora: {
+		tier: "MHOU",
+	},
+	pariapuria: {
+		tier: "MHUU",
+	},
+	poborubarumu: {
+		tier: "MHUU",
+	},
+	blinkacuga: {
+		tier: "MHOU",
+	},
+	akuravashimuz: {
+		tier: "MHUU",
+	},
+	khezuz: {
+		tier: "MHRU",
+	},
+	glowstraxrisen: {
+		tier: "MHOU",
+	},
+	nargacugasilverwind: {
+		tier: "MHOU",
+	},
 };

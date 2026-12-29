@@ -637,7 +637,7 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 			if (move.category === 'Status' && move.id !== 'kingsshield') return;
 			const targetForme = (move.id === 'kingsshield' ? 'Aegislash' : 'Aegislash-Blade');
 			if (targetForme === 'Aegislash-Blade') move.basePower = move.basePower * 1.2;
-			if (targetForme === 'Aegislash') this.heal(attacker.baseMaxhp / 8);
+			if (targetForme === 'Aegislash') this.heal(attacker.baseMaxhp / 16);
 			if (attacker.species.name !== targetForme) attacker.formeChange(targetForme);
 		},
 		flags: {failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1},
@@ -751,45 +751,19 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 	},
 	unconcerned: {
 		name: "Unconcerned",
-		onTryBoost(boost, target, source, effect) {
-			if (boost.atk) {
-				delete boost.atk;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Attack", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
-			if (boost.def) {
-				delete boost.def;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Defense", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
-			if (boost.spa) {
-				delete boost.spa;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Special Attack", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
-			if (boost.spd) {
-				delete boost.spd;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Special Defense", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
-			if (boost.accuracy) {
-				delete boost.accuracy;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Accuracy", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
-			if (boost.evasion) {
-				delete boost.evasion;
-				if (!(effect as ActiveMove).secondaries) {
-					this.add("-fail", target, "unboost", "Evasion", "[from] ability: Unconcerned", "[of] " + target);
-				}
-			}
+		onAnyModifyBoost(boosts, pokemon) {
+			const unbotheredUser = this.effectState.target;
+			if (unbotheredUser !== pokemon) return;
+			boosts['atk'] = 0;
+			boosts['def'] = 0;
+			boosts['spa'] = 0;
+			boosts['spd'] = 0;
+			boosts['accuracy'] = 0;
+			boosts['evasion'] = 0;
 		},
+		flags: {breakable: 1},
 		shortDesc: "This Pokemon ignores its own stat stages when taking or doing damage.",
+		desc: "This Pokemon ignores its own stat stages when taking or doing damage.",
 		rating: 4,
 		num: -14,
 	},
@@ -819,10 +793,16 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 		inherit: true,
 		onModifyMove(move) {},
 		onDamagingHit(damage, target, source, move) {
+			if (this.effectState.stench) return;
 			source.addVolatile('torment');
+			this.effectState.stench = true;
+
 		},
-		desc: "Torments any target hitting this Pokemon.",
-		shortDesc: "Torments any target hitting this Pokemon.",
+		onSwitchIn(pokemon) {
+			delete this.effectState.stench;
+		},
+		desc: "Torments any target hitting this Pokemon. Once per switch-in.",
+		shortDesc: "Torments any target hitting this Pokemon. Once per switch-in.",
 	},
 	nostalgiatrip: {
 		shortDesc: "All moves used by or against this Pokemon ignore the Physical/Special split. Fairy-type = Special.",
@@ -833,7 +813,7 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 		onModifyMovePriority: 8,
 		onModifyMove(move, pokemon) {
 			if (move.category === "Status") return;
-			if (['Fire', 'Water', 'Grass', 'Electric', 'Dark', 'Psychic', 'Dragon', 'Fairy'].includes(move.type)) {
+			if (['Fire', 'Water', 'Grass', 'Electric', 'Dark', 'Psychic', 'Dragon', 'Fairy', 'Ice'].includes(move.type)) {
 				move.category = "Special";
 			} else {
 				move.category = "Physical";
@@ -841,7 +821,7 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 		},
 		onSourceModifyMove(move, attacker, defender) {
 			if (move.category === "Status") return;
-			if (['Fire', 'Water', 'Grass', 'Electric', 'Dark', 'Psychic', 'Dragon', 'Fairy'].includes(move.type)) {
+			if (['Fire', 'Water', 'Grass', 'Electric', 'Dark', 'Psychic', 'Dragon', 'Fairy', 'Ice'].includes(move.type)) {
 				move.category = "Special";
 			} else {
 				move.category = "Physical";
@@ -1225,25 +1205,14 @@ export const Abilities: { [abilityid: string]: ModdedAbilityData; } = {
 		num: -25,
 		name: "Resourceful",
 		rating: 4,
-		onEatItem(pokemon) {
-			if (pokemon.shieldBoost) return;
-			pokemon.shieldBoost = true;
-			pokemon.setItem(pokemon.lastItem);
-			pokemon.lastItem = '';
-			this.add('-item', pokemon, pokemon.getItem(), '[from] ability: Resourceful');
+		onAfterUseItem(item, pokemon) {
+			if (pokemon.resourceful) return;
+			pokemon.resourceful = true;
+			this.add('-item', pokemon, this.dex.items.get(item), '[from] ability: Resourceful');
+			pokemon.setItem(item);
 		},
-		onAfterUseItem(pokemon) {
-			if (pokemon.swordBoost) return;
-			pokemon.swordBoost = true;
-			this.actions.runEvent('UseItem', this, null, null, pokemon.getItem())
-		},
-		onResidualOrder: 28,
-		onResidualSubOrder: 4,
-		onResidual(pokemon) {
-			pokemon.swordBoost = false;
-		},
-		desc: "If this Pokémon's item would trigger, it triggers again. Once per battle, if this Pokémon's item would be consumed, it isn't.",
-		shortDesc: "Items trigger twice, and can avoid being consumed once.",
+		desc: "Items are recycled once after use.",
+		shortDesc: "Items are recycled once after use.",
 	},
 	// Legend Plate + Tera Blast field
 	normalize: {

@@ -5,10 +5,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 50,
 		category: "Physical",
 		shortDesc: "This move does not check accuracy.",
+		isNonstandard: "Past",
 		name: "Shadow Rush",
 		pp: 15,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: { contact: 1, protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -28,7 +29,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				return 1;
 			}
 		}, */
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Cool",
@@ -38,17 +39,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 40,
 		category: "Physical",
 		shortDesc: "Usually moves first. Has 50% recoil.",
+		isNonstandard: "Past",
 		name: "Shadow Blitz",
 		pp: 5,
 		priority: 1,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: { contact: 1, protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
 			this.add('-anim', source, "Quick Attack", target);
 		},
 		recoil: [1, 2],
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Cool",
@@ -58,10 +60,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 40,
 		category: "Special",
 		shortDesc: "Lowers the foe(s)'s Evasion by 1 stage.",
+		isNonstandard: "Past",
 		name: "Shadow Wave",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -82,16 +85,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 70,
 		category: "Physical",
 		shortDesc: "-6 priority.",
+		isNonstandard: "Past",
 		name: "Shadow Break",
 		pp: 10,
 		priority: -6,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: { contact: 1, protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
 			this.add('-anim', source, "Brick Break", target);
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Cool",
@@ -101,10 +105,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 70,
 		category: "Special",
 		shortDesc: "10% chance to lower the foe(s)'s SpD by 1 stage.",
+		isNonstandard: "Past",
 		name: "Shadow Rave",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -125,6 +130,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Summons Shadow Sky for 5 turns.",
+		isNonstandard: "Past",
 		name: "Shadow Sky",
 		pp: 5,
 		priority: 0,
@@ -135,10 +141,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-anim', source, "Dragon Dance", target);
 		},
 		weather: 'Shadow Sky',
-		secondary: null,
+		secondary: undefined,
 		target: "all",
 		type: "Shadow",
-		zMove: {boost: {spe: 1}},
+		zMove: { boost: { spe: 1 } },
 		contestType: "Beautiful",
 	},
 	shadowend: {
@@ -146,10 +152,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 105,
 		category: "Physical",
 		shortDesc: "Lowers the user's Attack and Defense by 1 stage.",
+		isNonstandard: "Past",
 		name: "Shadow End",
 		pp: 5,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: { contact: 1, protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -161,7 +168,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				def: -1,
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Cool",
@@ -171,17 +178,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 90,
 		category: "Special",
 		shortDesc: "20% chance to lower the foe(s)'s Evasion by 1 stage. Can't miss in Shadow Sky.",
+		isNonstandard: "Past",
 		name: "Shadow Storm",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1, wind: 1},
+		flags: { protect: 1, mirror: 1, wind: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
 			this.add('-anim', source, "Bleakwind Storm", target);
 		},
 		onModifyMove(move, pokemon, target) {
-			if (target && ['shadowsky'].includes(target.effectiveWeather())) {
+			if (target && target.effectiveWeather() == 'shadowsky') {
 				move.accuracy = true;
 			}
 		},
@@ -200,15 +208,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Heal 33% max HP and protects the user, then gets disabled.",
+		isNonstandard: "Past",
 		name: "Shadow Panic",
 		pp: 5,
 		priority: 4,
-		flags: {noassist: 1, failcopycat: 1},
+		flags: { noassist: 1, failcopycat: 1 },
 		stallingMove: true,
 		volatileStatus: 'shadowpanic',
 		onPrepareHit(pokemon) {
 			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
-			this.add('-anim', pokemon, "Hex", pokemon);
 		},
 		onHit(pokemon) {
 			pokemon.addVolatile('stall');
@@ -226,7 +234,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			onTryHit(target, source, move) {
 				if (!move.flags['protect']) {
 					if (['gmaxoneblow', 'gmaxrapidflow'].includes(move.id)) return;
-					if (move.isZ || move.isMax) target.getMoveHitData(move).zBrokeProtect = true;
+					if (move.isZ || move.isMax) target.getMoveHitData(move).bypassProtect = true;
 					return;
 				}
 				if (move.smartTarget) {
@@ -244,10 +252,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				return this.NOT_FAIL;
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "self",
 		type: "Shadow",
-		zMove: {effect: 'clearnegativeboost'},
+		zMove: { effect: 'clearnegativeboost' },
 		contestType: "Cute",
 	},
 	shadowmist: {
@@ -255,10 +263,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 60,
 		category: "Special",
 		shortDesc: "Resets the foe's positive stat changes. Always crits and hits adjacent foes in Shadow Sky.",
+		isNonstandard: "Past",
 		name: "Shadow Mist",
 		pp: 15,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -274,7 +283,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				move.target = 'allAdjacentFoes';
 			}
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Beautiful",
@@ -284,10 +293,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Lower's the foe(s) Defense by 1 stage. Usually moves first.",
+		isNonstandard: "Past",
 		name: "Shadow Down",
 		pp: 30,
 		priority: 1,
-		flags: {protect: 1, reflectable: 1, mirror: 1},
+		flags: { protect: 1, reflectable: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -296,10 +306,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		boosts: {
 			def: -1,
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "allAdjacentFoes",
 		type: "Shadow",
-		zMove: {boost: {def: 1}},
+		zMove: { boost: { def: 1 } },
 		contestType: "Cute",
 	},
 	shadowhold: {
@@ -307,10 +317,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 40,
 		category: "Physical",
 		shortDesc: "Traps the foe and disables their item.",
+		isNonstandard: "Past",
 		name: "Shadow Hold",
 		pp: 10,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1},
+		flags: { contact: 1, protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -332,10 +343,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Boosts the user's Atk, SpA, and Spe by 1 stage. User stops being a Shadow Pokemon.",
+		isNonstandard: "Past",
 		name: "Shadow Shed",
 		pp: 15,
 		priority: 0,
-		flags: {snatch: 1},
+		flags: { snatch: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -349,10 +361,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			spa: 1,
 			spe: 1,
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "self",
 		type: "Shadow",
-		zMove: {effect: 'clearnegativeboost'},
+		zMove: { effect: 'clearnegativeboost' },
 		contestType: "Cool",
 	},
 	shadowhalf: {
@@ -364,11 +376,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		category: "Special",
 		shortDesc: "All Pokemon on the field lose 50% of their current HP.",
-		isViable: true,
+		isNonstandard: "Past",
 		name: "Shadow Half",
 		pp: 5,
 		priority: 0,
-		flags: {bypasssub: 1},
+		flags: { bypasssub: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -389,10 +401,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				}
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "allAdjacent",
 		type: "Shadow",
-		zMove: {effect: 'heal'},
+		zMove: { effect: 'heal' },
 		contestType: "Beautiful",
 	},
 	/* shadowhalfself: {
@@ -413,7 +425,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Haze", source);
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "self",
 		type: "Shadow",
 		zMove: {effect: 'heal'},
@@ -424,10 +436,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "User or ally's attacks ignore abilities and immunities.",
+		isNonstandard: "Past",
 		name: "Shadow Sights",
 		pp: 5,
 		priority: 0,
-		flags: {snatch: 1},
+		flags: { snatch: 1 },
 		volatileStatus: 'shadowsights',
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
@@ -438,7 +451,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			onStart(target, source, effect) {
 				this.add('-start', target, 'move: Shadow Sights');
 				this.add('-message', `${target.name} is hyperfocusing on the foe's shadows!`);
-			},			
+			},
 			onModifyMovePriority: -5,
 			onModifyMove(move) {
 				if (!move.ignoreImmunity) move.ignoreImmunity = {};
@@ -448,10 +461,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				move.ignoreAbility = true;
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "adjacentAllyOrSelf",
 		type: "Shadow",
-		zMove: {boost: {accuracy: 1}},
+		zMove: { boost: { accuracy: 1 } },
 		contestType: "Cool",
 	},
 	shadowbolt: {
@@ -459,10 +472,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 75,
 		category: "Special",
 		shortDesc: "20% chance to paralyze the foe. Applies the Embargo effect for 5 turns.",
+		isNonstandard: "Past",
 		name: "Shadow Bolt",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		volatileStatus: 'embargo',
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
@@ -482,10 +496,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 65,
 		category: "Special",
 		shortDesc: "Deals 1.5x damage to Water-types.",
+		isNonstandard: "Past",
 		name: "Shadow Chill",
 		pp: 5,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -496,7 +511,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				return this.chainModify(1.5);
 			}
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "normal",
 		type: "Shadow",
 		contestType: "Cool",
@@ -510,10 +525,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		category: "Special",
 		shortDesc: "50% brn. 1.5x pwr to brn foes. 30% bypass protect in Sun.",
+		isNonstandard: "Past",
 		name: "Shadow Fire",
 		pp: 15,
 		priority: 0,
-		flags: {protect: 1, mirror: 1},
+		flags: { protect: 1, mirror: 1 },
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
@@ -537,6 +553,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Protects allies from Shadow moves this turn.",
+		isNonstandard: "Past",
 		name: "Shadow Guard",
 		pp: 10,
 		priority: 3,
@@ -565,7 +582,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				}
 				if (move.isZ || move.isMax) {
 					if (['gmaxoneblow', 'gmaxrapidflow'].includes(move.id)) return;
-					target.getMoveHitData(move).zBrokeProtect = true;
+					target.getMoveHitData(move).bypassProtect = true;
 					return;
 				}
 				this.add('-activate', target, 'move: Shadow Guard');
@@ -579,10 +596,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				return this.NOT_FAIL;
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "allySide",
 		type: "Shadow",
-		zMove: {boost: {def: 1}},
+		zMove: { boost: { def: 1 } },
 		contestType: "Tough",
 	},
 	shadowarmor: {
@@ -590,14 +607,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Follow Me + Endure. +1 Spe if hit by Shadow move. Can't use consecutively.",
+		isNonstandard: "Past",
 		name: "Shadow Armor",
 		pp: 5,
 		priority: 4,
-		flags: {noassist: 1, failcopycat: 1, cantusetwice: 1, failmimic: 1},
-		volatileStatus: 'shadowarmor',
+		flags: { noassist: 1, failcopycat: 1, cantusetwice: 1, failmimic: 1 },
+		slotCondition: 'shadowarmor',
 		onPrepareHit(pokemon) {
 			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
-			this.add('-anim', pokemon, "Hex", pokemon);
 		},
 		onHit(pokemon) {
 			pokemon.addVolatile('stall');
@@ -613,13 +630,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				} else {
 					this.add('-singleturn', target, 'move: Shadow Armor');
 				}
+				this.effectState.slot = target.getSlot();
 			},
 			onFoeRedirectTargetPriority: 1,
 			onFoeRedirectTarget(target, source, source2, move) {
-				if (!this.effectState.target.isSkyDropped() && this.validTarget(this.effectState.target, source, move.target)) {
+				const userSlot = this.getAtSlot(this.effectState.slot);
+				if (this.validTarget(userSlot, source, move.target)) {
 					if (move.smartTarget) move.smartTarget = false;
 					this.debug("Shadow Armor redirected target of move");
-					return this.effectState.target;
+					return userSlot;
 				}
 			},
 			onDamagePriority: -10,
@@ -631,14 +650,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 			onDamagingHit(damage, target, source, move) {
 				if (['Shadow'].includes(move.type)) {
-					this.boost({spe: 1});
+					this.boost({ spe: 1 });
 				}
 			},
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "self",
 		type: "Shadow",
-		zMove: {effect: 'clearnegativeboost'},
+		zMove: { effect: 'clearnegativeboost' },
 		contestType: "Cute",
 	},
 	shadowsiphon: {
@@ -646,19 +665,20 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		shortDesc: "Heals by 33% of its max HP +25% for every active Shadow Pokemon. Deals 25% damage to Shadow Pokemon. User: +1 Def.",
+		isNonstandard: "Past",
 		name: "Shadow Siphon",
 		pp: 10,
 		priority: 0,
-		flags: {snatch: 1, heal: 1},
- 		onPrepareHit(target, source, move) {
-		  this.attrLastMove('[still]');
+		flags: { snatch: 1, heal: 1 },
+		onPrepareHit(target, source, move) {
+			this.attrLastMove('[still]');
 			this.add('-anim', source, "Hex", source);
-		  this.add('-anim', source, "Shore Up", target);
+			this.add('-anim', source, "Shore Up", target);
 		},
 		self: {
 			onHit(pokemon, source, move) {
 				this.heal(source.baseMaxhp / 3, source, pokemon);
-				this.boost({def: 1}, source);
+				this.boost({ def: 1 }, source);
 			},
 		},
 		onHitField(target, source) {
@@ -671,9 +691,30 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				this.damage(source.baseMaxhp / 4, source, target);
 			}
 		},
-		secondary: null,
+		secondary: undefined,
 		target: "all",
 		type: "Shadow",
+	},
+	shadowblast: {
+		accuracy: 90,
+		basePower: 150,
+		category: "Special",
+		shortDesc: "User must recharge, unless it KOes its target.",
+		isNonstandard: "Past",
+		name: "Shadow Blast",
+		pp: 5,
+		priority: 0,
+		flags: { recharge: 1, protect: 1, mirror: 1, metronome: 1 },
+		onHit(target, source) {
+			if (target.hp) {
+				source.addVolatile('mustrecharge');
+			}
+		},
+		self: undefined,
+		secondary: undefined,
+		target: "normal",
+		type: "Shadow",
+		contestType: "Cool",
 	},
 	// Old Moves
 	perishsong: {

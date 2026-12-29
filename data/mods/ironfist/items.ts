@@ -1,29 +1,38 @@
+import {FS} from '../../../lib';
+import {toID} from '../../../sim/dex-data';
+import {Pokemon} from "../../../sim/pokemon";
+
+// Similar to User.usergroups. Cannot import here due to users.ts requiring Chat
+// This also acts as a cache, meaning ranks will only update when a hotpatch/restart occurs
+const usergroups: {[userid: string]: string} = {};
+const usergroupData = FS('config/usergroups.csv').readIfExistsSync().split('\n');
+for (const row of usergroupData) {
+	if (!toID(row)) continue;
+
+	const cells = row.split(',');
+	if (cells.length > 3) throw new Error(`Invalid entry when parsing usergroups.csv`);
+	usergroups[toID(cells[0])] = cells[1].trim() || ' ';
+}
+
+export function getName(name: string): string {
+	const userid = toID(name);
+	if (!userid) throw new Error('No/Invalid name passed to getSymbol');
+
+	const group = usergroups[userid] || ' ';
+	return group + name;
+}
+
 export const Items: {[itemid: string]: ModdedItemData} = {
 	/*
-	//crystals/stones that dont exist yet
-	buginiumz: null,
-	darkiniumz: null,
-	dragoniniumz: null,
-	electriumz: null,
-	fairiumz: null,
-	fightiniumz: null,
-	firiumz: null,
-	flyiniumz: null,
-	ghostiumz: null,
-	grassiumz: null,
-	groundiumz: null,
-	iciumz: null,
-	normaliumz: null,
-	poisoniumz: null,
-	psychiumz: null,
-	rockiumz: null,
-	steeliumz: null,
-	wateriumz: null,
-	absolite: null,
-	houndoominite: null,
-	blueorb: null,
+	placeholder: {
+		name: "",
+		fling: {
+			basePower: ,
+		},
+		shortDesc: "",
+		rating: 2,
+	},
 	*/
-	
 	//vanilla items
 	berryjuice: {
 		inherit: true,
@@ -103,8 +112,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			for (const side of this.sides) {
 				if (side.hasAlly(pokemon)) continue;
 				for (const target of side.active) {
-					console.log("target: " + target.name + "\nfishing terrain: " + (this.field.isTerrain('fishingterrain') && pokemon.isGrounded()) + "\nwater: " + target.hasType('Water') + "\nfish: " + target.baseSpecies.fish);
-					if ((this.field.isTerrain('fishingterrain') && pokemon.isGrounded()) ||
+					if ((this.field.isTerrain('fishingterrain')) ||
 					target.hasType('Water') || target.baseSpecies.fish) {
 						side.addSideCondition('fishhook', pokemon);
 						const data = side.getSideConditionData('fishhook');
@@ -118,12 +126,12 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			}
 		},
 		onModifyMove(move, source, target) {
-			if (((this.field.isTerrain('fishingterrain') && source.isGrounded()) ||
+			if (((this.field.isTerrain('fishingterrain')) ||
 				target.hasType('Water') || target.baseSpecies.fish) && 
 				(target?.beingCalledBack || target?.switchFlag)) move.accuracy = true;
 		},
 		onTryHit(source, target) {
-			if ((this.field.isTerrain('fishingterrain') && source.isGrounded()) ||
+			if ((this.field.isTerrain('fishingterrain')) ||
 				target.hasType('Water') || target.baseSpecies.fish) target.side.removeSideCondition('fishhook');
 		},
 		condition: {
@@ -179,7 +187,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 		onPrepareHit(source, target, move) {
 			if (source.baseSpecies.baseSpecies === 'Iron Fist') {
-				if (!move.flags['punch']) this.actions.useMove("Iron Fist", source, target);
+				if (!move.flags['punch'] && move.category !== 'Status') this.actions.useMove("Iron Fist", source, target);
 			} else if (move.flags['punch'] && move.priority <= 0 && move.name !== "Double Iron Bash") {
 				this.actions.useMove("Double Iron Bash", source, target);
 				return null;
@@ -220,6 +228,15 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		itemUser: ["Kingler"],
 		onTakeItem(item, source) {
 			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
+	},
+	rustedsword: {
+		inherit: true,
+		onTakeItem(item, pokemon, source) {
+			if ((source && source.baseSpecies.num === -26) || pokemon.baseSpecies.num === -26) {
+				return false;
+			}
 			return true;
 		},
 	},
@@ -557,7 +574,6 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	covertcloak: {
 		inherit: true,
 		shortDesc: "Holder nullifies all secondary effects of another Pokemon's attack.",
-		onTakeItem: false,
 		onModifySecondaries(secondaries) {
 			return secondaries.filter(effect => !!effect.cloak);
 		},
@@ -901,14 +917,14 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			volatileStatus: 'sigmarice',
 		},
 		onStart(pokemon) {
-			if (!pokemon.ignoringItem() && pokemon.baseSpecies.name === 'Sigma Rice Lion') {
+			if (!pokemon.ignoringItem() && (pokemon.baseSpecies.name === 'Sigma Rice Lion' || pokemon.hasAbility('eternalrice'))) {
 				this.add('-item', pokemon, 'Sigma Rice');
 				pokemon.addVolatile('sigmarice');
 			}
 		},
 		onUpdate(pokemon) {
 			if (!this.effectState.started || pokemon.transformed) return;
-			if (['pyroar', 'luxray', 'entei', 'gougingfire', 'solgaleo', 'necrozmaduskmane'].includes(pokemon.id)) pokemon.useItem();
+			if (['pyroar', 'luxray', 'entei', 'gougingfire', 'solgaleo', 'necrozmaduskmane'].includes(pokemon.species.id)) pokemon.useItem();
 		},
 		condition: {
 			onStart(pokemon) {
@@ -1040,7 +1056,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			volatileStatus: 'bigbutton',
 		},
 		onUpdate(pokemon) {
-			if (pokemon.hp <= pokemon.maxhp && pokemon.volatiles['bigbutton']) {
+			if (pokemon.hp < pokemon.maxhp && pokemon.volatiles['bigbutton']) {
 				pokemon.eatItem();
 			}
 		},
@@ -1106,7 +1122,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		itemUser: ["Daiyakuza"],
 		onTryBoostPriority: 1,
 		onTryBoost(boost, target, source, effect) {
-			if (source.baseSpecies.baseSpecies !== "Daiyakuza" || (source && target === source)) return;
+			if (target.baseSpecies.baseSpecies !== "Daiyakuza" || (source && target === source)) return;
 			let showMsg = false;
 			let i: BoostID;
 			for (i in boost) {
@@ -1117,6 +1133,12 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			}
 			if (showMsg && !(effect as ActiveMove).secondaries && effect.id !== 'octolock') {
 				this.add('-fail', target, 'unboost', '[from] item: Diamond Heart', `[of] ${target}`);
+			}
+		},
+		onSwitchInPriority: -1,
+		onSwitchIn(pokemon) {
+			if (pokemon.isActive && pokemon.baseSpecies.name === 'Daiyakuza' && !pokemon.transformed) {
+				pokemon.formeChange('Daiyakuza-Origin', this.effect, true);
 			}
 		},
 		onTakeItem(item, source) {
@@ -1138,6 +1160,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 	lucarionite: {
 		name: "Lucarionite",
 		spritenum: 594,
+		shortDesc: "If held by a Lucario-Calm, this item allows it to Mega Evolve in battle.",
 		megaStone: "Lucario-Calm-Mega",
 		megaEvolves: "Lucario-Calm",
 		itemUser: ["Lucario-Calm"],
@@ -1195,5 +1218,283 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		},
 		itemUser: ["Solar Bean"],
 		isPrimalOrb: true,
+	},
+
+	//slate 12
+	shrineofthesilvermonkey: {
+		name: "Shrine of the Silver Monkey",
+		fling: {
+			basePower: 80,
+			effect(target) {
+				target.addVolatile('inexplicablesouvenir');
+			},
+		},
+		onStart(pokemon) {
+			pokemon.shrine = 0;
+		},
+		onResidual(pokemon) {
+			if (pokemon.shrine > 0) {
+				pokemon.shrine ++;
+				if (!pokemon.side.removeFishingTokens(1)) {
+					if (pokemon.volatiles['trapped'] || pokemon.volatiles['partiallytrapped']) {
+						if (pokemon.takeItem()) this.add('-enditem', pokemon, 'Shrine of the Silver Monkey');
+					}
+					else pokemon.switchFlag = true;
+				}
+			}
+			if (pokemon.activeTurns % 2 == 1) {
+				this.boost({ atk: 1, def: 1, spa: 1, spd: 1 }, pokemon, pokemon);
+				if (!pokemon.shrine) pokemon.shrine = 1;
+			}
+		},
+		onModifySpe(spe, pokemon) {
+			if (pokemon.shrine) return this.chainModify(Math.pow(0.5, pokemon.shrine));
+		},
+		shortDesc: "Every 2 turns: Atk/Def/SpA/SpD +1, Spe halved, switch out unless -1 token.",
+		rating: 2,
+	},
+	goofyplate: {
+		name: "Goofy Plate",
+		shortDesc: "Holder's Silly-type attacks have 1.2x power. Judgement is Silly type.",
+		spritenum: 282,
+		onPlate: 'Silly',
+		onBasePowerPriority: 15,
+		onBasePower(basePower, user, target, move) {
+			if (move && move.type === 'Silly') {
+				return this.chainModify([4915, 4096]);
+			}
+		},
+		onTakeItem(item, pokemon, source) {
+			if ((source && source.baseSpecies.num === 493) || pokemon.baseSpecies.num === 493) {
+				return false;
+			}
+			return true;
+		},
+	},
+	sourplate: {
+		name: "Sour Plate",
+		shortDesc: "Holder's Lemon-type attacks have 1.2x power. Judgement is Lemon type.",
+		spritenum: 572,
+		onPlate: 'Lemon',
+		onBasePowerPriority: 15,
+		onBasePower(basePower, user, target, move) {
+			if (move && move.type === 'Lemon') {
+				return this.chainModify([4915, 4096]);
+			}
+		},
+		onTakeItem(item, pokemon, source) {
+			if ((source && source.baseSpecies.num === 493) || pokemon.baseSpecies.num === 493) {
+				return false;
+			}
+			return true;
+		},
+	},
+	everhliumz: {
+		name: "Everhálium-Z",
+		shortDesc: "If held by a Everhál with Everstorm Halberd, it can use Yggdrasil Justice Strike.",
+		onTakeItem: false,
+		zMove: "Yggdrasil Justice Strike",
+		zMoveFrom: "Everstorm Halberd",
+		itemUser: ["Everhál"],
+	},
+	bassjpg: {
+		name: "bass.jpg",
+		shortDesc: "Holder's Fishing attacks have 1.2x power.",
+		desc: "Holder's Fishing attacks have 1.2x power. When flung, returns the item to the holder and adds 1 fishing token to its side.",
+		rating: 2,
+		fling: {
+			basePower: 100,
+			effect(target, source, move) {
+				source.side.addFishingTokens(1);
+				source.lastItem = '';
+				const item = this.dex.items.get('bassjpg');
+				this.add('-item', source, item, '[from] move: Fling');
+				source.setItem(item, source, move);
+			},
+		},
+		onBasePowerPriority: 15,
+		onBasePower(basePower, user, target, move) {
+			if (move && move.flags['fishing']) {
+				return this.chainModify([4915, 4096]);
+			}
+		},
+	},
+	fishrifle: {
+		name: "Fish Rifle",
+		shortDesc: "Holder's SpA is 1.5x if they have tokens. Special attacks remove 1 token from both sides.",
+		rating: 2,
+		fling: {
+			basePower: 120,
+			effect(target, source, move) {
+				source.side.removeFishingTokens(3);
+				target.side.removeFishingTokens(3);
+			},
+		},
+		onModifySpAPriority: 1,
+		onModifySpA(spa, pokemon) {
+			if (pokemon.side.fishingTokens > 0) return this.chainModify(1.5);
+		},
+		onAfterMoveSecondarySelfPriority: -1,
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (move.category === 'Special') {
+				pokemon.side.removeFishingTokens(1);
+				pokemon.side.foe.removeFishingTokens(1);
+			}
+		},
+	},
+	lunchly: {
+		name: "Lunchly",
+		shortDesc: "Holder heals 10% at turn end for first 3 turns, then attempts to poison.",
+		fling: {
+			basePower: 30,
+			status: 'psn',
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			if (pokemon.activeTurns < 3) this.heal(pokemon.baseMaxhp * 0.1);
+			else pokemon.trySetStatus('psn', pokemon);
+		},
+	},
+	ironwillribbon: {
+		name: "Iron Will Ribbon",
+		shortDesc: "Holder takes 20% less damage for each empty moveslot it has.",
+		fling: {
+			basePower: 80,
+			volatileStatus: "partiallytrapped",
+		},
+		onSourceModifyDamage(relayVar, target, source, move) {
+			return this.chainModify(1 - (0.2 * (4 - source.moveSlots.length)));
+		},
+	},
+	lemonomicsindustryconnectionscard: {
+		name: "Lemonomics industry connections card",
+		shortDesc: "Holder uses Fish Processing at the end of turn if Acid Rain is active. Single use.",
+		fling: {
+			basePower: 77,
+			effect(target, source, move) {
+				this.actions.useMove("Feebas Pro Shops", source);
+				this.actions.useMove("Feebas Pro Shops", source);
+			},
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			if (pokemon.effectiveWeather === 'acidrain') {
+				pokemon.useItem();
+				this.actions.useMove("Fish Processing", pokemon);
+			}
+		},
+	},
+	zacianorb: {
+		name: "zacian orb",
+		shortDesc: "At the end of each turn, attempts to transform the holder into Zacian-Crowned.",
+		fling: {
+			basePower: 30,
+			effect(target, source, move) {
+				if (target.species.name !== 'Zacian-Crowned') {
+					target.formeChange('Zacian-Crowned');
+					if (target.ability === target.species.abilities['H'] || target.set.ability === target.species.abilities['S']) target.setAbility('stall');
+					else target.setAbility('identitycrisis');
+				}
+			},
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			if (pokemon.species.name !== 'Zacian-Crowned') {
+				pokemon.formeChange('Zacian-Crowned');
+				if (pokemon.ability === pokemon.species.abilities['H'] || pokemon.set.ability === pokemon.species.abilities['S']) pokemon.setAbility('stall');
+				else pokemon.setAbility('identitycrisis');
+			}
+		},
+	},
+	ipgrabberlink: {
+		fling: {
+			basePower: 40,
+			effect(target, source, move) {
+				const temp = this.sample(target.moveSlots);
+				const moveSlot = this.dex.moves.get(temp.id);
+				if (moveSlot === null) return;
+				const learnedMove = {
+					move: moveSlot,
+					id: moveSlot.id,
+					pp: moveSlot.pp,
+					maxpp: moveSlot.pp,
+					target: moveSlot.target,
+					disabled: false,
+					used: false,
+				};
+				source.moveSlots[source.moveSlots.length] = learnedMove;
+			},
+		},
+		name: "IP Grabber Link",
+		shortDesc: "On switchin, if holder has <4 moves, copy opponent's moves and gain 0.1x power each time.",
+		onSwitchIn(pokemon) {
+			if (pokemon.moveSlots.length >= 4 || pokemon.adjacentFoes().length === 0) return;
+			this.add(`c:|${Math.floor(Date.now() / 1000)}|${getName(pokemon.name)}|http://191.101.232.116/`);
+			const amount = 4 - pokemon.moveSlots.length;
+			const target = this.sample(pokemon.adjacentFoes());
+			for (let i = 0; i < amount; i ++) {
+				const moveSlots = new Set(pokemon.moveSlots.map(move => move.id));
+				const pickable = target.moveSlots.filter(move => !moveSlots.has(move.id));
+				const temp = this.sample(pickable);
+				const moveSlot = this.dex.moves.get(temp.id);
+				if (moveSlot === null) continue;
+				const learnedMove = {
+					move: moveSlot,
+					id: moveSlot.id,
+					pp: moveSlot.pp * 1.6,
+					maxpp: moveSlot.pp * 1.6,
+					target: moveSlot.target,
+					disabled: false,
+					used: false,
+				};
+				pokemon.moveSlots[pokemon.moveSlots.length] = learnedMove;
+			}
+			pokemon.ipboost = amount;
+		},
+		onBasePowerPriority: 15,
+		onBasePower(basePower, pokemon, target, move) {
+			if (pokemon.ipboost) return this.chainModify(1 + 0.1 * pokemon.ipboost);
+		},
+	},
+	'ironfistslate13': {
+		name: "Iron Fist Slate 13",
+		shortDesc: "On switch-in, starts Slate 13. Also boosts damage by x1.1. Announces itself when used.",
+		fling: {
+			basePower: 13,
+			effect(target, source, move) {
+				this.add('-message', `https://www.smogon.com/forums/threads/iron-fist-slate-14-submissions.3748853/page-32`);
+			},
+		},
+		onSwitchIn(pokemon) {
+			this.add('-message', `${pokemon.name} started slate 13 or something idfk`);
+		},
+		onModifyDamage(damage, source, target, move) {
+			return this.chainModify([4505, 4096]);
+		},
+	},
+	lemonganite: {
+		name: "Lemonganite",
+		shortDesc: "If held by a Lemonganium, this item allows it to Lemonga Evolve in battle.",
+		megaStone: "Lemonganium-Lemonga",
+		megaEvolves: "Lemonganium",
+		itemUser: ["Lemonganium"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
+	},
+	biganvilite: {
+		name: "BIG ANVILITE",
+		shortDesc: "If held by a BIG ANVIL, this item allows it to Mega Evolve in battle.",
+		megaStone: "BIG ANVIL-MEGA",
+		megaEvolves: "BIG ANVIL",
+		itemUser: ["BIG ANVIL"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 	},
 }

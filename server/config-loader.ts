@@ -42,6 +42,7 @@ export function load(invalidate = false) {
 			for (const value of values) config[value] = true;
 		}
 	}
+	if (!config.servertoken) reportError('Err: no replaytoken. Replay uploads will fail.');
 
 	cacheGroupData(config);
 	return config;
