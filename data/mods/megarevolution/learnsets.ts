@@ -2269,7 +2269,7 @@ export const Learnsets: {[k: string]: ModdedLearnsetData} = {
 			zapcannon: ["9L1"],
 		},
 	},
-	floetteange: {
+	angette: {
 		learnset: {
 			afteryou: ["9L1"],
 			allyswitch: ["9L1"],
@@ -7638,7 +7638,6 @@ export const Learnsets: {[k: string]: ModdedLearnsetData} = {
 			snore: ["9L1"],
 			solarbeam: ["9L1"],
 			steelwing: ["9L1"],
-			storedpower: ["9L1"],
 			substitute: ["9L1"],
 			sunnyday: ["9L1"],
 			surf: ["9L1"],
