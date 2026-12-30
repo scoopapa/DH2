@@ -36,7 +36,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
 	const count = this.effectState.duration;
-	pokemon.removeVolatile('bleed' + this.effectState.duration * 2 + 1);
+	pokemon.removeVolatile('bleed' + this.effectState.duration * 2);
 	this.add('-start', pokemon, 'bleed' + count);
 	this.effectState.duration = count;
 	},
