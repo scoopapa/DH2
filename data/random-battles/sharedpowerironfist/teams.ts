@@ -1190,6 +1190,8 @@ export class RandomTeams {
 		if (species.id === 'dracolition' && role === 'Wallbreaker') return 'Iron Fist';
 		if (species.id === 'electrodemega') return 'Electrodite';
 		if (species.id === 'flygon' && ability === "i'll get a mega this time i swear") return 'Sablenite';
+		if (species.id === 'fridgile' && role === 'Bulky Setup') return 'zacian orb';
+		if (species.id === 'gholdengo' && role === 'Fast Support') return 'Bob\'s Curse';
 		if (species.id === 'goomba') return 'Goomboss Crown';
 		if (species.id === 'ironboulder' && role === 'Setup Sweeper') return 'Booster Energy';
 		if (species.id === 'ironfist') return 'Choice Band';
@@ -1201,6 +1203,11 @@ export class RandomTeams {
 		if (species.id === 'syndicant') return 'Focus Sash';
 		if (species.id === 'sigmaricelion') return this.sample(['Sigma Rice', 'Lion Gun']);
 		if (species.id === 'thepearlhand') return 'Lustrous Globe';
+		
+		if (ability === 'Zombies on Your Lawn' && this.randomChance(1, 2)) return 'bonerockorsomethingidfk';
+		if (ability === 'Acidic Drizzle' && this.randomChance(1, 2)) return 'Sulphur Rock';
+		if (ability === 'Eternal Rice' && this.randomChance(1, 2)) return 'Sigma Rice';
+		if (counter.get('mixedsetup') && this.randomChance(1, 2)) return 'Balance Board';
 		
 		//vanilla
 		if (species.requiredItems) return this.sample(species.requiredItems);
@@ -1902,7 +1909,7 @@ export class RandomTeams {
 			if (set.role === 'Fishing Token Setter') teamDetails.token = 1;
 			if (set.role === 'Trump Card Setter') teamDetails.card = 1;
 			if (HOENN.includes(set.id)) teamDetails.hoenn = 1;
-			if (['daiyakuza', 'drliberty', 'princirang', 'princirangmega'].includes(set.id)) teamDetails.dh = 1;
+			if (['daiyakuza', 'drliberty', 'princirang', 'princirangmega', 'syndicant'].includes(set.id)) teamDetails.dh = 1;
 			if (set.id === 'sigmaricelion') teamDetails.lion = 1;
 			
 		}
