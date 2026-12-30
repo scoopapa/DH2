@@ -104,7 +104,7 @@ boosterenergy: {
 	shortDesc: "If held by Flowery with Jarona, he can Ultra Burst and use Last Jarona",
 	zMove: "Last Jarona",
 	zMoveFrom: "Jarona",
-	itemUser: ["Flowery", "Flowery-Omega"],
+	itemUser: ["Flowery-Omega"],
 	},
 
 	queenite: {
