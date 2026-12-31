@@ -164,7 +164,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
         if (move.flags['slicing']) {
-        this.add('-message', "Tailor Scissors boosted the attack");
 		return this.chainModify(1.3);
 		};
 		},
