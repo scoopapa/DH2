@@ -127,4 +127,24 @@ export const FormatsData: {[k: string]: SpeciesFormatsData} = {
 		tier: "CCEX OU",
 		doublesTier: "DCCEX OU",
 	},
+		thegrinch: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	huntrxrumi: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	huntrxmira: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	huntrxzoey: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
+	wileecoyote: {
+		tier: "CCEX OU",
+		doublesTier: "DCCEX OU",
+	},
 };
