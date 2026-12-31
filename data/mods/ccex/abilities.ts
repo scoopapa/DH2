@@ -222,4 +222,9 @@ export const Abilities: {[abilityid: string]: ModdedAbilityData} = {
 		shortDesc: "Sets one layer of Spikes if the user prevents or delays an opponent from switching due to a move.",
 		flags: {},
 	},
+		honmoonsguard: { // TODO: Code
+		name: "Honmoon's Guard",
+		shortDesc: "The user appears as the form selected prior to the match when first entering battle. Upon using a Dark-, Fighting-, or Normal-type attack, they change into the form which gains STAB from the move and then attack. In addition, the user's first sound-based move used will remove all entry hazards, substitutes, and Mist from the entire field, then set or reset Light Screen on the user's side (once per battle). This Ability cannot be replaced via moves or other abilities.",
+		flags: {},
+	},
 };
