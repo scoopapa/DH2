@@ -108,9 +108,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		zMove: "ACME Incendiary Minefield",
 		zMoveFrom: "Dynamite Trap",
 		itemUser: ["Wile E. Coyote"],
-		gen: 9,
-		},
-		
+		gen: 9,	
 	},
 
 	
