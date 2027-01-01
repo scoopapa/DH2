@@ -101,6 +101,15 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 		itemUser: ["The Verminator"],
 		gen: 9,
 	},
+	acmecatalog: {
+		name: "ACME Catalog",
+		desc: "When Wile E. Coyote equips this item, he can upgrade Dynamite Trap into ACME Incendiary Minefield.",
+		onTakeItem: false,
+		zMove: "ACME Incendiary Minefield",
+		zMoveFrom: "Dynamite Trap",
+		itemUser: ["Wile E. Coyote"],
+		gen: 9,	
+	},
 
 	
 	//sig item

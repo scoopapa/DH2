@@ -2925,6 +2925,20 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 2408,
 		gen: 9,
 	},
+	heatranite: {
+		name: "Heatranite",
+		spritenum: 503,
+		megaStone: "Heatran-Mega",
+		megaEvolves: "Heatran",
+		itemUser: ["Heatran"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
+		num: 2567,
+		gen: 9,
+		isNonstandard: "Future",
+	},
 	heatrock: {
 		name: "Heat Rock",
 		spritenum: 193,
