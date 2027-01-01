@@ -12,28 +12,25 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     durationCallback(target, source) {
 		if (source?.hasAbility('bloodbath')) {
 			this.add('-activate', source, 'ability: Bloodbath', this.effect);
-			return 20
+			return this.effectState.duration += 20
 		};
 
 		if (source.volatiles['leanbloodywings']) {
-			return 2
+			return this.effectState.duration += 2
 		}
 
 		if (source.volatiles['laceration']) {
-         return 6
+         return this.effectState.duration += 6
 		}
 
-		return 4;
+		return this.effectState.duration +=  4;
 	},
 
 	onStart(target, source, sourceEffect) {
-        this.add('-start', target, 'bleed' + this.effectState.duration, "[silent]");
+        this.add('-start', target, 'bleed' + this.effectState.duration, '[silent]');
         this.add('-message', `${target.name} is bleeding!`);
         },
  
-	onRestart(pokemon) {
-    this.effectState.duration++;
-	},
 
 	onResidualOrder: 24,
 	onResidual(pokemon) {
@@ -41,7 +38,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
 	const count = this.effectState.duration;
-	pokemon.removeVolatile('bleed' + this.effectState.duration * 2 + 1);
+	pokemon.removeVolatile('bleed');
 	this.add('-start', pokemon, 'bleed' + count);
 	this.effectState.duration = count;
 	},
