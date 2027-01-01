@@ -387,6 +387,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		secondary: null,
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -2);
+		}
+		},
 		target: "normal",
 	},
 	fence: {
@@ -401,6 +407,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		secondary: null,
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -1);
+		}
+		},
 		target: "normal",
 	},
 	standoff: {
@@ -408,15 +420,36 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Fighting",
 		category: "Physical",
 		basePower: 75,
+		basePowerCallback(pokemon, target, move) {
+        if (pokemon.volatiles['standoff']) {
+		return move.basePower * 1.15
+		}
+		return move.basePower
+		},
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
 		shortDesc: "(Recover 25% of damage dealt on this attack. Consume 1 PP on the last used move to boost the damage of this attack by 15%.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// drain: [1, 4],
-		// self: { boosts: {atk: 25} },
-		// self: { boosts: {atk: 1} },
+		drain: [1, 4],
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, 1);
+		source.addVolatile('standoff');
+		}
+		},
+		volatileStatus: 'standoff',
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+            this.add('-start', pokemon, 'Stand Off', '[Silent]')
+			},
+			onEnd(pokemon) {
+            this.add('-end', pokemon, 'Stand Off', '[Silent]')
+			},
+		},
 		secondary: null,
 		target: "normal",
 	},

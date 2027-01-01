@@ -771,7 +771,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "Bypass protect & substitute. Hits all adjacent foes.",
 		pp: 10,
 		priority: 0,
-		flags: {bullet: 1, mirror: 1, metronome: 1, slicing: 1, bypasssub: 1},
+		flags: {bullet: 1, mirror: 1, metronome: 1, bypasssub: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Fling", target);
@@ -1114,7 +1114,7 @@ export const Moves: {[k: string]: ModdedMoveData} = {
 		shortDesc: "100% chance to lower the targets Special Defense by 1.",
 		pp: 15,
 		priority: 0,
-		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
+		flags: {protect: 1, mirror: 1, metronome: 1},
 		onPrepareHit(target, source, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', source, "Icicle Crash", target);
