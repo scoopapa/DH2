@@ -20,6 +20,11 @@ const ROBOT_MASTERS_ROSTER = new Set([
 	// Mega Man 6.
 	'blizzardman', 'centaurman', 'flameman', 'knightman',
 	'plantman', 'tomahawkman', 'windman', 'yamatoman',
+	// Mega Man 7.
+	'freezeman', 'junkman', 'burstman', 'cloudman',
+	'springman', 'slashman', 'shademan', 'turboman',
+	// Mega Man 8.
+	'frostman', 'tenguman', 'astroman', 'swordman', 'clownman', 'searchman', 'grenademan', 'aquaman',
 	// Mega Man V Stardroids.
 	'stardroidterra', 'stardroidmercury', 'stardroidvenus', 'stardroidmars',
 	'stardroidjupiter', 'stardroidsaturn', 'stardroiduranus', 'stardroidpluto',

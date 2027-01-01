@@ -143,17 +143,4 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 			this.add('-setboost', target, 'evasion', target.boosts.evasion);
 		},
 	},
-	sharpsteel: {
-		name: "Sharp Steel",
-		onSideStart(side) {
-			this.add('-sidestart', side, 'move: Sharp Steel');
-		},
-		onSwitchIn(pokemon) {
-			if (pokemon.hasItem('heavydutyboots')) return;
-			const steelHazard = this.dex.getActiveMove('stealthrock');
-			steelHazard.type = 'Steel';
-			const typeMod = this.clampIntRange(pokemon.runEffectiveness(steelHazard), -6, 6);
-			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
-		},
-	},
 };

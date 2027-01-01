@@ -49,7 +49,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -11007, // DLN-008
 		name: "Elec Man", types: ["Electric"], gender: "M",
 		baseStats: {hp: 70, atk: 60, def: 80, spa: 115, spd: 80, spe: 135},
-		abilities: {0: "Teravolt", H: "Electric Surge"},
+		abilities: {0: "Teravolt", H: "Transistor"},
 		heightm: 1.75, weightkg: 85, color: "Yellow", eggGroups: ["Undiscovered"],
 	},
 
@@ -67,7 +67,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		name: "Air Man", types: ["Normal"], gender: "M",
 		baseStats: {hp: 85, atk: 50, def: 95, spa: 120, spd: 115, spe: 75},
 		abilities: {0: "Air Lock", H: "Wind Power"},
-		heightm: 2.00, weightkg: 125, color: "Blue", eggGroups: ["Undiscovered"],
+		heightm: 1.7, weightkg: 125, color: "Blue", eggGroups: ["Undiscovered"],
 	},
 	bubbleman: {
 		num: -12003, // DWN-011
@@ -85,7 +85,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	},
 	crashman: {
 		num: -12005, // DWN-013
-		name: "Crash Man", types: ["Steel", "Fighting"], gender: "M",
+		name: "Crash Man", types: ["Steel"], gender: "M",
 		baseStats: {hp: 80, atk: 115, def: 120, spa: 75, spd: 80, spe: 70},
 		abilities: {0: "Klutz", H: "Steely Spirit"},
 		heightm: 1.85, weightkg: 130, color: "Red", eggGroups: ["Undiscovered"],
@@ -116,16 +116,16 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	// Mega Man 3 Robot Masters.
 	needleman: {
 		num: -13001, // DWN-017
-		name: "Needle Man", types: ["Normal"], gender: "M",
+		name: "Needle Man", types: ["Steel"], gender: "M",
 		baseStats: {hp: 70, atk: 83, def: 152, spa: 53, spd: 142, spe: 40},
 		abilities: {0: "Poison Point", H: "Iron Barbs"},
 		heightm: 1.70, weightkg: 90, color: "Blue", eggGroups: ["Undiscovered"],
 	},
 	magnetman: {
 		num: -13002, // DWN-018
-		name: "Magnet Man", types: ["Steel"], gender: "M",
+		name: "Magnet Man", types: ["Steel", "Electric"], gender: "M",
 		baseStats: {hp: 70, atk: 60, def: 110, spa: 120, spd: 90, spe: 90},
-		abilities: {0: "Magnet Pull", H: "Transistor"},
+		abilities: {0: "Magnet Pull", H: "Electric Surge"},
 		heightm: 1.85, weightkg: 135, color: "Red", eggGroups: ["Undiscovered"],
 	},
 	geminiman: {
@@ -276,7 +276,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	},
 	napalmman: {
 		num: -15006, // DWN-038
-		name: "Napalm Man", types: ["Normal"], gender: "M",
+		name: "Napalm Man", types: ["Steel"], gender: "M",
 		baseStats: {hp: 71, atk: 100, def: 95, spa: 100, spd: 95, spe: 79},
 		abilities: {0: "Download", H: "Neuroforce"},
 		heightm: 2.00, weightkg: 180, color: "Purple",
@@ -284,7 +284,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	},
 	gravityman: {
 		num: -15007, // DWN-039
-		name: "Gravity Man", types: ["Psychic", "Normal"], gender: "M",
+		name: "Gravity Man", types: ["Psychic"], gender: "M",
 		baseStats: {hp: 87, atk: 89, def: 116, spa: 99, spd: 116, spe: 33},
 		abilities: {0: "Pressure", H: "Sheer Force"},
 		heightm: 1.75, weightkg: 110, color: "Red",
@@ -304,7 +304,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		name: "Blizzard Man", types: ["Ice"], gender: "M",
 		baseStats: {hp: 170, atk: 123, def: 65, spa: 45, spd: 55, spe: 82},
 		abilities: {0: "Thick Fat", H: "Slush Rush"},
-		heightm: 2.0, weightkg: 160, color: "White", eggGroups: ["Undiscovered"],
+		heightm: 1.75, weightkg: 160, color: "White", eggGroups: ["Undiscovered"],
 	},
 	centaurman: {
 		num: -16002, // MM6-002
@@ -345,7 +345,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		num: -16007, // MM6-007
 		name: "Wind Man", types: ["Flying"], gender: "M",
 		baseStats: {hp: 70, atk: 65, def: 107, spa: 105, spd: 107, spe: 86},
-		abilities: {0: "Rivalry", H: "Delta Stream"},
+		abilities: {0: "Competitive", H: "Delta Stream"},
 		heightm: 2.0, weightkg: 180, color: "Brown", eggGroups: ["Undiscovered"],
 	},
 	yamatoman: {
@@ -360,7 +360,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	// Mega Man V Stardroids.
 	stardroidterra: {
 		num: -21001, // SRN-001
-		name: "Stardroid Terra", types: ["Normal", "Grass"], gender: "M",
+		name: "Stardroid Terra", types: ["Normal"], gender: "M",
 		baseStats: {hp: 87, atk: 60, def: 85, spa: 133, spd: 91, spe: 84},
 		abilities: {0: "Beast Boost", H: "Chlorophyll"},
 		heightm: 1.8, weightkg: 100, color: "Green", eggGroups: ["Undiscovered"],
@@ -389,7 +389,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	stardroidjupiter: {
 		num: -21005, // SRN-005
 		name: "Stardroid Jupiter", types: ["Electric", "Flying"], gender: "M",
-		baseStats: {hp: 100, atk: 123, def: 90, spa: 57, spd: 90, spe: 80},
+		baseStats: {hp: 97, atk: 101, def: 71, spa: 74, spd: 71, spe: 126},
 		abilities: {0: "Beast Boost", H: "Motor Drive"},
 		heightm: 1.8, weightkg: 100, color: "Green", eggGroups: ["Undiscovered"],
 	},
@@ -402,7 +402,7 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	},
 	stardroiduranus: {
 		num: -21007, // SRN-007
-		name: "Stardroid Uranus", types: ["Ground", "Normal"], gender: "M",
+		name: "Stardroid Uranus", types: ["Ground"], gender: "M",
 		baseStats: {hp: 105, atk: 131, def: 111, spa: 53, spd: 53, spe: 87},
 		abilities: {0: "Beast Boost", H: "Rock Head"},
 		heightm: 1.8, weightkg: 100, color: "Purple", eggGroups: ["Undiscovered"],
@@ -436,13 +436,13 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		name: "Cold Man", types: ["Ice"], gender: "M",
 		baseStats: {hp: 70, atk: 65, def: 107, spa: 105, spd: 107, spe: 86},
 		abilities: {0: "Refrigerate", H: "Snow Warning"},
-		heightm: 1.9, weightkg: 130, color: "White", eggGroups: ["Undiscovered"],
+		heightm: 1.65, weightkg: 130, color: "White", eggGroups: ["Undiscovered"],
 	},
 	groundman: {
 		num: -20003, // KGN-003
 		name: "Ground Man", types: ["Steel", "Ground"], gender: "M",
-		baseStats: {hp: 88, atk: 130, def: 95, spa: 60, spd: 85, spe: 82},
-		abilities: {0: "Inner Focus", H: "Sand Rush"},
+		baseStats: {hp: 90, atk: 112, def: 120, spa: 62, spd: 70, spe: 86},
+		abilities: {0: "Inner Focus", H: "Earth Eater"},
 		heightm: 2.1, weightkg: 180, color: "Brown", eggGroups: ["Undiscovered"],
 	},
 	pirateman: {
@@ -471,16 +471,16 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	// MM9 Robot Masters.
 	concreteman: {
 		num: -19001, // DLN-065
-		name: "Concrete Man", types: ["Rock"], gender: "M",
+		name: "Concrete Man", types: ["Rock", "Ground"], gender: "M",
 		baseStats: {hp: 130, atk: 65, def: 105, spa: 55, spd: 105, spe: 80},
 		abilities: {0: "Water Compaction", H: "Sandstream"},
 		heightm: 2.1, weightkg: 200, color: "Gray", eggGroups: ["Undiscovered"],
 	},
 	tornadoman: {
 		num: -19002, // DLN-066
-		name: "Tornado Man", types: ["Flying", "Normal"], gender: "M",
+		name: "Tornado Man", types: ["Flying"], gender: "M",
 		baseStats: {hp: 79, atk: 115, def: 70, spa: 115, spd: 70, spe: 91},
-		abilities: {0: "Normalize", H: "Wind Rider"},
+		abilities: {0: "Tangled Feet", H: "Wind Rider"},
 		heightm: 1.9, weightkg: 105, color: "Green", eggGroups: ["Undiscovered"],
 	},
 	splashwoman: {
@@ -527,4 +527,119 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 	},
 
 
-};
+
+		// Mega Man 7 Robot Masters.
+	freezeman: {
+		num: -17001, // DWN-049
+		name: "Freeze Man", types: ["Ice"], gender: "M",
+		baseStats: {hp: 80, atk: 50, def: 70, spa: 95, spd: 135, spe: 110},
+		abilities: {0: "Pastel Veil", H: "Ice Body"},
+		heightm: 1.7, weightkg: 65, color: "Purple", eggGroups: ["Undiscovered"],
+	},
+	junkman: {
+		num: -17002, // DWN-050
+		name: "Junk Man", types: ["Steel"], gender: "M",
+		baseStats: {hp: 100, atk: 115, def: 95, spa: 60, spd: 95, spe: 75},
+		abilities: {0: "Pickup", H: "Shed Skin"},
+		heightm: 1.9, weightkg: 125, color: "Gray", eggGroups: ["Undiscovered"],
+	},
+	burstman: {
+		num: -17003, // DWN-051
+		name: "Burst Man", types: ["Normal"], gender: "M",
+		baseStats: {hp: 190, atk: 53, def: 93, spa: 73, spd: 78, spe: 53},
+		abilities: {0: "Damp", H: "Innards Out"},
+		heightm: 1.8, weightkg: 105, color: "Blue", eggGroups: ["Undiscovered"],
+	},
+	cloudman: {
+		num: -17004, // DWN-052
+		name: "Cloud Man", types: ["Electric", "Flying"], gender: "M",
+		baseStats: {hp: 105, atk: 63, def: 91, spa: 117, spd: 89, spe: 75},
+		abilities: {0: "Cloud Nine", H: "Drizzle"},
+		heightm: 1.7, weightkg: 75, color: "Yellow", eggGroups: ["Undiscovered"],
+	},
+	springman: {
+		num: -17005, // DWN-053
+		name: "Spring Man", types: ["Steel", "Fairy"], gender: "M",
+		baseStats: {hp: 70, atk: 120, def: 73, spa: 55, spd: 130, spe: 92},
+		abilities: {0: "Limber", H: "Hustle"},
+		heightm: 1.8, weightkg: 110, color: "Red", eggGroups: ["Undiscovered"],
+	},
+	slashman: {
+		num: -17006, // DWN-054
+		name: "Slash Man", types: ["Normal"], gender: "M",
+		baseStats: {hp: 70, atk: 120, def: 85, spa: 55, spd: 85, spe: 125},
+		abilities: {0: "Pickpocket", H: "Tough Claws"},
+		heightm: 1.60, weightkg: 50, color: "Yellow", eggGroups: ["Undiscovered"],
+	},
+	shademan: {
+		num: -17007, // DWN-055
+		name: "Shade Man", types: ["Dark", "Flying"], gender: "M",
+		baseStats: {hp: 90, atk: 70, def: 80, spa: 97, spd: 80, spe: 123},
+		abilities: {0: "Rattled", H: "Punk Rock"},
+		heightm: 1.75, weightkg: 95, color: "Purple", eggGroups: ["Undiscovered"],
+	},
+	turboman: {
+		num: -17008, // DWN-056
+		name: "Turbo Man", types: ["Fire", "Normal"], gender: "M",
+		baseStats: {hp: 80, atk: 116, def: 75, spa: 65, spd: 75, spe: 129},
+		abilities: {0: "Turboblaze", H: "Speed Boost"},
+		heightm: 1.75, weightkg: 140, color: "Blue", eggGroups: ["Undiscovered"],
+	},
+
+	// Mega Man 8 Robot Masters.
+	frostman: {
+		num: -18006, // DWN-062
+		name: "Frost Man", types: ["Ice", "Fighting"], gender: "M",
+		baseStats: {hp: 101, atk: 127, def: 184, spa: 34, spd: 56, spe: 38},
+		abilities: {0: "Gluttony", H: "Unaware"},
+		heightm: 2.1, weightkg: 220, color: "Blue", eggGroups: ["Undiscovered"],
+	},
+	tenguman: {
+		num: -18001, // DWN-057
+		name: "Tengu Man", types: ["Flying", "Dark"], gender: "M",
+		baseStats: {hp: 90, atk: 100, def: 80, spa: 90, spd: 80, spe: 100},
+		abilities: {0: "Big Pecks", H: "Super Luck"},
+		heightm: 1.8, weightkg: 95, color: "Purple", eggGroups: ["Undiscovered"],
+	},
+	astroman: {
+		num: -18002, // DWN-058
+		name: "Astro Man", types: ["Psychic", "Flying"], gender: "M",
+		baseStats: {hp: 88, atk: 68, def: 140, spa: 88, spd: 68, spe: 88},
+		abilities: {0: "Frisk", H: "Beads of Ruin"},
+		heightm: 1.7, weightkg: 85, color: "Green", eggGroups: ["Undiscovered"],
+	},
+	swordman: {
+		num: -18003, // DWN-059
+		name: "Sword Man", types: ["Fighting"], gender: "M",
+		baseStats: {hp: 82, atk: 135, def: 95, spa: 68, spd: 82, spe: 78},
+		abilities: {0: "Quick Draw", H: "Sword of Ruin"},
+		heightm: 1.85, weightkg: 145, color: "Brown", eggGroups: ["Undiscovered"],
+	},
+	clownman: {
+		num: -18004, // DWN-060
+		name: "Clown Man", types: ["Electric", "Fairy"], gender: "M",
+		baseStats: {hp: 55, atk: 55, def: 55, spa: 130, spd: 115, spe: 130},
+		abilities: {0: "Long Reach", H: "Soul-Heart"},
+		heightm: 1.55, weightkg: 50, color: "Purple", eggGroups: ["Undiscovered"],
+	},
+	searchman: {
+		num: -18005, // DWN-061
+		name: "Search Man", types: ["Normal", "Grass"], gender: "M",
+		baseStats: {hp: 85, atk: 95, def: 120, spa: 95, spd: 70, spe: 75},
+		abilities: {0: "Mimicry", H: "Sniper"},
+		heightm: 1.8, weightkg: 125, color: "Green", eggGroups: ["Undiscovered"],
+	},
+	grenademan: {
+		num: -18007, // DWN-063
+		name: "Grenade Man", types: ["Normal", "Dark"], gender: "M",
+		baseStats: {hp: 150, atk: 80, def: 60, spa: 110, spd: 60, spe: 80},
+		abilities: {0: "Perish Body", H: "No Guard"},
+		heightm: 1.85, weightkg: 135, color: "Blue", eggGroups: ["Undiscovered"],
+	},
+	aquaman: {
+		num: -18008, // DWN-064
+		name: "Aqua Man", types: ["Water"], gender: "M",
+		baseStats: {hp: 70, atk: 65, def: 107, spa: 105, spd: 107, spe: 86},
+		abilities: {0: "Water Absorb", H: "Rain Dish"},
+		heightm: 1.55, weightkg: 115, color: "Yellow", eggGroups: ["Undiscovered"],
+	},};

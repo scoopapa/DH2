@@ -285,8 +285,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		target: "all", type: "Normal",
 	},
 	atomicfire: {
-		shortDesc: "Gains 20 BP per positive stat stage.",
-		desc: "Its base power starts at 20 and increases by 20 for each positive stat stage the user has across all stats.",
+		shortDesc: "+20 BP per positive stat stage.",
+		desc: "The user channels energy into a powerful coil. Its base power starts at 20 and increases by 20 for each positive stat stage the user has, including Attack, Defense, Special Attack, Special Defense, Speed, Accuracy, and Evasion.",
 		num: -12007, accuracy: 100, basePower: 20, category: "Special", name: "Atomic Fire", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		basePowerCallback(pokemon) {
@@ -316,31 +316,28 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 
 	// Mega Man 3 signature moves.
 	needlecannon: {
-		shortDesc: "Sets Sharp Steel on the foe's side.",
-		desc: "After dealing damage, attempts to set Sharp Steel on the target's side. Sharp Steel damages opposing targets when they switch in, with damage based on their Steel-type effectiveness. Heavy-Duty Boots prevent this damage.",
+		shortDesc: "Sets G-Max Steelsurge on the foe's side.",
+		desc: "After dealing damage, attempts to set G-Max Steelsurge on the target's side. The Steel-type entry hazard damages opposing targets when they switch in, with damage based on their Steel-type effectiveness. Heavy-Duty Boots prevent this damage.",
 		num: -13001, accuracy: 90, basePower: 65, category: "Physical", name: "Needle Cannon", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		// Damage resolves first; then Sharp Steel is set on the target's side.
+		// Damage resolves first; then the existing G-Max Steelsurge hazard is set.
 		onHit(target, source) {
-			target.side.addSideCondition("sharpsteel", source, this.dex.getActiveMove("needlecannon"));
-		},
-		target: "normal", type: "Normal",
-	},
-	magnetmissile: {
-		shortDesc: "Never misses; Magnet: +20% power.",
-		desc: "Never misses. If it hits, the user gains a Lock-On effect against the target, allowing its next move against that target to bypass accuracy and evasion checks. Its base power is increased by 20% if the user holds a Magnet.",
-		num: -13002, accuracy: true, basePower: 90, category: "Special", name: "Magnet Missile", pp: 10, priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		onBasePower(basePower, pokemon) {
-			if (pokemon.hasItem("magnet")) return this.chainModify(1.2);
-		},
-		onHit(target, source) {
-			if (source.addVolatile("lockon", target)) {
-				this.add("-activate", source, "move: Lock-On", "[of] " + target);
-			}
+			target.side.addSideCondition("gmaxsteelsurge", source, this.dex.getActiveMove("needlecannon"));
 		},
 		target: "normal", type: "Steel",
-
+	},
+	magnetmissile: {
+		shortDesc: "Grounded Electric Terrain: +30%; Magnet: +20%.",
+		desc: "Has 100% accuracy. Its power is increased by 30% in Electric Terrain if the user is grounded, and by 20% if the user holds a Magnet. These bonuses stack.",
+		num: -13002, accuracy: 100, basePower: 90, category: "Special", name: "Magnet Missile", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		onBasePower(basePower, pokemon) {
+			let modifier = 1;
+			if (this.field.isTerrain("electricterrain") && pokemon.isGrounded()) modifier *= 1.3;
+			if (pokemon.hasItem("magnet")) modifier *= 1.2;
+			if (modifier !== 1) return this.chainModify(modifier);
+		},
+		target: "normal", type: "Steel",
 	},
 	geminilaser: {
 		shortDesc: "Gains 1 hit per active Room.",
@@ -379,7 +376,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (source.removeVolatile('leechseed')) {
 				this.add('-end', source, 'Leech Seed', '[from] move: Top Spin', `[of] ${source}`);
 			}
-			for (const hazard of ["stealthrock", "spikes", "toxicspikes", "stickyweb", "gmaxsteelsurge", "sharpsteel"]) {
+			for (const hazard of ["stealthrock", "spikes", "toxicspikes", "stickyweb", "gmaxsteelsurge"]) {
 				if (source.side.removeSideCondition(hazard)) {
 					this.add('-sideend', source.side, this.dex.conditions.get(hazard).name, '[from] move: Top Spin', `[of] ${source}`);
 				}
@@ -398,7 +395,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (source.removeVolatile('leechseed')) {
 				this.add('-end', source, 'Leech Seed', '[from] move: Top Spin', `[of] ${source}`);
 			}
-			for (const hazard of ["stealthrock", "spikes", "toxicspikes", "stickyweb", "gmaxsteelsurge", "sharpsteel"]) {
+			for (const hazard of ["stealthrock", "spikes", "toxicspikes", "stickyweb", "gmaxsteelsurge"]) {
 				if (source.side.removeSideCondition(hazard)) {
 					this.add('-sideend', source.side, this.dex.conditions.get(hazard).name, '[from] move: Top Spin', `[of] ${source}`);
 				}
@@ -610,12 +607,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	napalmbomb: {
 		shortDesc: "Damages; Speed -1; applies Tar Shot.",
 		desc: "Deals damage, lowers the target's Speed by 1 stage, and applies Tar Shot's effect, doubling the target's vulnerability to Fire-type moves.",
-		num: -15006, accuracy: 90, basePower: 75, category: "Physical", name: "Napalm Bomb", pp: 10, priority: 0,
+		num: -15006, accuracy: 90, basePower: 70, category: "Physical", name: "Napalm Bomb", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		boosts: {spe: -1},
 		volatileStatus: "tarshot",
 		secondary: null,
-		target: "normal", type: "Normal",
+		target: "normal", type: "Steel",
 	},
 	// Mega Man 6 signature moves.
 	blizzardattack: {
@@ -859,11 +856,38 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 	},
 	spreaddrill: {
-		shortDesc: "Deals damage, then starts Sandstorm.",
-		desc: "Deals damage, then sets Sandstorm.",
-		num: -20003, accuracy: 100, basePower: 85, category: "Physical", name: "Spread Drill", pp: 10, priority: 0,
+		shortDesc: "Clears hazards, screens, and terrain both sides.",
+		desc: "Deals damage, then removes entry hazards and screens from both sides and clears the active terrain, including when the damage is absorbed by a Substitute.",
+		num: -20003, accuracy: 100, basePower: 65, category: "Physical", name: "Spread Drill", pp: 10, priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Steel",
-		onHit() { this.field.setWeather("sandstorm"); },
+		onAfterHit(target, source) {
+			const removableConditions = [
+				"spikes", "toxicspikes", "stealthrock", "stickyweb", "gmaxsteelsurge",
+				"reflect", "lightscreen", "auroraveil",
+			];
+			for (const side of [source.side, source.side.foe]) {
+				for (const condition of removableConditions) {
+					if (side.removeSideCondition(condition)) {
+						this.add("-sideend", side, this.dex.conditions.get(condition).name, "[from] move: Spread Drill", "[of] " + source);
+					}
+				}
+			}
+			this.field.clearTerrain();
+		},
+		onAfterSubDamage(damage, target, source) {
+			const removableConditions = [
+				"spikes", "toxicspikes", "stealthrock", "stickyweb", "gmaxsteelsurge",
+				"reflect", "lightscreen", "auroraveil",
+			];
+			for (const side of [source.side, source.side.foe]) {
+				for (const condition of removableConditions) {
+					if (side.removeSideCondition(condition)) {
+						this.add("-sideend", side, this.dex.conditions.get(condition).name, "[from] move: Spread Drill", "[of] " + source);
+					}
+				}
+			}
+			this.field.clearTerrain();
+		},
 	},
 	remotemine: {
 		shortDesc: "Delayed attack; explodes after 2 turns.",
@@ -893,7 +917,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onBasePower(basePower, source, target) {
 			if (this.field.isTerrain("grassyterrain") && target.isGrounded()) return this.chainModify(2);
 		},
-		onHit() {
+		onAfterHit(target, source) {
+			if (this.field.isTerrain("grassyterrain")) this.field.clearTerrain();
+		},
+		onAfterSubDamage(damage, target, source) {
 			if (this.field.isTerrain("grassyterrain")) this.field.clearTerrain();
 		},
 	},
@@ -1396,4 +1423,123 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {protect: 1, mirror: 1, metronome: 1, cantusetwice: 1},
 		secondary: null, target: "normal", type: "Rock",
 	},
-};
+
+	// Mega Man 7 signature moves.
+	freezecracker: { shortDesc: "Deals damage, then starts Snow.", desc: "The user attacks with a burst of freezing energy, then summons Snow for 5 turns.", num: -17001, accuracy: 100, basePower: 85, category: "Special", name: "Freeze Cracker", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Ice", onHit(target, source) { this.field.setWeather("snow", source, this.dex.getActiveMove("freezecracker")); } },
+	junkshield: { shortDesc: "Consumes item; raises Def/SpD.", desc: "The user consumes its held item to raise its Defense and Special Defense by 2 stages each. Fails if the user has no removable held item.", num: -17002, accuracy: true, basePower: 0, category: "Status", name: "Junk Shield", pp: 10, priority: 0, flags: {snatch: 1}, target: "self", type: "Steel", onTry(source) { if (!source.item) return false; }, onHit(source) { const item = source.takeItem(); if (!item) return false; this.add("-enditem", source, item.name, "[from] move: Junk Shield"); this.boost({def: 2}, source); this.boost({spd: 2}, source); } },
+	dangerwrap: { shortDesc: "Deals damage and traps target.", desc: "The user attacks with a binding energy wrap, trapping the target and causing it to lose HP at the end of each turn.", num: -17003, accuracy: 90, basePower: 80, category: "Special", name: "Danger Wrap", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1}, volatileStatus: "partiallytrapped", target: "normal", type: "Normal" },
+	lightningcloud: { shortDesc: "Priority +1 in rain.", desc: "The user summons a lightning-charged cloud to strike the target with increased priority while Rain is active.", num: -17004, accuracy: 100, basePower: 70, category: "Special", name: "Lightning Cloud", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1}, target: "normal", type: "Electric", onModifyPriority(priority) { if (this.field.isWeather("raindance")) return priority + 1; } },
+	wildcoil: { shortDesc: "+20 BP per positive stat stage.", desc: "The user channels energy into a powerful coil. Its base power starts at 20 and increases by 20 for each positive stat stage the user has, including Attack, Defense, Special Attack, Special Defense, Speed, Accuracy, and Evasion.", num: -17005, accuracy: 100, basePower: 20, category: "Physical", name: "Wild Coil", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1}, basePowerCallback(pokemon) { let positiveStages = 0; for (const stat in pokemon.boosts) { const stage = pokemon.boosts[stat as keyof typeof pokemon.boosts]; if (stage > 0) positiveStages += stage; } return 20 + 20 * positiveStages; }, target: "normal", type: "Steel" },
+	slashclaw: { shortDesc: "+2 priority; high crit; slicing.", desc: "The user slashes the target with its claws at +2 priority. This move has an increased critical-hit ratio, is slicing-based, and makes contact.", num: -17006, accuracy: 100, basePower: 50, category: "Physical", name: "Slash Claw", pp: 10, priority: 2, flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1}, critRatio: 2, target: "normal", type: "Normal" },
+	noisecrush: { shortDesc: "Sound move; 20% Sp. Def drop.", desc: "The user releases a powerful sound wave that has a 20% chance to lower the target's Special Defense by 1 stage.", num: -17007, accuracy: 100, basePower: 90, category: "Special", name: "Noise Crush", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1, sound: 1}, secondary: {chance: 20, boosts: {spd: -1}}, target: "normal", type: "Dark" },
+	scorchwheel: { shortDesc: "Power scales with Speed ratio.", desc: "The user launches a fiery wheel at the target. Its power increases based on the user's Speed compared to the target's Speed: 40 BP if slower, 60 BP if at least as fast, 80 BP if at least twice as fast, 120 BP if at least three times as fast, and 150 BP if at least four times as fast. Has a 10% chance to burn the target.", num: -17008, accuracy: 100, basePower: 40, category: "Physical", name: "Scorch Wheel", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1}, basePowerCallback(pokemon, target) { const userSpeed = pokemon.getStat("spe"); const targetSpeed = target.getStat("spe"); const ratio = targetSpeed > 0 ? userSpeed / targetSpeed : Infinity; if (ratio >= 4) return 150; if (ratio >= 3) return 120; if (ratio >= 2) return 80; if (ratio >= 1) return 60; return 40; }, secondary: {chance: 10, status: "brn"}, target: "normal", type: "Fire" },
+
+	// Mega Man 8 signature moves.
+	frostwave: {
+		shortDesc: "150 BP; fails if hit before attack.",
+		desc: "The user gathers energy before unleashing a powerful wave of ice at -3 priority. If the user is hit by a damaging move before it attacks, Frost Wave fails.",
+		num: -18006, accuracy: 100, basePower: 150, category: "Physical", name: "Frost Wave", pp: 10, priority: -3,
+		flags: {protect: 1, mirror: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1},
+		priorityChargeCallback(pokemon) {
+			pokemon.addVolatile('frostwave');
+		},
+		beforeMoveCallback(pokemon) {
+			if (pokemon.volatiles['frostwave']?.lostFocus) {
+				this.add('cant', pokemon, 'move: Frost Wave');
+				return true;
+			}
+		},
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+				this.add('-singleturn', pokemon, 'move: Frost Wave');
+			},
+			onHit(pokemon, source, move) {
+				if (move.category !== 'Status') this.effectState.lostFocus = true;
+			},
+			onTryAddVolatile(status) {
+				if (status.id === 'flinch') return null;
+			},
+		},
+		secondary: null,
+		target: "normal", type: "Ice",
+	},
+	tengublade: { shortDesc: "High crit; slicing move.", desc: "The user performs an aerial blade attack with an increased critical-hit ratio. This is a slicing move.", num: -18001, accuracy: 100, basePower: 90, category: "Physical", name: "Tengu Blade", pp: 10, priority: 0, flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1}, critRatio: 1, target: "normal", type: "Flying" },
+	astrocrush: {
+		shortDesc: "Two-turn; skips charge in Gravity.",
+		desc: "The user vanishes into another dimension before unleashing a powerful meteor storm on the following turn. The user is invulnerable while charging. While Gravity is active, Astro Crush skips its charge turn and hits immediately.",
+		num: -18002, accuracy: 100, basePower: 120, category: "Special", name: "Astro Crush", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, charge: 1, nosleeptalk: 1, noassist: 1, failinstruct: 1},
+		breaksProtect: true,
+		onTryMove(attacker, defender, move) {
+			if (this.field.getPseudoWeather('gravity')) {
+				attacker.removeVolatile('twoturnmove');
+				return;
+			}
+			if (attacker.removeVolatile(move.id)) return;
+			this.add('-prepare', attacker, move.name);
+			if (!this.runEvent('ChargeMove', attacker, defender, move)) return;
+			attacker.addVolatile('twoturnmove', defender);
+			return null;
+		},
+		condition: {
+			duration: 2,
+			onInvulnerability: false,
+		},
+		target: "normal", type: "Psychic",
+	},
+	flamesword: {
+		shortDesc: "30% burn chance; slicing.",
+		desc: "The user unleashes a fiery sword slash with a 30% chance to burn the target. This is a slicing move that does not make contact.",
+		num: -18003, accuracy: 100, basePower: 90, category: "Physical", name: "Flame Sword", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, slicing: 1},
+		secondary: {chance: 30, status: "brn"},
+		target: "normal", type: "Fighting",
+	},
+	thunderclaw: {
+		shortDesc: "Paralyzes and traps target.",
+		desc: "The user strikes the target with an electrified claw, paralyzing it and trapping it until the end of the next turn.",
+		num: -18004, accuracy: true, basePower: 0, category: "Status", name: "Thunder Claw", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		status: "par", volatileStatus: "thunderclaw",
+		condition: {
+			duration: 2,
+			onTrapPokemon(pokemon) { pokemon.tryTrap(); },
+		},
+		target: "normal", type: "Electric",
+		},
+	homingsniper: {
+		shortDesc: "High crit; bypasses redirection.",
+		desc: "The user fires a precision-guided shot that homes in on its target, bypassing move redirection. It has an increased critical-hit ratio.",
+		num: -18005, accuracy: 100, basePower: 90, category: "Physical", name: "Homing Sniper", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1},
+		critRatio: 1, tracksTarget: true,
+		secondary: null,
+		target: "normal", type: "Normal",
+	},	flashbomb: {
+		shortDesc: "Super effective vs. Rock; heavy recoil.",
+		desc: "The user launches a powerful explosive bomb that is super effective against Rock types. The user takes heavy recoil damage equal to half the damage dealt.",
+		num: -18007, accuracy: 80, basePower: 150, category: "Special", name: "Flash Bomb", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, metronome: 1, bullet: 1},
+		recoil: [1, 2],
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Rock') return 1;
+		},
+		secondary: null,
+		target: "normal", type: "Normal",
+	},	waterballoon: {
+		shortDesc: "150 BP; Water-only; costs 50% max HP.",
+		desc: "The user launches a massive water balloon at the target. This move can only be used by Water-type Pokémon. After successfully using the move, the user loses half its maximum HP.",
+		num: -18008, accuracy: 90, basePower: 150, category: "Special", name: "Water Balloon", pp: 10, priority: 0,
+		flags: {protect: 1, mirror: 1, bullet: 1},
+		mindBlownRecoil: true,
+		onTryMove(pokemon) {
+			if (pokemon.hasType('Water')) return;
+			this.add('-fail', pokemon, 'move: Water Balloon');
+			this.attrLastMove('[still]');
+			return null;
+		},
+
+		secondary: null,
+		target: "normal", type: "Water",
+	},};
