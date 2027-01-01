@@ -12,18 +12,18 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
     durationCallback(target, source) {
 		if (source?.hasAbility('bloodbath')) {
 			this.add('-activate', source, 'ability: Bloodbath', this.effect);
-			return this.effectState.duration += 20
+			return this.effectState.duration + 20
 		};
 
 		if (source.volatiles['leanbloodywings']) {
-			return this.effectState.duration += 2
+			return this.effectState.duration + 2
 		}
 
 		if (source.volatiles['laceration']) {
-         return this.effectState.duration += 6
+         return this.effectState.duration + 6
 		}
 
-		return this.effectState.duration +=  4;
+		return this.effectState.duration + 4;
 	},
 
 	onStart(target, source, sourceEffect) {
