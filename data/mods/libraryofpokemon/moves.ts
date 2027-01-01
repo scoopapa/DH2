@@ -124,13 +124,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
         
 		onStart(pokemon) {
 		this.add('-start', pokemon, 'move: Seed of Light');
+		this.add('-start', pokemon, 'Seed of Light');
 		},
-
-		onNegateImmunity(pokemon, type) {
-		if (pokemon.hasType('Dark') && type === 'Psychic' || pokemon.hasType('Normal') && type === 'Ghost') return false;
-		},
-
-        onEffectivenessPriority: -2,
+        
         onEffectiveness(typeMod, target, type, move) {
 				if (move.type !== 'Ghost' || move.type !== 'Psychic') return;
 				if (!target) return;
@@ -202,8 +198,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-anim', pokemon, "Wish", target);
 		},
 
-		onTry(source) {
-        source.addVolatile('tokenoffriendship')
+		onTry(pokemon) {
+        pokemon.addVolatile('tokenoffriendship')
 		},
 		condition: {
            duration: 1,
@@ -218,6 +214,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (target.newlySwitched || this.queue.willMove(target)) {
 			return this.chainModify(0.85);
 			};
+		   },
+
+		   onEnd(pokemon) {
+            this.add('-end', pokemon, 'Token')
 		   },
 		},
 		flags: {protect: 1, mirror: 1, metronome: 1},
@@ -254,12 +254,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "\"It's a good day! Are you still shy today?\" Restore 2 PP to your move used last turn. Damage is multiplied by 1.25x if the user moves first.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		onPrepareHit(target, pokemon, move) {
-		if (pokemon.activeMoveActions >= 1) {
-        const lastusedmove = pokemon.lastMove.id
-		pokemon.deductPP(lastusedmove, -2)
-		};
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -2);
+		}
+		},
 
+		onPrepareHit(target, pokemon, move) {
 		this.attrLastMove('[still]');
 		this.add('-anim', pokemon, "Bitter Malice", target);
 		},
@@ -278,6 +280,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Restore 3 PP to last move. Apply 2 Bleed.",
 		desc: "\"Don't look away, just keep your eyes on it. Contain it in your sight.\" (Restore 3 PP to your move used last turn. (Cannot be this move. If it is, apply to the last used move that is not this.) Apply 2 counts of Bleed.)",
 		priority: 0,
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+		const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -3)
+		}
+		},
+
 		onTry(pokemon) {
         pokemon.addVolatile('leanbloodywings')
 		},
@@ -287,15 +296,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-start', source, "Lean Bloody Wings");
 			target.addVolatile('bleed', source);
 		},
+
+		onEnd(pokemon) {
+			this.add('-end', pokemon, 'Lean Bloody Wings')
+		}
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		
 		onPrepareHit(target, pokemon, move) {
-		if (pokemon.activeMoveActions >= 1) {
-        const lastusedmove = pokemon.lastMove.id
-		pokemon.deductPP(lastusedmove, -3)
-		};
-		this.attrLastMove('[still]');
 		this.add('-anim', pokemon, "Multi-Attack", target);
 		},
 
@@ -320,24 +328,30 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		shortDesc: "\"Its memories began with a warm hug.\" (Consume 2 PP on your last used move to gain a 1.2x damage boost on this attack and infatuate the target.",
 		priority: 0,
-		onTry(source) {
-        source.addVolatile('displayofaffection');
+		beforeMoveCallback(source) {
+		if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id
+		source.deductPP(lastusedmove, 2)
+		}; 
+		},
+
+		onTry(pokemon) {
+        pokemon.addVolatile('displayofaffection');
 		},
 		
 		condition: {
         duration: 1,
-		onBeforeMove(source) {
+		onStart(source) {
         this.add('-start', source, 'Affection');
+
 		},
+		onEnd(pokemon) {
+        this.add('-end', pokemon, 'Affection')
+		}
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		
 		onPrepareHit(target, pokemon, move) {
-		if (pokemon.activeMoveActions >= 1) {
-        const lastusedmove = pokemon.lastMove.id
-		pokemon.deductPP(lastusedmove, 2)
-		};
-		this.attrLastMove('[still]');
 		this.add('-anim', pokemon, "Let's Snuggle Forever", target);
 		},
 
@@ -516,11 +530,32 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 16,
 		noPPBoosts: true,
-		shortDesc: "(Consume 4 PP on the last used move: Inflict 6 counts of Bleed to the enemy. Then inflict 1 count of Feeble next turn. Cannot be used 2 turns in a row.)",
+		shortDesc: "(Consume 2 PP on the last used move: Inflict 6 counts of Bleed to the enemy. Then inflict 1 count of Feeble next turn. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		secondary: null,
+		volatileStatus: 'laceration',
 		target: "normal",
+		beforeMoveCallback(source) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, 2);
+		},
+
+		onTry(pokemon) {
+        pokemon.addVolatile('laceration');
+		},
+
+		condition: {
+        duration: 1,
+		onStart(source, target) {
+        this.add('-start', source, 'laceration');
+		target.addVolatile('bleed', source)
+		},
+
+		onEnd(source) {
+        this.add('-end', source, 'laceration')
+		},
+		},
 	},
 	strikedown: {
 		name: "Strike Down",

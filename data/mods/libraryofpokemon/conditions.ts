@@ -16,8 +16,13 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		};
 
 		if (source.volatiles['leanbloodywings']) {
-			return 80
+			return 2
 		}
+
+		if (source.volatiles['laceration']) {
+         return 6
+		}
+
 		return 4;
 	},
 
@@ -36,7 +41,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	this.add('-message', `${pokemon.name} is continuing to bleed!`)
 	this.effectState.duration /= 2;
 	const count = this.effectState.duration;
-	pokemon.removeVolatile('bleed' + this.effectState.duration * 2);
+	pokemon.removeVolatile('bleed' + this.effectState.duration * 2 + 1);
 	this.add('-start', pokemon, 'bleed' + count);
 	this.effectState.duration = count;
 	},
@@ -46,6 +51,10 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	onBeforeSwitchOutPriority: 3,
 	onBeforeSwitchOut(pokemon) {
 	this.damage(this.effectState.duration * 0.01 * pokemon.baseMaxhp, pokemon, pokemon);
+	},
+
+	onEnd(pokemon) {
+    this.add('-end', pokemon, 'bleed');
 	},
 
 },
