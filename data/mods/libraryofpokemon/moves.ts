@@ -447,7 +447,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		source.addVolatile('standoff');
 		}
 		},
-		volatileStatus: 'standoff',
+
 		condition: {
 			duration: 1,
 			onStart(pokemon) {
