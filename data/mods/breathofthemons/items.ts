@@ -1,67 +1,88 @@
-export const Items: import('../../../sim/dex-items').ModdedItemsDataTable = {
-	silverbokoblinite: {
-	    name: "Silverbokoblinite",
-	    spritenum: 578,
-	    megaStone: { "Silver Bokoblin": "Silver Bokoblin-Mega" },
-	    itemUser: ["Silver Bokoblin"],
-	    onTakeItem(item, source) {
-	        return !item.megaStone?.[source.baseSpecies.baseSpecies];
-	    },
-    shortDesc: "If held by a Silver Bokoblin, allows it to mega evolve into Silver Bokoblin-Mega",
+export const Items: {[itemid: string]: ModdedItemData} = {
+
+silverbokoblinite: {
+		name: "Silverbokoblinite",
+		megaStone: "Silver Bokoblin-Mega",
+		megaEvolves: "Silver Bokoblin",
+		shortDesc: "If held by a Silver Bokoblin, allows it to mega evolve into Silver Bokoblin-Mega",
+		itemUser: ["Silver Bokoblin"],
+		fling: {
+			basePower: 80,
+		},
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 	},
-	molduganite: {
+molduganite: {
 		name: "Molduganite",
-		spritenum: 578,
-	    megaStone: { "Molduga": "Molduga-Mega" },
-    itemUser: ["Molduga"],
-    onTakeItem(item, source) {
-        return !item.megaStone?.[source.baseSpecies.baseSpecies];
-    },
-		shortDesc: "if held by a Molduga, allows it to mega evolve into Molduga-Mega",
+		megaStone: "Molduga-Mega",
+		megaEvolves: "Molduga",
+		shortDesc: "If held by a Molduga, allows it to mega evolve into Molduga-Mega",
+		itemUser: ["Molduga"],
+		fling: {
+			basePower: 80,
+		},
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 	},
-	zonaiupgrade: {
+zonaiupgrade: {
 		name: "Zonai Upgrade",
-		spritenum: 578,
-	    megaStone: { "Captain Construct": "Captain Construct-Mega" },
-		itemUser: ["Captain Construct"],
-		onTakeItem(item, source) {
-			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
-			return true;
-		},
+		megaStone: "Captain Construct-Mega",
+		megaEvolves: "Captain Construct",
 		shortDesc: "If held by a Captain Construct, allows it to mega evolve into Captain Construct-Mega",
+		itemUser: ["Captain Construct"],
+		fling: {
+			basePower: 80,
+		},
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 	},
-	likelikite: {
+likelikite: {
 		name: "Like Likite",
-		spritenum: 578,
-	    megaStone: { "Like Like": "Like Like-Mega" },
-		itemUser: ["Like Like"],
-		onTakeItem(item, source) {
-			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
-			return true;
-		},
+		megaStone: "Like Like-Mega",
+		megaEvolves: "Like Like",
 		shortDesc: "If held by a Like Like, allows it to mega evolve into Like Like-Mega",
+		itemUser: ["Like Like"],
+		fling: {
+			basePower: 80,
+		},
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
 	},
-	secretstone: {
+secretstone: {
 		name: "Secret Stone",
-		spritenum: 578,
-	    megaStone: { "Ganondorf": "Ganondorf-Mega" },
+		megaStone: "Ganondorf-Mega",
+		megaEvolves: "Ganondorf",
+		shortDesc: "If held by a Ganondorf, allows it to mega evolve into Ganondorf-Mega",
 		itemUser: ["Ganondorf"],
+		fling: {
+			basePower: 80,
+		},
 		onTakeItem(item, source) {
 			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
 			return true;
 		},
-		shortDesc: "If held by a Ganondorf, allows it to mega evolve into Ganondorf-Mega.",
 	},
-	fiercedeitymask: {
+fiercedeitymask: {
 		name: "Fierce Deity Mask",
-		spritenum: 578,
-	    megaStone: { "Link": "Link-Mega" },
+		megaStone: "Link-Mega",
+		megaEvolves: "Link",
+		shortDesc: "If held by a Link, allows it to mega evolve into Link-Mega",
 		itemUser: ["Link"],
+		fling: {
+			basePower: 80,
+		},
 		onTakeItem(item, source) {
 			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
 			return true;
 		},
-		shortDesc: "If held by a Link, allows it to mega evolve into Link-Mega",
 	},
 	mightybanana: {
 		onUpdate(pokemon) {
