@@ -1,5 +1,4 @@
-export const Conditions: {[id: string]: ModdedConditionData} = {
-	
+export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDataTable = {
 	revalisgaletailwind: {
     name: "Revali's Gale",
     duration: 1,
@@ -37,8 +36,7 @@ permafrost: {
     onModifySpePriority: 10,
     onModifySpe(spe, pokemon) {
         if (!pokemon.hasType('Ice', 'Water', 'Steel')) {
-            return this.chainModify(2703, 4096);
-			// this is equivalent to 0.66, but for decimals it only accepts 0.5, 1.5, etc (same as stuff like lorb)
+            return this.chainModify(0.66);
         }
     },
 
@@ -102,22 +100,61 @@ daruksmagiccoat: {
         return null;
     },
 },
-	graced: {
-		name: "Graced",
-		duration: 2,
+miphasgrace: {
+	name: "miphasgrace",
 
-		onSourceModifyDamage(damage, source, target, move) {
-			if (!damage || !move || move.category === 'Status') return;
+	onFaint(pokemon) {
+		const data = this.effectState as any;
+		if (!data.targets) return;
 
-			this.effectState.graceUsed = true;
-			return this.chainModify(0.5);
-		},
+		const entry = data.targets.find((entry: any) => entry.pokemon === pokemon);
+		if (!entry || entry.faintTurn !== null) return;
 
-		onAfterMove(source, target, move) {
-			if (this.effectState.graceUsed) {
-				this.effectState.graceUsed = false;
-				target.removeVolatile('graced');
-			}
-		},
+		entry.faintTurn = this.turn;
+		this.add('-activate', pokemon, "move: Mipha's Grace");
 	},
+
+	onSideResidual(side) {
+		const data = this.effectState as any;
+		if (!data.targets) return;
+
+		for (const entry of [...data.targets]) {
+			if (entry.faintTurn === null) continue;
+			if (entry.lastCountedTurn === this.turn) continue;
+			if (this.turn <= entry.faintTurn) continue;
+
+			entry.lastCountedTurn = this.turn;
+			entry.turnsPassed++;
+
+			if (entry.turnsPassed < 2) continue;
+
+			const pokemon = entry.pokemon;
+
+			// the pokemon has to still be fainted to get revived
+			if (!pokemon.fainted) {
+				data.targets = data.targets.filter((e: any) => e !== entry);
+				continue;
+			}
+
+			pokemon.fainted = false;
+			pokemon.faintQueued = false;
+			pokemon.subFainted = false;
+			pokemon.status = '';
+
+			pokemon.hp = 1; 
+			// needed so hp functions work
+			pokemon.sethp(Math.max(1, Math.min(entry.reviveHP, pokemon.maxhp)));
+
+			side.pokemonLeft++;
+
+			this.add('-heal', pokemon, pokemon.getHealth, '[from] move: Mipha\'s Grace');
+
+			data.targets = data.targets.filter((e: any) => e !== entry);
+		}
+
+		if (!data.targets.length) {
+			side.removeSideCondition('miphasgrace');
+		}
+	},
+},
 };

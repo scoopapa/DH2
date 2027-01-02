@@ -1,4 +1,4 @@
-export const FormatsData: {[k: string]: ModdedSpeciesFormatsData} = {
+export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesDataTable = {
 	bokoblin: {
 		tier: "BOTM NFE",
 		doublesTier: "BOTM NFE",
