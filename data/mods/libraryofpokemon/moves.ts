@@ -16,7 +16,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "", target);
 		},
-		secondary: null,
 		target: "normal",
 	},
 	*/
@@ -46,8 +45,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-fieldactivate', 'move: Fire Pledge');
 		};
 		},
-
-		secondary: null,
 		target: "normal",
 	},
 	cascadingclockwork: {
@@ -179,8 +176,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.add('-message', `${target.name} jumped into the Bloodbath! They weren't strong enough..`)
 		} 
 	    },
-
-		secondary: null,
 		target: "normal",
 	},
 	tokenoffriendship: {
@@ -265,8 +260,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		this.attrLastMove('[still]');
 		this.add('-anim', pokemon, "Bitter Malice", target);
 		},
-
-		secondary: null,
 		target: "normal",
 	},
 	leanbloodywings: {
@@ -306,8 +299,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onPrepareHit(target, pokemon, move) {
 		this.add('-anim', pokemon, "Multi-Attack", target);
 		},
-
-		secondary: null,
 		target: "normal",
 	},
 	displayofaffection: {
@@ -346,7 +337,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 
 		},
 		onEnd(pokemon) {
-        this.add('-end', pokemon, 'Affection')
+        this.add('-end', pokemon, 'Affection', '[silent]')
 		}
 		},
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
@@ -387,7 +378,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "\"We're actually leagues nicer than those Office fucks who exploit and abandon each other with every breath.\"  Restore 2 PP to the move used by the user last turn.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Calm Mind", target);
@@ -413,7 +403,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "(Apply 1 Protection to you and your allies at the start of next turn and restore 1 PP to the moves used by you both last turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
 		onPrepareHit(target, pokemon, move) {
 			this.attrLastMove('[still]');
 			this.add('-anim', pokemon, "Double Team", target);
@@ -468,7 +457,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
             this.add('-end', pokemon, 'Stand Off', '[Silent]')
 			},
 		},
-		secondary: null,
 		target: "normal",
 	},
 	brawl: {
@@ -483,7 +471,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		// self: { boosts: {accuracy: 100} },
-		secondary: null,
 		target: "normal",
 	},
 	silentmist: {
@@ -497,7 +484,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Apply 2 Protection to yourself next turn. Inflict 1 stack of Bleed to the target next turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
 		target: "normal",
 	},
 	cleanup: {
@@ -511,7 +497,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Restore 2 PP to the users move used last turn. (Cannot be this move, if it is apply to the last used move that is not this one) Inflict 1 stack of Bleed to the target next turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
 		target: "normal",
 	},
 	whet: {
@@ -526,7 +511,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		// boosts: {atk: 1},
-		secondary: null,
 		target: "normal",
 	},
 	lowatnighthighatday: {
@@ -541,7 +525,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		// self: { boosts: {spe: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	shufflehands: {
@@ -555,7 +538,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 1 PP on the move with the lowest PP to reduce all oncoming damage for this turn by 10%. Sometimes moves first.)",
 		priority: 1,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "Self",
 	},
 	flipthetable: {
@@ -570,7 +552,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		// secondary: { chance: 100, boosts: {spe: -2} },
-		secondary: null,
 		target: "normal",
 	},
 	laceration: {
@@ -584,8 +565,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 2 PP on the last used move: Inflict 6 counts of Bleed to the enemy. Then inflict 1 count of Feeble next turn. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
-		volatileStatus: 'laceration',
 		target: "normal",
 		beforeMoveCallback(source) {
         const lastusedmove = source.lastMove?.id;
@@ -619,7 +598,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "\"Good… You’re growing strong, slowly but steadily.\" (30% of the damage dealt is returned as health to the user. Consume 2 PP on this move to power up the damage of this move by 1.15x)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
 		target: "normal",
 	},
 	todaysexpression: {
@@ -633,7 +611,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 2 PP on the last used move: 10% Damage reduction for this turn and deal 25% more damage to targets under 50% HP.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	sanguinedesire: {
@@ -648,7 +625,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		// secondary: { chance: 100, boosts: {atk: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	redeyes: {
@@ -662,8 +638,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict the target with 2 Feeble and a -2 Speed debuff. Consume 2 extra PP on this move.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		// secondary: { chance: 100, boosts: {spe: -2} },
-		secondary: null,
+		secondary: { chance: 100, boosts: {spe: -2} },
 		target: "normal",
 	},
 	laetitia: {
@@ -677,7 +652,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(The targets will be forced to use \"Small Gift\" next turn. Consume 1 PP on the last used move. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	smallgift: {
@@ -691,7 +665,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(The unit that uses this move takes 15% of their HP as damage. Gain 1 Protection next turn.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "Self",
 	},
 	blackswan: {
@@ -705,7 +678,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Drain 3 PP from the target's last used moves. Restore 3 PP to the user's move used last turn. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	pleasure: {
@@ -719,7 +691,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "\"Just a little taste of heaven won’t hurt, right?\" (Hits 4 times. Consume 2 PP on the move used last turn to boost the damage of the first hit by 15%. Inflict 2 counts of Bleed for each hit.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	dacapo: {
@@ -733,8 +704,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "\"Legato. Please don’t try to end this performance.\" (Consume 4 PP on the move used last turn to inflict 1 Feeble on the target next turn. Drain 2 PP from the opponents last used move and reduce their speed to 50% of its value for the next turn only. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, sound: 1},
-		// secondary: { chance: 100, boosts: {spe: -50} },
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	degradedlock: {
@@ -748,7 +717,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Restore 1 PP to the move used last turn. Remove 2 PP from the target's last used move.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	degradedfairy: {
@@ -762,7 +730,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Restore 2 PP to the user's move used last turn. Inflict 2 Fairy to the target.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	degradedshockwave: {
@@ -777,7 +744,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 1,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		// self: { boosts: {def: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	degradedchain: {
@@ -791,7 +757,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 2 PP on the move used last turn to inflict Sealed and 1 count of Fairy to the target. Cannot be used 2 turns in a row.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
-		secondary: null,
 		target: "normal",
 	},
 	degradedpillar: {
@@ -805,8 +770,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict 3 Fairy to the target. Inflict a -1 Speed debuff to the target.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1, bullet: 1},
-		// secondary: { chance: 100, boosts: {spe: -1} },
-		secondary: null,
+		secondary: { chance: 100, boosts: {spe: -1} },
 		target: "normal",
 	},
 	shatteredmirror: {
@@ -820,7 +784,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(+25% damage if target is under 60% HP. Targets the target's lower defensive stat.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
-		secondary: null,
 		target: "normal",
 	},
 	theswordsharpenedwithtears: {
@@ -834,7 +797,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict 2 Sealed on the opponent next turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	nihil: {
@@ -848,8 +810,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume all PP on the move used last turn to inflict 4 Feeble, a -4 Speed debuff, and Sealed to the target next turn.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		// boosts: {spe: -4},
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	mimicry: {
@@ -863,7 +823,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Copy the opponents last used move. Heal by damage dealt if it is an attacking move. Inflict 10 Bleed.)",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	internalbleeding: {
@@ -877,8 +836,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Deal 1% more damage for every Bleed on target and self. 100% chance to Burn. Inflict 6 Bleed and gain 6 Bleed on self.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 100, status: 'brn' },
-		secondary: null,
+		secondary: { chance: 100, status: 'brn' },
 		target: "normal",
 	},
 	blindingbloodcleaver: {
@@ -892,8 +850,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Deal 1% more damage for every Bleed on target and self. 10% chance to Burn. Inflict 1 Fragile and 3 Bleed next turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 10, status: 'brn' },
-		secondary: null,
+	   secondary: { chance: 10, status: 'brn' },
 		target: "normal",
 	},
 	drowninblood: {
@@ -907,8 +864,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Deal 1% more damage for every Bleed on target and self. Gain 11 Bleed, inflict 12 Bleed. 30% chance to Burn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 30, status: 'brn' },
-		secondary: null,
+		secondary: { chance: 30, status: 'brn' },
 		target: "normal",
 	},
 	funeralforadeadbloodfiend: {
@@ -922,7 +878,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Deal 1% more damage for every Bleed on target and self. Gain 15 Bleed, inflict 21 Bleed.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		secondary: null,
 		target: "normal",
 	},
 	hello: {
@@ -936,9 +891,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Targets the target's lower defensive stat. Deals 1.5x damage if this unit took damage before this attack. Is a Special Attack of SpA>Atk.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		// self: { boosts: {atk: 1} },
-		// self: { boosts: {atk: 1, spa: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	goodbye: {
@@ -952,7 +904,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(This move cannot hit Flying types. Deals 2x damage to Ground, Fighting, Bug, and Steel types.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	sanguinejoy: {
@@ -966,7 +917,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 25 Bloodfeast to heal 5% HP. If no Bloodfeast was consumed gain 5 Bleed on self. Deal 5% more damage for each Bleed stack on target. Inflict 5 Bleed on target.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	hardblood: {
@@ -980,7 +930,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 200 Bloodfeast to heal 20% of this units current HP. If this unit doesnt have enough Bloodfeast gain 25 Bleed and activate it instantly. Inflict 5 Bleed. Deal 10% more damage for every Bleed on target(s).)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	track: {
@@ -994,7 +943,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(If target has more Bleed than the user deal 30% extra damage. Consume 50 Bloodfeast for a 5% damage boost. Increase Bloodfeast by damage dealt. Inflict 6 Bleed on self and target.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	lasangre: {
@@ -1010,7 +958,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		// drain: [1, 4],
 		// self: { boosts: {spe: -1} },
-		secondary: null,
 		target: "normal",
 	},
 	ambush: {
@@ -1024,7 +971,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(If target has more Bleed than the user deal 30% extra damage. Consume 60 Bloodfeast to gain a 15% extra damage bonus. If there is not enough Bloodfeast gain 10 Bleed and activate immediately. Increase Bloodfeast by damage dealt and inflict 4 Bleed.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	impaling: {
@@ -1038,7 +984,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Increase damage dealt by 2% for every bleed on target. Inflict 4 Bleed on the target then activate every stack on them and return it as Bloodfeast on self.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	ecstasyofblood: {
@@ -1052,8 +997,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Activate every stack of bleed on target. If this effect did not proc gain 30 Bleed on self. Consume 150 Bloodfeast for a 75% damage bonus on this attack. Inflict 10 Bleed. If not enough Bloodfeast was consumed gain 15 Bleed on self.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// self: { boosts: {atk: 150} },
-		secondary: null,
 		target: "normal",
 	},
 	wound: {
@@ -1067,8 +1010,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict 4 Bleed on target and self. Consume 60 Bloodfeast to deal 30% more damage. If not enough Bloodfeast was consumed gain 12 Bleed on self. Heal 25% of damage dealt.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// drain: [1, 4],
-		secondary: null,
+		drain: [1, 4],
 		target: "normal",
 	},
 	topple: {
@@ -1082,7 +1024,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict 6 Bleed on self and target. Consume 100 Bloodfeast for a 100% damage bonus. If not enough Bloodfeast is consumed gain 10 Bleed on self.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	yourpayback: {
@@ -1096,8 +1037,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(If this unit is hit by an attack return double damage and apply 2 Feeble next turn. Gain 1 Vendetta Mark.)",
 		priority: -6,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// self: { boosts: {atk: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	enoughgames: {
@@ -1111,7 +1050,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Heal self by 50% of damage taken before this unit attacks. When hit return 1.25x damage. Gain 1 Vendetta Mark.)",
 		priority: -6,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	promisedsuffering: {
@@ -1125,9 +1063,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 3 Vendetta Mark on this unit and raise the power of this attack by 30%. Inflict 1 Fragile next turn. Heal 20% of damage dealt.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// drain: [20, 100],
-		// self: { boosts: {atk: 30} },
-		secondary: null,
+		drain: [20, 100],
 		target: "normal",
 	},
 	watchyourback: {
@@ -1141,8 +1077,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Heal 5% of this units HP. Inflict 2 Feeble. Deal 5% more damage for each Vendetta Mark on self. Inflict a -1 Speed debuff on the target. Consume 2 Vendetta Mark.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// secondary: { chance: 100, boosts: {spe: -1} },
-		secondary: null,
+		secondary: { chance: 100, boosts: {spe: -1} },
 		target: "normal",
 	},
 	completeandtotalextermination: {
@@ -1156,9 +1091,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(This moves accuracy increases by 10% for each Vendetta Mark on the user. At 5+ Vendetta Mark deal 50 + X% more damage with X being the stack of Vendetta Mark on the user. Gain a +1 Attack boost and gain (X - 2) Protection this turn with X being the stack of Vendetta Mark on the user. Consume all Vendetta Mark after attack.)",
 		priority: 1,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// self: { boosts: {accuracy: 10} },
-		// self: { boosts: {atk: 1} },
-		secondary: null,
+		self: { boosts: {atk: 1} },
 		target: "All Adjacent Opponents",
 	},
 	burningthirst: {
@@ -1173,7 +1106,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		// self: { boosts: {spe: 1} },
-		secondary: null,
 		target: "normal",
 	},
 	thesphere: {
@@ -1187,9 +1119,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Deal 1% more damage for each Bloodfeast on self (Max of 300%) and heal 30% of damage dealt. Consume all Bloodfeast on self and gain 5 Fragile and a -2 Speed debuff next turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, bullet: 1},
-		// drain: [30, 100],
+		drain: [30, 100],
 		// self: { boosts: {spe: -2} },
-		secondary: null,
 		target: "All Adjacent Opponents",
 	},
 	beimpaled: {
@@ -1203,7 +1134,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Inflict 4 Fragile on the target next turn. Remove all of their Bleed and gain it yourself. Increase Bloodfeast by amount of Bleed gained.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "normal",
 	},
 	tripleslashblast: {
@@ -1217,8 +1147,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(Consume 1 (2 in total) ammo (Regular/Savage Tigermark Rounds). 50% chance to burn. BP doubles if target is burned.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 50, status: 'brn' },
-		secondary: null,
+		secondary: { chance: 50, status: 'brn' },
 		target: "normal",
 	},
 	blastingshatterslash: {
