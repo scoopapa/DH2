@@ -14,6 +14,7 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 	},
 	
 	pokemon: {
+		//treasure chest
 		getBestStatExceptSpeed(unboosted?: boolean, unmodified?: boolean): StatIDExceptHP {
 			let statName: StatIDExceptHP = 'atk';
 			let bestStat = 0;
@@ -27,6 +28,8 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 
 			return statName;
 		},
+		
+		//also treasure chest
 		setItem(item: string | Item, source?: Pokemon, effect?: Effect) {
 			if (!this.hp) return false;
 			if (this.itemState.knockedOff) return false;
@@ -50,15 +53,36 @@ export const Scripts: {[k: string]: ModdedBattleScriptsData} = {
 			}
 			return true;
 		},
+		
+		//ability orb
 		hasAbility(ability) {
 			if (this.ignoringAbility()) return false;
 			if (Array.isArray(ability)) return ability.some(abil => this.hasAbility(abil));
 			const abilityid = this.battle.toID(ability);
 			return this.ability === abilityid || !!this.volatiles['ability:' + abilityid];
 		},
+		
+		//icy rock
+		effectiveWeather(message?: string | boolean) {
+			const weather = this.battle.field.effectiveWeather();
+			switch (weather) {
+			case 'sunnyday':
+			case 'raindance':
+			case 'desolateland':
+			case 'primordialsea':
+				if (this.hasItem('utilityumbrella')) return '';
+			}
+			// TODO: check interactions of Mega Sol with Utility Umbrella and Desolate Land
+			if (this.hasItem('icyrock') && this.battle.activePokemon === this && weather !== 'snowscape') {
+				if (message) this.battle.add('-activate', this, 'item: Icy Rock');
+				return 'snowscape';
+			}
+			return weather;
+		}
 	},
 	
 	actions: {
+		//max candy
 		getDamage(
 			source: Pokemon, target: Pokemon, move: string | number | ActiveMove,
 			suppressMessages = false

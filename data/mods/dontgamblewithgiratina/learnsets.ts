@@ -1789,6 +1789,7 @@ sal: {
 			quash: ["9L1"],
 			foulplay: ["9L1"],
 			falsesurrender: ["9L1"],
+			courtchange: ["9L1"],
 			throatchop: ["9L1"],
 			reflect: ["9L1"],
 			auroraveil: ["9L1"],

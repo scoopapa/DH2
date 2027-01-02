@@ -791,9 +791,11 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 	reaganomics: {
 		onStart(pokemon) {
 			if (pokemon.reagan) return;
-			pokemon.reagan = true;
-			if(pokemon.side.fishingTokens > 0) pokemon.side.addFishingTokens(pokemon.side.fishingTokens);
-			if(this.randomChance(1, 8192)) pokemon.side.foe.addFishingTokens(1);
+			if (pokemon.side.fishingTokens > 0) {
+				pokemon.side.addFishingTokens(pokemon.side.fishingTokens);
+				pokemon.reagan = true;
+			}
+			if (this.randomChance(1, 8192)) pokemon.side.foe.addFishingTokens(1);
 		},
 		flags: {},
 		name: "Reaganomics",

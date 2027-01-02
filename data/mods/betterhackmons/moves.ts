@@ -379,7 +379,7 @@ export const Moves: {[moveid: string]: ModdedMoveData} = {
 		shortDesc: "If hit before moving, half power but 100% -1 Def.",
 		pp: 10,
 		priority: -3,
-		flags: {protect: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1, bullet: 1},
+		flags: {protect: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1},
 		priorityChargeCallback(pokemon) {
 			pokemon.addVolatile('skyattack');
 		},
