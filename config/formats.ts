@@ -52,6 +52,7 @@ import { Formats as CCaPM2022                   } from '../data/mods/ccapm2022/f
 import { Formats as CCaPM2024                   } from '../data/mods/ccapm2024/formats';
 import { Formats as CCEX              			} from '../data/mods/ccex/formats';
 import { Formats as ChatBats                    } from '../data/mods/chatbats/formats';
+import { Formats as CheatCodes                    } from '../data/mods/championscheatcodes/formats';
 import { Formats as ClubmonsRequiem             } from '../data/mods/clubmonsrequiem/formats';
 import { Formats as CommunityUsed2              } from '../data/mods/communityused2/formats';
 import { Formats as CleanSlateMicro2            } from '../data/mods/csm2/formats';
@@ -401,6 +402,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	...BreathOfTheMons,
 	...gen5BestWishesYoshiblaze,
 	...ChatBats,
+	...CheatCodes,
 	...ClubmonsRequiem,
 	...CommunityUsed2,
 	...gen2CrystalLegacy,
