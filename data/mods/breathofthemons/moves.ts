@@ -1,6 +1,9 @@
-export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
-	// botm stuff
-
+export const Moves: {[moveid: string]: ModdedMoveData} = {
+	
+	//////////////////////
+	// CUSTOM MOVES///////
+	//////////////////////
+	
 	magicscepter: {
 		name: "Magic Scepter",
 		type: "Normal",
@@ -19,7 +22,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		},
 
     	onModifyMove(move, pokemon) {
-        	if (this.field.isWeather('sunnyday', 'desolateland')) {
+        	if (this.field.isWeather(['sunnyday', 'desolateland'])) {
         	    move.target = 'allAdjacentFoes';
         	    move.secondaries = [{chance: 50, boosts: {spd: -1}}];
         	}
@@ -32,7 +35,23 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
         	    move.secondaries = [{chance: 50, boosts: {spe: -1}}];
         	}
     	},
+    onPrepareHit(target, pokemon, move) {
+        this.attrLastMove('[still]');
+        this.add('-anim', pokemon, "Hyper Voice", target);
 
+        if (this.field.isWeather('sunnyday') ||
+			this.field.isWeather('desolateland')) {
+            this.add('-anim', pokemon, "Heat Wave", target);
+        } else if (
+            this.field.isWeather('hail') ||
+            this.field.isWeather('snowscape') ||
+            this.field.isWeather('permafrost')
+        ) {
+            this.add('-anim', pokemon, "Icy Wind", target);
+        } else if (this.field.isTerrain('electricterrain')) {
+            this.add('-anim', pokemon, "Discharge", target);
+        }
+    },
    		secondary: null,
     	target: "normal",
 	},
@@ -78,6 +97,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			},
 		},
 		breaksProtect: true,
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Dig", target);
+			this.add('-anim', pokemon, "Earthquake", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -108,7 +132,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 
     	    return basePower + Math.min(80, drops * 20);
     	},
-
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Ruination", target);
+			this.add('-anim', pokemon, "Bitter Malice", target);
+		},
 		secondary: null,
 		target: "allAdjacentFoes",
 	},
@@ -127,7 +155,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
     	volatileStatus: 'protect',
 		stallingMove: true,
 		onPrepareHit(pokemon) {
-			return !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+ 		    const result = !!this.queue.willAct() && this.runEvent('StallMove', pokemon);
+    		if (result) {
+        		this.add('-anim', pokemon, "Burning Bulwark");
+    		}
+   			return result;
 		},
 		onHit(pokemon) {
 			pokemon.addVolatile('stall');
@@ -152,6 +184,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
     	shortDesc: "Sets Tailwind on the user's side for the rest of the turn. Wind-Based.",
     	priority: 0,
     	flags: {protect: 1, mirror: 1, metronome: 1, wind: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Whirlwind", pokemon);
+			this.add('-anim', pokemon, "Sky Attack", target);
+		},
     	target: "allAdjacentFoes",
     	onAfterMove(source) {
     	    source.side.addSideCondition('revalisgaletailwind', source, this.effect);
@@ -168,67 +205,47 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		accuracy: 70,
 		pp: 8,
 		noPPBoosts: true,
-		shortDesc: "Hits twice, each hit has a 10% chance to paralyse the target. This move is fully accurate in Sandstorm, or when being used against a steel type.",
+		shortDesc: "Hits twice, each hit has a 15% chance to paralyse the target. This move is fully accurate in Sandstor.",
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		onModifyMove(move) {
-        	if (this.field.isWeather(['sandstorm']) || target.hasType('Steel')) {
+        	if (this.field.isWeather(['sandstorm'])) {
             	move.accuracy = true;
 			}
 		},
 		multihit: 2,
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Volt Tackle", target);
+			this.add('-anim', pokemon, "Thunder", target);
+		},
 		secondary: {
-			chance: 10,
+			chance: 15,
 			status: 'par',
 		},
 		target: "normal",
 	},
 
 	miphasgrace: {
-		name: "Mipha's Grace",
-		type: "Water",
-		category: "Status",
+		num: -1,
+		accuracy: true,
 		basePower: 0,
-		accuracy: 100,
-		pp: 1,
-		noPPBoosts: true,
-		shortDesc: "Sets the 'Graced' effect on the target. Graced: When this pokemon faints, it will be revived in 2 turns, and will be brought back with HP equal to the max HP of the pokemon who graced it / 2. Non-Volatile. If you lose the match before the pokemon is revived, then it will not be revived.",
-		priority: 0,
-		flags: {protect: 1, mirror: 1, metronome: 1},
-		onSideResidualOrder: 1,
-		onHit(target, source, move) {
-			if (!target.isAlly(source)) return false;
-			// doesn't work on anything that isn't your ally
-
-			const side = target.side;
-
-			if (!side.getSideCondition('miphasgrace')) {
-				side.addSideCondition('miphasgrace', source, move);
-			}
-			// see conditions.ts for miphasgrace
-
-			const data = side.getSideConditionData('miphasgrace') as any;
-			if (!data.targets) data.targets = [];
-
-			const existing = data.targets.find((entry: any) => entry.pokemon === target);
-
-			if (existing) {
-				existing.reviveHP = Math.floor(source.maxhp / 2);
-				existing.faintTurn = null;
-				existing.turnsPassed = 0;
-				existing.lastCountedTurn = null;
-			} else {
-				data.targets.push({
-					pokemon: target,
-					reviveHP: Math.floor(source.maxhp / 2),
-					faintTurn: null,
-					turnsPassed: 0,
-					lastCountedTurn: null,
-				});
-			}
-		},
+		category: "Status",
+		name: "Mipha's Grace",
+		pp: 5,
+		shortDesc: "heals the target for 1/3 max hp and raises their defenses",
+		priority: 3,
+		flags: {},
 		secondary: null,
-		target: "normal",
+		target: "adjacentAllyOrSelf",
+		type: "Water",
+		heal: [1, 3],
+		boosts: {def: 1, spd: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Life Dew", target);
+			this.add('-anim', pokemon, "Revival Blessing", target);
+		},
 	},
 
 	// enchant complete
@@ -244,6 +261,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		boosts: {spa: 1, spd: 1},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Lovely Kiss", target);
+			this.add('-anim', pokemon, "Charm", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -261,6 +283,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1, contact: 1},
 		overrideDefensiveStat: 'def',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Mind Reader", pokemon);
+			this.add('-anim', pokemon, "Max Darkness", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -278,6 +305,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		priority: 0,
 		flags: {mirror: 1, metronome: 1},
 		overrideDefensiveStat: 'spd',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Mind Reader", pokemon);
+			this.add('-anim', pokemon, "G-Max Gravitas", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -295,6 +327,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		self: { boosts: {def: 2, spd: 2, atk: 2, spe: -2, evasion: -2} },
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Bulk Up", target);
+		},
+		zMove: { boost: {spe: 2, evasion: 2} },
 		secondary: null,
 		target: "self",
 	},
@@ -312,6 +349,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		priority: 0,
 		flags: {protect: 1, mirror: 1, metronome: 1},
 		overrideOffensiveStat: 'spd',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Tri-Attack", target);
+			this.add('-anim', pokemon, "Blizzard", target);
+		},
+		zMove: { effect: 'heal' },
 		secondary: null,
 		target: "allAdjacentFoes",
 	},
@@ -334,6 +377,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
             	this.boost({atk: -1, spa: -1}, target, source, move);
         	}
     	},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Sludge Bomb", target);
+		},
 		secondary: null,
 		target: "allAdjacentFoes",
 	},
@@ -355,6 +402,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
         	const atk = target.getStat('atk');
         	this.heal(Math.floor(atk / 2), source, target, move);
     	},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Tri-Attack", target);
+			this.add('-anim', pokemon, "Fire Blast", target);
+		},
+		zMove: { effect: 'curse' },
 		secondary: null,
 		target: "normal",
 	},
@@ -376,6 +429,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		if (type === 'Dark') return 0;
 		},
 		isZ: "vahniumz",
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Flash", target);
+			this.add('-anim', pokemon, "Core Enforcer", pokemon);
+			this.add('-anim', pokemon, "Prismatic Laser", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -385,7 +444,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		name: "Ultrahand",
 		type: "Psychic",
 		category: "Physical",
-		basePower: 40,
+		basePower: 60,
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
@@ -395,6 +454,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		onHit(target, source, move) {
 			source.addVolatile('trapped', target, move, 'trapper');
 			target.addVolatile('trapped', source, move, 'trapper');
+		},
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Quash", target);
+			this.add('-anim', pokemon, "G-Max Gravitas", target);
 		},
 		secondary: null,
 		target: "allAdjacentFoes",
@@ -462,6 +526,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		},
 
 		volatileStatus: 'partiallytrapped',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Crunch", target);
+			this.add('-anim', pokemon, "Rock Slide", target);
+		},
 		secondary: null,
 		target: "normal",
 	},
@@ -480,7 +549,181 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		multihit: 3,
 		pseudoWeather: 'gravity',
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Tri-Attack", target);
+			this.add('-anim', pokemon, "Sacred Sword", target);
+		},
+		
 		secondary: null,
 		target: "normal",
+	},
+
+	//////////////////////
+	// EDITED MOVES///////
+	//////////////////////
+
+	// permafrost moves
+	auroraveil: {
+		inherit: true,
+		onTry() {
+			return this.field.isWeather(['hail', 'snowscape', 'permafrost'])
+		},
+	},
+	bleakwindstorm: {
+		inherit: true,
+		onModifyMove(move, pokemon, target) {
+			if (target && ['raindance', 'primordialsea', 'permafrost'].includes(target.effectiveWeather())) {
+				move.accuracy = true;
+			}
+		},
+	},
+	blizzard: {
+		inherit: true,
+		onModifyMove(move) {
+			if (this.field.isWeather(['hail', 'snowscape', 'permafrost'])) move.accuracy=true;
+		},
+	},
+	moonlight: {
+		inherit: true,
+		onHit(pokemon) {
+			let factor = 0.5;
+			switch (pokemon.effectiveWeather(true)) {
+			case 'sunnyday':
+			case 'desolateland':
+				factor = 0.667;
+				break;
+			case 'raindance':
+			case 'primordialsea':
+			case 'sandstorm':
+			case 'hail':
+			case 'snowscape':
+			case 'permafrost':
+				factor = 0.25;
+				break;
+			}
+			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
+			if (!success) {
+				this.add('-fail', pokemon, 'heal');
+				return this.NOT_FAIL;
+			}
+			return success;
+		},
+	},
+	morningsun: {
+		inherit: true,
+		onHit(pokemon) {
+			let factor = 0.5;
+			switch (pokemon.effectiveWeather(true)) {
+			case 'sunnyday':
+			case 'desolateland':
+				factor = 0.667;
+				break;
+			case 'raindance':
+			case 'primordialsea':
+			case 'sandstorm':
+			case 'hail':
+			case 'snowscape':
+			case 'permafrost':
+				factor = 0.25;
+				break;
+			}
+			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
+			if (!success) {
+				this.add('-fail', pokemon, 'heal');
+				return this.NOT_FAIL;
+			}
+			return success;
+		},
+	},
+	solarbeam: {
+		inherit: true,
+		onBasePower(basePower, pokemon, target) {
+			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape', 'permafrost'];
+			if (weakWeathers.includes(pokemon.effectiveWeather())) {
+				this.debug('weakened by weather');
+				return this.chainModify(0.5);
+			}
+		},
+	},
+	solarblade: {
+		inherit: true,
+		onBasePower(basePower, pokemon, target) {
+			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape', 'permafrost'];
+			if (weakWeathers.includes(pokemon.effectiveWeather())) {
+				this.debug('weakened by weather');
+				return this.chainModify(0.5);
+			}
+		},
+	},
+	synthesis: {
+		inherit: true,
+		onHit(pokemon) {
+			let factor = 0.5;
+			switch (pokemon.effectiveWeather(true)) {
+			case 'sunnyday':
+			case 'desolateland':
+				factor = 0.667;
+				break;
+			case 'raindance':
+			case 'primordialsea':
+			case 'sandstorm':
+			case 'hail':
+			case 'snowscape':
+			case 'permafrost':
+				factor = 0.25;
+				break;
+			}
+			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
+			if (!success) {
+				this.add('-fail', pokemon, 'heal');
+				return this.NOT_FAIL;
+			}
+			return success;
+		},
+	},
+	weatherball: {
+		inherit: true,
+		onModifyType(move, pokemon) {
+			switch (pokemon.effectiveWeather()) {
+			case 'sunnyday':
+			case 'desolateland':
+				move.type = 'Fire';
+				break;
+			case 'raindance':
+			case 'primordialsea':
+				move.type = 'Water';
+				break;
+			case 'sandstorm':
+				move.type = 'Rock';
+				break;
+			case 'hail':
+			case 'snowscape':
+			case 'permafrost':
+				move.type = 'Ice';
+				break;
+			}
+		},
+		onModifyMove(move, pokemon) {
+			switch (pokemon.effectiveWeather()) {
+			case 'sunnyday':
+			case 'desolateland':
+				move.basePower *= 2;
+				break;
+			case 'raindance':
+			case 'primordialsea':
+				move.basePower *= 2;
+				break;
+			case 'sandstorm':
+				move.basePower *= 2;
+				break;
+			case 'hail':
+			case 'snowscape':
+			case 'permafrost':
+				move.basePower *= 2;
+				break;
+			}
+			this.debug(`BP: ${move.basePower}`);
+		},
 	},
 };
