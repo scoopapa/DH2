@@ -461,20 +461,6 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 		inherit: true,
 		isNonstandard: "Past",
 	},
-	heatranite: {
-		inherit: true,
-		name: "Heatranite",
-		spritenum: 0,
-		megaStone: "Heatran-Mega",
-		megaEvolves: "Heatran",
-		itemUser: ["Heatran"],
-		onTakeItem(item, source) {
-			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
-			return true;
-		},
-		gen: 9,
-		isNonstandard: "Past",
-	},
 	heavyball: {
 		inherit: true,
 		isNonstandard: "Past",
@@ -1006,6 +992,21 @@ export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
 	tartapple: {
 		inherit: true,
 		isNonstandard: "Past",
+	},
+	tatsugirinite: {
+		name: "Tatsugirinite",
+		spritenum: 513,
+		megaStone: "Tatsugiri-Curly-Mega",
+		megaEvolves: "Tatsugiri-Curly",
+		altMegaEvolves: ["Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
+		itemUser: ["Tatsugiri-Curly", "Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
+		onTakeItem(item, source) {
+			if (item.megaEvolves === source.baseSpecies.baseSpecies) return false;
+			return true;
+		},
+		num: 2649,
+		gen: 9,
+		isNonstandard: "Future",
 	},
 	terrainextender: {
 		inherit: true,

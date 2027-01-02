@@ -4911,7 +4911,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	kangesa: {
 		tier: "OU",
 	},
-	floetteange: {
+	angette: {
 		tier: "OU",
 	},
 	glimmortis: {
@@ -5110,6 +5110,15 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		tier: "OU",
 	},
 	zeraorablanc: {
+		tier: "OU",
+	},
+	hallowedias: {
+		tier: "OU",
+	},
+	corruptios: {
+		tier: "OU",
+	},
+	heatranforgemaster: {
 		tier: "OU",
 	},
 };

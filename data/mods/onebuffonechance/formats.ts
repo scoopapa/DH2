@@ -3,8 +3,9 @@ import { FormatData } from '../../../sim/dex-formats';
 export const Formats: FormatData[] = [
 	{
 		name: "[Gen 9] One Buff One Chance",
-		desc: 'Each Pokemon gets one chance to buff!',
+		desc: 'Every Pokemon gets only one opportunity to improve. Each Pokemon may receive exactly one buff!',
 		threads: [
+			`&bullet; <a href="https://www.smogon.com/forums/threads/3783761/">Thread</a>`,
 			`&bullet; <a href="https://docs.google.com/spreadsheets/d/1kxUL3kICKCxj6EkUJCZiAOrBaYmMp09sUblkjYeCoO0/edit?usp=sharing">Spreadsheet</a>`,
 		],
 		mod: 'onebuffonechance',

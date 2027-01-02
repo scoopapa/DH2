@@ -1,9 +1,86 @@
 export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDataTable = {
+	tailwindplus: {
+		name: "TailwindPlus",
+		duration: 4,
+		durationCallback(target, source) {
+			return source?.hasAbility('persistent') ? 6 : 4;
+		},
+		onSideStart(side) {
+			// TailwindPlus uses the same activation rules and duration as Tailwind.
+			if (side.sideConditions['tailwind']) return false;
+			side.addSideCondition("tailwind", this.effectState.source, this.effectState.sourceEffect);
+			this.add("-sidestart", side, "move: TailwindPlus");
+		},
+		onAnyInvulnerabilityPriority: 1,
+		onAnyAccuracy(accuracy, target, source, move) {
+			if (source?.side === this.effectState.target && move?.flags["wind"]) return true;
+			return accuracy;
+		},
+		onAnyInvulnerability(target, source, move) {
+			if (source?.side === this.effectState.target && move?.flags["wind"]) return 0;
+		},
+		onSideEnd(side) {
+			side.removeSideCondition("tailwind");
+			this.add("-sideend", side, "move: TailwindPlus");
+		},
+	},
+	gravityplusminimize: {
+		name: "GravityPlus Minimize",
+		noCopy: true,
+		onStart(pokemon) {
+			pokemon.addVolatile(
+				'minimize',
+				this.effectState.source,
+				this.effectState.sourceEffect
+			);
+		},
+		onEnd(pokemon) {
+			pokemon.removeVolatile('minimize');
+		},
+	},
+	gravityplus: {
+		name: "GravityPlus",
+		duration: 5,
+		durationCallback(source) {
+			return source?.hasAbility('persistent') ? 7 : 5;
+		},
+		onFieldStart(field, source) {
+			// GravityPlus follows Gravity's native duplicate-use failure behavior.
+			if (this.field.pseudoWeather['gravity']) return false;
+			this.field.addPseudoWeather('gravity', source, this.dex.getActiveMove('gravity'));
+			this.add('-fieldstart', 'move: GravityPlus');
+
+			// Apply Minimize's move interaction without its Evasion boost.
+			for (const pokemon of this.getAllActive()) {
+				if (!pokemon.volatiles['minimize']) {
+					pokemon.addVolatile('gravityplusminimize', source, this.effectState.sourceEffect);
+				}
+			}
+		},
+		onSwitchIn(pokemon) {
+			// Pokemon entering during GravityPlus receive the same interaction.
+			if (!pokemon.volatiles['minimize']) {
+				pokemon.addVolatile(
+					'gravityplusminimize',
+					this.effectState.source,
+					this.effectState.sourceEffect
+				);
+			}
+		},
+		onFieldEnd() {
+			// Remove only Minimize effects created by GravityPlus.
+			for (const pokemon of this.getAllActive()) {
+				pokemon.removeVolatile('gravityplusminimize');
+			}
+			this.field.removePseudoWeather('gravity');
+			this.add('-fieldend', 'move: GravityPlus');
+		},
+	},
 	partiallytrapped: {
 		inherit: true,
 		durationCallback(target, source, effect) {
 			// Residual duration is decremented before callbacks, so 4 gives BHB three residual ticks.
-			if (effect.id === 'blackholebomb') return 4;
+			if (effect?.id === 'blackholebomb') return 4;
 			if (source?.hasItem('gripclaw')) return 8;
 			return this.random(5, 7);
 		},

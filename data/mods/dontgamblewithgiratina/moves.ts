@@ -436,7 +436,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 		selfSwitch: true,
 		isZ: "roundiumz",
 		target: "allAdjacentFoes",
-		type: "Psychic",
+		type: "Fairy",
 		contestType: "Cool", 
 	},
 
@@ -465,7 +465,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			onResidualOrder: 5,
 			onResidualSubOrder: 1,
 			onResidual(pokemon) {
-				if (pokemon.isGrounded()) this.damage(pokemon.baseMaxhp / 10, pokemon);
+				if (pokemon.isGrounded()) this.damage(pokemon.baseMaxhp / 8, pokemon);
 			},
 			onFieldEnd() {
 				this.add('-fieldend', 'move: Kablooey');
@@ -543,7 +543,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMovesDataTable = {
 			onSwitchIn(pokemon) {
 				if (pokemon.hasItem('heavydutyboots')) return;
 				const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('pturret')), -6, 6);
-				this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
+				this.damage(pokemon.maxhp * (2 ** typeMod) / 16);
 			},
 		},
 		isZ: "crackiumz",

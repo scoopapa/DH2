@@ -37,7 +37,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				return null;
 			}
 		},
-		flags: {},
+		flags: {breakable: 1},
 		name: "Justified",
 		rating: 2.5,
 		num: 154,
