@@ -383,10 +383,22 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		pp: 48,
 		noPPBoosts: true,
-		shortDesc: "\"We're actually leagues nicer than those Office fucks who exploit and abandon each other with every breath.\"  (Restore 2 PP to the move used by the user last turn. (Cannot be this move, if it is, apply to the last used move that is not this))",
+		shortDesc: "Recover 2 PP on last used move.",
+		desc: "\"We're actually leagues nicer than those Office fucks who exploit and abandon each other with every breath.\"  Restore 2 PP to the move used by the user last turn.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
 		secondary: null,
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Calm Mind", target);
+		},
+
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -2);
+		}
+		},
 		target: "normal",
 	},
 	fence: {
@@ -397,10 +409,22 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: true,
 		pp: 32,
 		noPPBoosts: true,
-		shortDesc: "(Apply 1 Protection to you and your allies at the start of next turn and restore 1 PP to the moves used by you both last turn.)",
+		shortDesc: "1 Protection to you and ally and +1 PP to last used move for you.",
+		desc: "(Apply 1 Protection to you and your allies at the start of next turn and restore 1 PP to the moves used by you both last turn.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
 		secondary: null,
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Double Team", target);
+			this.add('-anim', pokemon, "Mach Punch", target);
+		},
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, -1);
+		}
+		},
 		target: "normal",
 	},
 	standoff: {
@@ -408,15 +432,42 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Fighting",
 		category: "Physical",
 		basePower: 75,
+		basePowerCallback(pokemon, target, move) {
+        if (pokemon.volatiles['standoff']) {
+		return move.basePower * 1.15
+		}
+		return move.basePower
+		},
 		accuracy: 100,
 		pp: 24,
 		noPPBoosts: true,
-		shortDesc: "(Recover 25% of damage dealt on this attack. Consume 1 PP on the last used move to boost the damage of this attack by 15%.)",
+		shortDesc: "Heal 1/4th of damage dealt. Consume 1 PP: 1.15x damage boost.",
+		desc: "Recover 25% of damage dealt on this attack. Consume 1 PP on the last used move to boost the damage of this attack by 15%.",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1},
-		// drain: [1, 4],
-		// self: { boosts: {atk: 25} },
-		// self: { boosts: {atk: 1} },
+		drain: [1, 4],
+		onPrepareHit(target, pokemon, move) {
+			this.attrLastMove('[still]');
+			this.add('-anim', pokemon, "Upperhand", target);
+		},
+
+		beforeMoveCallback(source) {
+        if (source.activeMoveActions >= 1) {
+        const lastusedmove = source.lastMove?.id;
+		source.deductPP(lastusedmove, 1);
+		source.addVolatile('standoff');
+		}
+		},
+		volatileStatus: 'standoff',
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+            this.add('-start', pokemon, 'Stand Off', '[Silent]')
+			},
+			onEnd(pokemon) {
+            this.add('-end', pokemon, 'Stand Off', '[Silent]')
+			},
+		},
 		secondary: null,
 		target: "normal",
 	},
