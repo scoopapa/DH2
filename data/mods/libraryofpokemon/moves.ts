@@ -1368,7 +1368,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(The user protects themself from any incoming attacks for the turn. Burns on contact, gives the user 2 Protection next turn. Changes Philip to Feather Shield form.)",
 		priority: 4,
 		flags: {protect: 1, mirror: 1, metronome: 1},
-		secondary: null,
 		target: "Self",
 	},
 	fiercecharge: {
@@ -1382,9 +1381,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(This move deals Fire and Rock type damage. Deals 50% more damage if target is Burned. 25% chance to Burn. Is a Special Attack if SpA>Atk.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 25, status: 'brn' },
-		// self: { boosts: {atk: 1, spa: 1} },
-		secondary: null,
+		secondary: { chance: 25, status: 'brn' },
 		target: "normal",
 	},
 	searingsword: {
@@ -1398,9 +1395,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(100% chance to Burn. 20% damage bonus if target is Burned. At 45+%HP hit one extra time. Swaps Philip to Searing Sword form. Is a Special Attack if SpA>Atk.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 100, status: 'brn' },
-		// self: { boosts: {atk: 1, spa: 1} },
-		secondary: null,
+		secondary: { chance: 100, status: 'brn' },
 		target: "normal",
 	},
 	blazingstrike: {
@@ -1414,9 +1409,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "(100% chance to Burn. BP doubles if target is Burned. Deal 50% more bonus damage if target is Burned. Is a Special Attack if SpA>Atk.)",
 		priority: 0,
 		flags: {contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1},
-		// secondary: { chance: 100, status: 'brn' },
-		// self: { boosts: {atk: 1, spa: 1} },
-		secondary: null,
+		secondary: { chance: 100, status: 'brn' },
 		target: "All Adjacent Opponents",
 	},
 };
