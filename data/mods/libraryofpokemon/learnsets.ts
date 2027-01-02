@@ -295,6 +295,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			topsyturvy: ["9L1"],
 			trick: ["9L1"],
 			trickroom: ["9L1"],
+			rapidspin: ["9L1"],
 			yawn: ["9L1"],
 		},
 	},
@@ -387,7 +388,8 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 	},
 	sephirahtiphereth: {
 		learnset: {
-			auraspheresludgebomb: ["9L1"],
+			aurasphere: ["9L1"],
+			sludgebomb: ["9L1"],
 			bodypress: ["9L1"],
 			calmmind: ["9L1"],
 			curse: ["9L1"],
@@ -2670,7 +2672,7 @@ export const Learnsets: import('../../../sim/dex-species').ModdedLearnsetDataTab
 			mirrorcoat: ["9L1"],
 			mirrorshot: ["9L1"],
 			partingshot: ["9L1"],
-			payback: ["9L1"],
+			yourpayback: ["9L1"],
 			poisonjab: ["9L1"],
 			promisedsuffering: ["9L1"],
 			protect: ["9L1"],
