@@ -1,0 +1,883 @@
+{
+	"aaaaaa": {
+		"id": "aaaaaa",
+		"name": "AAAAAA",
+		"desc": "Sound moves always result in a critical hit.",
+		"type": "team"
+	},
+	"ablaze": {
+		"id": "ablaze",
+		"name": "ABLAZE",
+		"desc": "When any Pokemon on this team is at 33% or less HP, its STAB moves have 1.5x power.",
+		"type": "team"
+	},
+	"absent": {
+		"id": "absent",
+		"name": "ABSENT",
+		"desc": "Pokemon on this team cannot have their stats lowered.",
+		"type": "team"
+	},
+	"alt": {
+		"id": "alt",
+		"name": "ALT",
+		"desc": "Trick Room is set or removed at the end of every turn while this Pokemon is on the field.",
+		"type": "set"
+	},
+	"apples": {
+		"id": "apples",
+		"name": "APPLES",
+		"desc": "An Appletun is added to the team.",
+		"type": "team",
+		"behavior": "pokemon",
+		"effectDetails": "<b>Adds this Pokemon to the team:</b><br />Appletunfans Child (Appletun) (M)<br />Item: Leftovers<br />Ability: Parental Bond<br />Nature: Bold<br />Level: 100<br />EVs: 248 HP / 252 Def / 8 SpD<br />IVs: 0 Atk<br />Moves: Apple Acid, Dragon Pulse, Leech Seed, Recover"
+	},
+	"arctic": {
+		"id": "arctic",
+		"name": "ARCTIC",
+		"desc": "Ice-type Pokemon on this team treat neutral hits as resisted. Pokemon with Snow Warning also take 33% less damage from super effective hits.",
+		"type": "team"
+	},
+	"aurora": {
+		"id": "aurora",
+		"name": "AURORA",
+		"desc": "Rotates the active weather every turn, Snow -> Rain -> Sun -> Sand.",
+		"type": "team"
+	},
+	"baby": {
+		"id": "baby",
+		"name": "BABY",
+		"desc": "If this Pokemon is knocked out, the Pokemon that knocked it out reverts to its first stage evolution, if applicable.",
+		"type": "set"
+	},
+	"beat": {
+		"id": "beat",
+		"name": "BEAT",
+		"desc": "This Pokemon's gains a 1.3x damage boost every even-numbered turn.",
+		"type": "set"
+	},
+	"bees": {
+		"id": "bees",
+		"name": "BEES",
+		"desc": "Pokemon use either Attack Order or Heal Order at the end of the turn.",
+		"type": "team"
+	},
+	"block": {
+		"id": "block",
+		"name": "BLOCK",
+		"desc": "This team's active Pokemon gains immunity to foe's pivot moves.",
+		"type": "team"
+	},
+	"bootie": {
+		"id": "bootie",
+		"name": "BOOTIE",
+		"desc": "All Pokemon on this team are immune to entry hazards.",
+		"type": "team"
+	},
+	"bounty": {
+		"id": "bounty",
+		"name": "BOUNTY",
+		"desc": "When a Pokemon KOs another Pokemon, its highest stat is raised by 1.",
+		"type": "team"
+	},
+	"bugsy": {
+		"id": "bugsy",
+		"name": "BUGSY",
+		"desc": "A Ledian is added to the team. It has the stats of the other Pokemon in the team.",
+		"type": "team",
+		"behavior": "unique",
+		"effectDetails": "<b>Adds this Pokemon to the team:</b><br />Bugsy's Ledian (Ledian) (M)<br />Types: Bug, Fighting<br />Item: Life Orb<br />Ability: Iron Fist<br />Nature: Jolly<br />Level: 100<br />EVs: 252 Atk / 4 SpD / 252 Spe<br />Moves: U-turn, Drain Punch, Ice Punch, Thunder Punch<br /><br /><b>Inherits base stats from:</b><br />1st Pokemon: Atk<br />2nd Pokemon: Def<br />3rd Pokemon: SpA<br />4th Pokemon: SpD<br />5th Pokemon: HP and Spe"
+	},
+	"buns": {
+		"id": "buns",
+		"name": "BUNS",
+		"desc": "When this Pokemon misses a move, its highest attacking stat and accuracy increase by 1 each.",
+		"type": "set"
+	},
+	"burn": {
+		"id": "burn",
+		"name": "BURN",
+		"desc": "This Pokemon's contact moves have a 100% chance to burn the target.",
+		"type": "set"
+	},
+	"burp": {
+		"id": "burp",
+		"name": "BURP",
+		"desc": "This Pokemon gains Stockpile, Spit Up, Swallow, and Belch as additional moves.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"card": {
+		"id": "card",
+		"name": "CARD",
+		"desc": "This Pokemon's moves do 1.5x damage - 0.05x for every other Pokemon with the CARD code.",
+		"type": "set"
+	},
+	"chaos": {
+		"id": "chaos",
+		"name": "CHAOS",
+		"desc": "Pokemon on this team use Metronome at the end of each of their turns.",
+		"type": "team"
+	},
+	"chip": {
+		"id": "chip",
+		"name": "CHIP",
+		"desc": "Attacking moves cause the target to lose an additional 1/16th of their max HP. Multi-hit moves only activate this effect once.",
+		"type": "set"
+	},
+	"chroma": {
+		"id": "chroma",
+		"name": "CHROMA",
+		"desc": "Pokemon on this team have their stats (except Speed) multiplied by 1 + (0.05 * number of allies sharing their Pokedex color).",
+		"type": "team"
+	},
+	"claw": {
+		"id": "claw",
+		"name": "CLAW",
+		"desc": "This Pokemon's contact moves deal 1.3x damage.",
+		"type": "set"
+	},
+	"climax": {
+		"id": "climax",
+		"name": "CLIMAX",
+		"desc": "When this team has 1 Pokemon remaining, it gains +1 Attack, Sp. Atk, and Speed on switch-in.",
+		"type": "team"
+	},
+	"coal": {
+		"id": "coal",
+		"name": "COAL",
+		"desc": "This Pokemon's damaging moves inflict the Tar Shot condition on the target.",
+		"type": "set"
+	},
+	"cobras": {
+		"id": "cobras",
+		"name": "COBRAS",
+		"desc": "All active Pokemon gain Poison-type and the effects of Corrosion.",
+		"type": "team"
+	},
+	"coffee": {
+		"id": "coffee",
+		"name": "COFFEE",
+		"desc": "Pokemon on this team skip recharge turns and are immune to having their Speed lowered.",
+		"type": "team"
+	},
+	"coven": {
+		"id": "coven",
+		"name": "COVEN",
+		"desc": "Pokemon on this team gain Magic Guard and Mystical Fire as an extra move.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"cowboy": {
+		"id": "cowboy",
+		"name": "COWBOY",
+		"desc": "This team's ball and bomb moves have 1.3x power and accuracy, and all team members gain Milk Drink as an extra move.",
+		"type": "team"
+	},
+	"crash": {
+		"id": "crash",
+		"name": "CRASH",
+		"desc": "The opponent's first Pokemon sent out gains the Slow Start Ability.",
+		"type": "team"
+	},
+	"debt": {
+		"id": "debt",
+		"name": "DEBT",
+		"desc": "This Pokemon gains Neutralizing Gas.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"dmax": {
+		"id": "dmax",
+		"name": "DMAX",
+		"desc": "On switch-in, this pokemon becomes Dynamaxed for one turn.",
+		"type": "set"
+	},
+	"drake": {
+		"id": "drake",
+		"name": "DRAKE",
+		"desc": "This team's Dragon type moves ignore Fairy type immunity.",
+		"type": "team"
+	},
+	"eels": {
+		"id": "eels",
+		"name": "EELS",
+		"desc": "This Pokemon gains the Eelevate ability.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"eggs": {
+		"id": "eggs",
+		"name": "EGGS",
+		"desc": "This Pokemon gains Soft-Boiled as a 5th move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"enby": {
+		"id": "enby",
+		"name": "ENBY",
+		"desc": "Genderless Pokemon on this team deal 1.5x damage.",
+		"type": "team"
+	},
+	"espeon": {
+		"id": "espeon",
+		"name": "ESPEON",
+		"desc": "Pokemon on this team gain the Psychic type and Synchronize.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"evil": {
+		"id": "evil",
+		"name": "EVIL",
+		"desc": "This Pokemon's primary type becomes Dark-type, and its first move becomes Dark-type and has 1.2x power.",
+		"type": "set"
+	},
+	"exequy": {
+		"id": "exequy",
+		"name": "EXEQUY",
+		"desc": "Pokemon on this team gain Supreme Overlord.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"fam": {
+		"id": "fam",
+		"name": "FAM",
+		"desc": "This Pokemon gains Parental Bond.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"fast": {
+		"id": "fast",
+		"name": "FAST",
+		"desc": "The first time this Pokemon is sent out, it gains +1 Speed.",
+		"type": "set"
+	},
+	"fat": {
+		"id": "fat",
+		"name": "FAT",
+		"desc": "This Pokemon's weight is quadrupled, and it gains Heavy Slam with its type matching the user's primary type.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"fest": {
+		"id": "fest",
+		"name": "FEST",
+		"desc": "This Pokemon gains Celebrate as a 5th move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"fire": {
+		"id": "fire",
+		"name": "FIRE",
+		"desc": "The primary typing of this Pokemon changes to Fire, and its first move becomes a Fire type move with its BP boosted by x1.2.",
+		"type": "set"
+	},
+	"fish": {
+		"id": "fish",
+		"name": "FISH",
+		"desc": "This Pokemon has the Water type.",
+		"type": "set"
+	},
+	"fist": {
+		"id": "fist",
+		"name": "FIST",
+		"desc": "This Pokemon's punching moves deal 1.3x damage and do not make contact.",
+		"type": "set"
+	},
+	"fluffy": {
+		"id": "fluffy",
+		"name": "FLUFFY",
+		"desc": "All Pokemon on this team gain Fluffy.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"forest": {
+		"id": "forest",
+		"name": "FOREST",
+		"desc": "This team's Grass-type moves inflict Forest's Curse on targets.",
+		"type": "team"
+	},
+	"four": {
+		"id": "four",
+		"name": "FOUR",
+		"desc": "The opponent's team is trimmed to 4 Pokemon. Does not break their code.",
+		"type": "team",
+		"behavior": "unique",
+		"effectDetails": "Before the battle, the opponent's team is cut to 4 Pokemon if it was larger. The opponent's code retains all of its effects as if the team was not trimmed."
+	},
+	"gatr": {
+		"id": "gatr",
+		"name": "GATR",
+		"desc": "This Pokemon gains Sheer Force as an additional Ability.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"gene": {
+		"id": "gene",
+		"name": "GENE",
+		"desc": "If this Pokemon has no Item, it gains +2 Attack and becomes confused on switch-in.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"gitgud": {
+		"id": "gitgud",
+		"name": "GITGUD",
+		"desc": "Pokemon on this team heal 1/8th max HP and raise their lowest stat by 1 (counting stat stage changes) if it attacks and KOes another Pokemon.",
+		"type": "team"
+	},
+	"go": {
+		"id": "go",
+		"name": "GO",
+		"desc": "This Pokemon's attacks have +2 priority and scatter coins.",
+		"type": "set",
+		"banlist": ["regidrago"]
+	},
+	"god": {
+		"id": "god",
+		"name": "GOD",
+		"desc": "Generates 3 Level 90 Arceus with formes that the primary type and moveset (without set codes) of the first 3 Pokemon. Each Arceus will have their respective Plate, or the item of its moveset donor if it is Arceus-Normal.",
+		"type": "team",
+		"behavior": "unique",
+		"effectDetails": "<b>Fills the rest of the team with Arceus forms mirroring slots the first 3 slots, respectively:</b><br /><b>Forme:</b> Matches the donor Pokemon's primary type<br /><b>Item:</b> Matching Plate for is forme (Arceus-Normal will copy the donor's item, excluding Mega Stones and Z-Crystals)<br /><b>Ability:</b> Multitype<br /><b>Moveset:</b> Matches the donor. Set codes will not trigger, even if the set should create one.<br /><b>Stats:</b> Each Arceus will have 31 IVs/84 EVs, but it is only Level 90."
+	},
+	"gofish": {
+		"id": "gofish",
+		"name": "GOFISH",
+		"desc": "The team gains a boost to all stats (except Spe, acc, and eva) equal to 5% * the number of types shared by more than one team member.",
+		"type": "team"
+	},
+	"gold": {
+		"id": "gold",
+		"name": "GOLD",
+		"desc": "This Pokemon gains Good as Gold.",
+		"type": "set"
+	},
+	"groovy": {
+		"id": "groovy",
+		"name": "GROOVY",
+		"desc": "At the start of every 3rd turn, all active Pokemon use a random Dance move (excluding Lunar Dance).",
+		"type": "team"
+	},
+	"hail": {
+		"id": "hail",
+		"name": "HAIL",
+		"desc": "This Pokemon uses Hail on switch-in.",
+		"type": "set"
+	},
+	"haze": {
+		"id": "haze",
+		"name": "HAZE",
+		"desc": "This Pokemon uses Haze on switch-in.",
+		"type": "set"
+	},
+	"heal": {
+		"id": "heal",
+		"name": "HEAL",
+		"desc": "This Pokemon uses Heal Bell when it switches in.",
+		"type": "set"
+	},
+	"i": {
+		"id": "i",
+		"name": "I",
+		"desc": "On switch-in, gain 1 in all stats (except acc/eva).",
+		"type": "team",
+		"banlist": ["ironcrown"]
+	},
+	"inject": {
+		"id": "inject",
+		"name": "INJECT",
+		"desc": "The last unfainted Pokemon on this team gains the effect of a random 4-letter move code from an ally.",
+		"type": "team"
+	},
+	"iron": {
+		"id": "iron",
+		"name": "IRON",
+		"desc": "All Pokemon gain a Quark Drive boost that can stack with Quark Drive. Steel types: immune to indirect damage, use Defense when attacking if higher than Attack.",
+		"type": "team"
+	},
+	"juke": {
+		"id": "juke",
+		"name": "JUKE",
+		"desc": "Once per battle, upon switching in, this Pokemon takes no direct damage until the start of the next turn.",
+		"type": "set"
+	},
+	"king": {
+		"id": "king",
+		"name": "KING",
+		"desc": "This Pokemon gains King's Shield as additional move and Supreme Overlord as an additional ability.",
+		"type": "set"
+	},
+	"larp": {
+		"id": "larp",
+		"name": "LARP",
+		"desc": "Once per switch-in, after being hit by an attack, this Pokemon copies that attack at 50% power.",
+		"type": "set"
+	},
+	"latios": {
+		"id": "latios",
+		"name": "LATIOS",
+		"desc": "This team's Dragon- and Psychic-type moves deal 1.2x damage, and the first Pokemon sent out gains Levitate.",
+		"type": "team"
+	},
+	"lazy": {
+		"id": "lazy",
+		"name": "LAZY",
+		"desc": "Pokemon with the Drowsy condition can't switch while this Pokemon is on the field.",
+		"type": "set"
+	},
+	"less": {
+		"id": "less",
+		"name": "LESS",
+		"desc": "If the opponent has more unfainted Pokemon, this Pokemon's attacks have 1.2x power.",
+		"type": "set"
+	},
+	"lets": {
+		"id": "lets",
+		"name": "LETS",
+		"desc": "This Pokemon gains Levitate.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"life": {
+		"id": "life",
+		"name": "LIFE",
+		"desc": "This Pokemon heals 1/8 max HP after attacking.",
+		"type": "set"
+	},
+	"lmfao": {
+		"id": "lmfao",
+		"name": "LMFAO",
+		"desc": "All weather- and terrain-setting moves switch the user out on this team.",
+		"type": "team"
+	},
+	"lowest": {
+		"id": "lowest",
+		"name": "LOWEST",
+		"desc": "When a Pokemon on this team switches in, its lowest stat is raised by 1 stage.",
+		"type": "team"
+	},
+	"luck": {
+		"id": "luck",
+		"name": "LUCK",
+		"desc": "This Pokemon gains +2 Crit ratio, and has its moves' secondary effect chances doubled.",
+		"type": "set"
+	},
+	"mega": {
+		"id": "mega",
+		"name": "MEGA",
+		"desc": "If this Pokemon has a Mega form, excluding Z forms, it immediately Mega Evolves, without needing to hold a mega stone. Evolves into the X form if this Pokemon has an Attack-boosting nature, otherwise evolves into the Y form.",
+		"type": "set",
+		"banlist": ["gengar", "rayquaza"]
+	},
+	"misty": {
+		"id": "misty",
+		"name": "MISTY",
+		"desc": "Mist is active on both sides for the duration of battle, boosting Water-type moves by 1.2x (While Mist is active). While Misty Terrain is active, Fairy-type moves are boosted by 1.2x.",
+		"type": "team"
+	},
+	"monk": {
+		"id": "monk",
+		"name": "MONK",
+		"desc": "This Pokemon has Gorilla Tactics.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"muscle": {
+		"id": "muscle",
+		"name": "MUSCLE",
+		"desc": "Fighting-type Pokemon on this team have all of their natural abilities active at once.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"neuter": {
+		"id": "neuter",
+		"name": "NEUTER",
+		"desc": "All Pokemon on this team have Neutralizing Gas.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"noclip": {
+		"id": "noclip",
+		"name": "NOCLIP",
+		"desc": "Terrains have no effect. All Pokemon gain immunity to hazards, and all moves bypass Substitute and screens.",
+		"type": "team"
+	},
+	"nuke": {
+		"id": "nuke",
+		"name": "NUKE",
+		"desc": "When this Pokemon faints, it uses Explosion at half its unmodified Attack stat.",
+		"type": "set"
+	},
+	"okay": {
+		"id": "okay",
+		"name": "OKAY",
+		"desc": "Moves used by or against this Pokemon deal neutral damage.",
+		"type": "set"
+	},
+	"paid": {
+		"id": "paid",
+		"name": "PAID",
+		"desc": "This Pokemon gains the Steel type, and Make it Rain as a 5th move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"papers": {
+		"id": "papers",
+		"name": "PAPERS",
+		"desc": "Pokemon on this team are immune to Stealth Rock and take 0.5x damage from Rock-type moves.",
+		"type": "team"
+	},
+	"pawn": {
+		"id": "pawn",
+		"name": "PAWN",
+		"desc": "This Pokemon gains Revival Blessing as an additional move. Upon using Revival Blessing, the user will faint.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"petmod": {
+		"id": "petmod",
+		"name": "PETMOD",
+		"desc": "Sableye is added to the team as an additional Pokemon.",
+		"type": "team",
+		"behavior": "pokemon",
+		"effectDetails": "<b>Adds this Pokemon to the team:</b><br />Sableye<br />Item: Sablenite<br />Ability: Prankster<br />Nature: Impish<br />Level: 100<br />EVs: 248 HP / 252 Def / 8 SpD<br />Moves: Foul Play, Will-O-Wisp, Recover, Fake Out"
+	},
+	"pika": {
+		"id": "pika",
+		"name": "PIKA",
+		"desc": "This Pokemon gains Volt Tackle as a 5th move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"pride": {
+		"id": "pride",
+		"name": "PRIDE",
+		"desc": "This team gains a Mega Pyroar. Each Pokemon on this team that is of the majority gender, or is Pyroar, gains a damage bonus equal to 10% times the number of Pokemon of that gender, plus 10%.",
+		"type": "team",
+		"behavior": "pokemon",
+		"effectDetails": "<b>Adds this Pokemon to the team:</b><br />Pyroar-Midga (Pyroar-Mega)<br />Item: Charcoal<br />Ability: Fire Mane<br />Nature: Naive<br />Level: 100<br />EVs: 128 Atk / 128 SpA / 252 Spe<br />Moves: Fire Lash, Fire Blast, Hyper Voice, Work Up"
+	},
+	"pulp": {
+		"id": "pulp",
+		"name": "PULP",
+		"desc": "If this Pokemon is holding a Berry, after landing an attack successfully, the Berry will be eaten (without consuming the Berry).",
+		"type": "set"
+	},
+	"qa": {
+		"id": "qa",
+		"name": "QA",
+		"desc": "Learns two random moves known by its teammates. Re-randomizes each turn.",
+		"type": "set"
+	},
+	"quetta": {
+		"id": "quetta",
+		"name": "QUETTA",
+		"desc": "All team members lose their held item and gain +20 in all of their base stats, except HP.",
+		"type": "team"
+	},
+	"quip": {
+		"id": "quip",
+		"name": "QUIP",
+		"desc": "This Pokemon uses Taunt on switch-in.",
+		"type": "set"
+	},
+	"rest": {
+		"id": "rest",
+		"name": "REST",
+		"desc": "This Pokemon gains Rest as an additional move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"return": {
+		"id": "return",
+		"name": "RETURN",
+		"desc": "After three Pokemon on this side faint, the next Pokemon that switches in uses Revival Blessing.",
+		"type": "team"
+	},
+	"rise": {
+		"id": "rise",
+		"name": "RISE",
+		"desc": "When this Pokemon KOs another Pokemon, its highest stat is raised by 1.",
+		"type": "set"
+	},
+	"rock": {
+		"id": "rock",
+		"name": "ROCK",
+		"desc": "This Pokemon is immune to Sandstorm damage and has 1.5x Sp. Def during Sandstorm.",
+		"type": "set"
+	},
+	"rubber": {
+		"id": "rubber",
+		"name": "RUBBER",
+		"desc": "This team is immune to Electric-type moves, and gains the Magic Bounce effect on switch-in.",
+		"type": "team"
+	},
+	"scamp": {
+		"id": "scamp",
+		"name": "SCAMP",
+		"desc": "If this team has exactly one NFE Pokemon, its fully evolved form with the same set is added as an extra member (split evolutions pick the non-variant form with the lowest Pokedex number).",
+		"type": "team",
+		"behavior": "unique"
+	},
+	"screen": {
+		"id": "screen",
+		"name": "SCREEN",
+		"desc": "When a team member switches in, if its highest raw stat is Defense, it will summon Reflect, and Light Screen if SpD is the highest raw stat. When it does this, it will remove the previous screens. These screens cannot be extended by Light Clay.",
+		"type": "team"
+	},
+	"shift": {
+		"id": "shift",
+		"name": "SHIFT",
+		"desc": "Pokemon on this team gain +10, +20, or +30 to all non-HP base stats if they are UU, RU, or NFE/LC respectively.",
+		"type": "team"
+	},
+	"shower": {
+		"id": "shower",
+		"name": "SHOWER",
+		"desc": "The last Pokemon on this team has Drizzle on top of its regular Ability.",
+		"type": "team"
+	},
+	"sick": {
+		"id": "sick",
+		"name": "SICK",
+		"desc": "This Pokemon's contact moves have an additional 20% chance to inflict poison. If the move can already cause poison, it instead has a 20% chance to inflict bad poison.",
+		"type": "set"
+	},
+	"silent": {
+		"id": "silent",
+		"name": "SILENT",
+		"desc": "All Pokemon on this team gain Soundproof.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"sips": {
+		"id": "sips",
+		"name": "SIPS",
+		"desc": "This Pokemon is immune to Water-type moves.",
+		"type": "set"
+	},
+	"ski": {
+		"id": "ski",
+		"name": "SKI",
+		"desc": "This Pokemon gains Slush Rush as an additional ability, and its successful attacks summon Snowscape.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"sleuth": {
+		"id": "sleuth",
+		"name": "SLEUTH",
+		"desc": "Reveals all team members, items, and moves of the opponent. All active pokemon are identified (Ghost types are not immune to Normal/Fighting).",
+		"type": "team"
+	},
+	"spin": {
+		"id": "spin",
+		"name": "SPIN",
+		"desc": "This Pokemon gains Rapid Spin as an additional move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"spooky": {
+		"id": "spooky",
+		"name": "SPOOKY",
+		"desc": "All Pokemon on this team are Ghost type and take 0.75x damage from Dark and Ghost type moves.",
+		"type": "team"
+	},
+	"stab": {
+		"id": "stab",
+		"name": "STAB",
+		"desc": "This Pokemon's STAB moves deal 1.2x damage.",
+		"type": "set"
+	},
+	"star": {
+		"id": "star",
+		"name": "STAR",
+		"desc": "This Pokemon's primary type is replaced with Fairy. Its first move becomes Fairy type and its BP is boosted by 1.2x.",
+		"type": "set"
+	},
+	"stone": {
+		"id": "stone",
+		"name": "STONE",
+		"desc": "Pokemon on this team with a BST of 450 or less gain the effects of their held Mega Stone, if it is legal in Mix and Mega.",
+		"type": "team",
+		"behavior": "unique",
+		"effectDetails": "The following stones are legal to be used: Abomasite, Absolite, Absolite Z, Aerodactylite, Aggronite, Alakazite, Altarianite, Ampharosite, Audinite, Banettite, Barbaracite, Baxcalibrite, Blastoisinite, Cameruptite, Chandelurite, Charizardite X, Charizardite Y, Chesnaughtite, Chimechite, Clefablite, Crabominite, Crucibellite, Darkranite, Delphoxite, Diancite, Dragalgite, Dragoninite, Drampanite, Eelektrossite, Emboarite, Excadrite, Falinksite, Feraligite, Floettite, Froslassite, Galladite, Garchompite, Garchompite Z, Gardevoirite, Glalitite, Glimmoranite, Golisopite, Golurkite, Greninjite, Gyaradosite, Hawluchanite, Heatranite, Heracronite, Houndoominite, Latiasite, Latiosite, Lopunnite, Lucarionite, Magearnite, Manectite,  Meganiumite, Meowsticite, Metagrossite, Mewtwonite X, Mewtwonite Y, Pinsirite, Pyroarite, Raichunite X, Sablenite, Salamencite, Sceptilite, Scizorite, Scolipite, Scraftinite, Sharpedonite, Skarmorite, Slowbronite, Staraptite, Steelixite, Swampertite, Tatsugirinite, Tyranitarite, Venusaurite, Victreebelite, Zeraorite, and Zygardite."
+	},
+	"suivez": {
+		"id": "suivez",
+		"name": "SUIVEZ",
+		"desc": "Using a Sound move grants a non-stacking 1.2x team-wide boost to moves of that move's type. Multiple type boosts can be active simultaneously.",
+		"type": "team"
+	},
+	"sunny": {
+		"id": "sunny",
+		"name": "SUNNY",
+		"desc": "The first Pokemon sent out on this team gains Drought on top of its regular Ability.",
+		"type": "team",
+		"behavior": "ability"
+	},
+	"survey": {
+		"id": "survey",
+		"name": "SURVEY",
+		"desc": "The opponent's Item and Moves are revealed on switch-in.",
+		"type": "team"
+	},
+	"swap": {
+		"id": "swap",
+		"name": "SWAP",
+		"desc": "If this Pokemon started the battle with no held Item (considering QUETTA), it will use Trick when switching in.",
+		"type": "set"
+	},
+	"tackle": {
+		"id": "tackle",
+		"name": "TACKLE",
+		"desc": "Whenever a Pokemon on either side switches in, it uses Tackle.",
+		"type": "team"
+	},
+	"tear": {
+		"id": "tear",
+		"name": "TEAR",
+		"desc": "On switch-in, lowers a random stat of the foe by 1.",
+		"type": "set"
+	},
+	"tier": {
+		"id": "tier",
+		"name": "TIER",
+		"desc": "This Pokemon gains a damage boost based on its usage tier.",
+		"type": "set",
+		"behavior": "unique",
+		"effectDetails": "<table><tr><th>Tier</th><th> </th><th>Multiplier</th><tr><td>OU</td><td>Uber</td><td>1.1</td></tr><tr><td>UU</td><td>UUBL</td><td>1.2</td></tr><tr><td>RU</td><td>RUBL</td><td>1.3</td></tr><tr><td>NFE</td><td>&nbsp;</td><td>1.7</td></tr><tr><td>LC</td><td>&nbsp;</td><td>1.9</td></tr></tr></table>"
+	},
+	"tracks": {
+		"id": "tracks",
+		"name": "TRACKS",
+		"desc": "No moves can miss.",
+		"type": "team"
+	},
+	"trap": {
+		"id": "trap",
+		"name": "TRAP",
+		"desc": "Moves used by this Pokemon trap the target.",
+		"type": "set"
+	},
+	"trek": {
+		"id": "trek",
+		"name": "TREK",
+		"desc": "This Pokemon gains Trailblaze as an additional move.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"true": {
+		"id": "true",
+		"name": "TRUE",
+		"desc": "This Pokemon's Normal-type moves match its primary type.",
+		"type": "set"
+	},
+	"tune": {
+		"id": "tune",
+		"name": "TUNE",
+		"desc": "This Pokemon starts Perish Song on all Pokemon after landing an attack.",
+		"type": "set"
+	},
+	"ubers": {
+		"id": "ubers",
+		"name": "UBERS",
+		"desc": "This team may include up to 1 Ubers-tier Pokemon.",
+		"type": "team",
+		"banlist": ["eternatus"]
+	},
+	"victor": {
+		"id": "victor",
+		"name": "VICTOR",
+		"desc": "This team gains one use of V-Create across the whole team, and all of its Pokemon have their accuracy multiplied by 1.1x.",
+		"type": "team"
+	},
+	"vine": {
+		"id": "vine",
+		"name": "VINE",
+		"desc": "Adds a special version of Vine Whip with 90 Base Power. If the user's SpA is higher than its Atk, the move will be Special.",
+		"type": "set",
+		"behavior": "move"
+	},
+	"volt": {
+		"id": "volt",
+		"name": "VOLT",
+		"desc": "This Pokemon gains Teravolt as an additional ability, and its Electric-type moves have 1.1x power.",
+		"type": "set",
+		"behavior": "ability"
+	},
+	"voodoo": {
+		"id": "voodoo",
+		"name": "VOODOO",
+		"desc": "When a Pokemon on this team with Curse in its moveset switches in, it is affected by Trick-or-Treat and gains Hex and Shadow Sneak.",
+		"type": "team"
+	},
+	"walker": {
+		"id": "walker",
+		"name": "WALKER",
+		"desc": "This team gains Furret as an additional team member.",
+		"type": "team",
+		"behavior": "pokemon",
+		"effectDetails": "<b>Adds this Pokemon to the team:</b><br />Furret (M)<br />Item: Choice Scarf<br />Ability: Frisk<br />Tera Type: Normal<br />Nature: Jolly<br />Level: 100<br />EVs: 252 Atk / 4 SpD / 252 Spe<br />Moves: Trick, Knock Off, Tidy Up, Facade"
+	},
+	"warp": {
+		"id": "warp",
+		"name": "WARP",
+		"desc": "This Pokemon's type effectiveness is inverted when attacking.",
+		"type": "set"
+	},
+	"waxy": {
+		"id": "waxy",
+		"name": "WAXY",
+		"desc": "At the end of each turn, this Pokemon uses Wish.",
+		"type": "set"
+	},
+	"what": {
+		"id": "what",
+		"name": "WHAT",
+		"desc": "This Pokemon skips recharge turns after attacks, and uses their highest Attack or Special Attack for all their damaging moves.",
+		"type": "set"
+	},
+	"wimp": {
+		"id": "wimp",
+		"name": "WIMP",
+		"desc": "This Pokemon switches out when its HP drops below 50%.",
+		"type": "set"
+	},
+	"wind": {
+		"id": "wind",
+		"name": "WIND",
+		"desc": "At the end of each turn, once per switch-in, this Pokemon sets Tailwind if it is not already up.",
+		"type": "set"
+	},
+	"wizard": {
+		"id": "wizard",
+		"name": "WIZARD",
+		"desc": "All Pokemon on this team gain Magic Coat, Magic Powder, and Magic Room as extra moves.",
+		"type": "team"
+	},
+	"x": {
+		"id": "x",
+		"name": "X",
+		"desc": "The first time this Pokemon is sent out, it will learn three specific moves, depending on what type the opposing Pokemon is weak to. If the opposing Pokemon has more than one weakness, one will be chosen at random.",
+		"type": "set",
+		"behavior": "unique",
+		"effectDetails": "<table><tr><th>Type</th><th>Physical Move</th><th>Special Move</th><th>Utility Move</th></tr><tr><td>Bug</td><td>First Impression</td><td>Bug Buzz</td><td>Sticky Web</td></tr><tr><td>Dark</td><td>Knock Off</td><td>Dark Pulse</td><td>Taunt</td></tr><tr><td>Dragon</td><td>Dragon Claw</td><td>Dragon Pulse</td><td>Dragon Tail</td></tr><tr><td>Electric</td><td>Thunder Punch</td><td>Thunderbolt</td><td>Thunder Wave</td></tr><tr><td>Fairy</td><td>Play Rough</td><td>Moonblast</td><td>Charm</td></tr><tr><td>Fighting</td><td>Brick Break</td><td>Aura Sphere</td><td>Detect</td></tr><tr><td>Fire</td><td>Fire Punch</td><td>Flamethrower</td><td>Will-O-Wisp</td></tr><tr><td>Flying</td><td>Acrobatics</td><td>Air Slash</td><td>Tailwind</td></tr><tr><td>Ghost</td><td>Shadow Claw</td><td>Shadow Ball</td><td>Curse</td></tr><tr><td>Grass</td><td>Leaf Blade</td><td>Energy Ball</td><td>Synthesis</td></tr><tr><td>Ground</td><td>Earthquake</td><td>Earth Power</td><td>Shore Up</td></tr><tr><td>Ice</td><td>Ice Punch</td><td>Ice Beam</td><td>Icy Wind</td></tr><tr><td>Poison</td><td>Sludge Bomb</td><td>Poison Jab</td><td>Toxic</td></tr><tr><td>Psychic</td><td>Zen Headbutt</td><td>Psychic</td><td>Wish</td></tr><tr><td>Rock</td><td>Rock Slide</td><td>Power Gem</td><td>Stealth Rock</td></tr><tr><td>Steel</td><td>Iron Head</td><td>Flash Cannon</td><td>Iron Defense</td></tr><tr><td>Water</td><td>Waterfall</td><td>Surf</td><td>Aqua Ring</td></tr></table>"
+	},
+	"yoink": {
+		"id": "yoink",
+		"name": "YOINK",
+		"desc": "All moves used by this team steal the target's held item.",
+		"type": "team"
+	},
+	"zekrom": {
+		"id": "zekrom",
+		"name": "ZEKROM",
+		"desc": "The first Pokemon sent out becomes Zekrom.",
+		"type": "team"
+	},
+	"zigzag": {
+		"id": "zigzag",
+		"name": "ZIGZAG",
+		"desc": "If a Pokemon on this team selects a different move than the previous turn, it gains 25% damage reduction and a 20% damage boost.",
+		"type": "team"
+	}
+}
