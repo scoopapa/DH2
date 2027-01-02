@@ -837,7 +837,7 @@ export const Items: {[itemid: string]: ModdedItemData} = {
 			basePower: 30,
 		},
 		onModifySpDPriority: 1,
-		onModifySpD(spd) {
+		onModifySpD(spd, pokemon) {
 			if (pokemon.effectiveWeather() === 'raindance') return this.chainModify(1.5);
 		},
 	},
